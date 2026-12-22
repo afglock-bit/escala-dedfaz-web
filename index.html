@@ -23,6 +23,14 @@
       color-scheme: dark;
     }
 
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #000000;
@@ -64,14 +72,14 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 12mm 12mm 12mm 12mm;
+        margin: 10mm 11mm 10mm 11mm;
       }
 
       html, body {
         background: #ffffff !important;
         color: #000000 !important;
         font-family: Arial, "Liberation Sans", Helvetica, sans-serif !important;
-        font-size: 10pt !important;
+        font-size: 9.5pt !important;
         margin: 0 !important;
         padding: 0 !important;
         -webkit-print-color-adjust: exact;
@@ -105,49 +113,56 @@
       .print-table {
         width: 100%;
         border-collapse: collapse;
-        margin-top: 6px;
-        margin-bottom: 8px;
+        margin-top: 4px;
+        margin-bottom: 6px;
       }
 
       .print-table th,
       .print-table td {
         border: 1px solid #000000 !important;
-        padding: 2.5px 6px !important;
-        font-size: 9.2pt !important;
-        line-height: 1.25 !important;
+        padding: 2px 5px !important;
+        font-size: 8.8pt !important;
+        line-height: 1.2 !important;
         color: #000000 !important;
         background: #ffffff !important;
+      }
+
+      .print-table-days th,
+      .print-table-days td {
+        padding: 1.6px 5px !important;
+        font-size: 8.4pt !important;
+        line-height: 1.15 !important;
       }
 
       .print-section-header {
         font-weight: bold !important;
         text-align: center !important;
         text-transform: uppercase !important;
-        font-size: 9.5pt !important;
+        font-size: 9.2pt !important;
         padding: 2px 4px !important;
       }
 
       .print-title {
         text-align: center;
         font-weight: bold;
-        font-size: 11.5pt;
+        font-size: 11.2pt;
         text-transform: uppercase;
-        margin: 4px 0 8px 0;
-        line-height: 1.3;
+        margin: 4px 0 6px 0;
+        line-height: 1.28;
       }
 
       .print-subtitle {
         text-align: center;
         font-weight: bold;
         text-decoration: underline;
-        font-size: 10pt;
-        margin: 6px 0 8px 0;
+        font-size: 9.6pt;
+        margin: 5px 0 6px 0;
       }
 
       .print-bullets {
-        margin: 8px 0 0 18px;
+        margin: 7px 0 0 18px;
         padding: 0;
-        font-size: 9.2pt;
+        font-size: 9pt;
         line-height: 1.3;
       }
 
@@ -157,21 +172,27 @@
       }
 
       .print-obs {
-        font-size: 9.5pt;
-        line-height: 1.4;
+        font-size: 9.1pt;
+        line-height: 1.34;
         margin: 6px 0;
         text-align: justify;
       }
 
+      .print-obs-compact {
+        font-size: 8.6pt;
+        line-height: 1.25;
+        margin: 6px 0 0 0;
+      }
+
       .print-obs-item {
-        margin-bottom: 7px;
+        margin-bottom: 5px;
         display: flex;
         gap: 6px;
         align-items: flex-start;
       }
 
       .print-obs-marker {
-        font-size: 8.5pt;
+        font-size: 8.2pt;
         flex-shrink: 0;
         margin-top: 1px;
       }
@@ -179,19 +200,19 @@
       .print-signature-date {
         text-align: right;
         margin-top: 28px;
-        font-size: 10pt;
+        font-size: 9.8pt;
       }
 
       .print-signature-block {
         text-align: center;
         margin-top: 42px;
-        font-size: 10pt;
+        font-size: 9.8pt;
         line-height: 1.35;
       }
 
       .print-brasao {
         display: block;
-        margin: 0 auto 6px auto;
+        margin: 0 auto 5px auto;
         object-fit: contain;
       }
     }
@@ -207,18 +228,13 @@
       <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <!-- Identidade -->
         <div class="flex items-center gap-3 min-w-0">
-          <div id="header-brasao-wrap" class="w-10 h-10 rounded-lg bg-black border border-gray-700 flex items-center justify-center overflow-hidden flex-shrink-0">
-            <svg class="w-6 h-6 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-              <path d="M9 12l2 2 4-4"/>
-            </svg>
-          </div>
+          <div id="header-brasao-wrap" class="w-10 h-10 rounded-lg bg-black border border-gray-700 flex items-center justify-center overflow-hidden flex-shrink-0"></div>
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Escala DEDFAZ</h1>
               <span id="cloud-status-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-800 text-gray-300 border border-gray-700">
                 <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                <span>Conectando...</span>
+                <span>Carregando...</span>
               </span>
             </div>
             <p class="text-[11px] text-gray-400 truncate">DEDFAZ/MS • Polícia Civil de Mato Grosso do Sul • Campo Grande</p>
@@ -227,15 +243,12 @@
 
         <!-- Seletor de Mês + Ações -->
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Seletor de Mês -->
           <div class="flex items-center gap-1.5 bg-black border border-gray-700 rounded-lg px-2 py-1.5">
             <label for="month-selector" class="text-[11px] text-gray-400 hidden sm:inline">Mês:</label>
-            <select id="month-selector" class="bg-black text-white text-sm font-medium focus:outline-none cursor-pointer pr-1">
-            </select>
+            <select id="month-selector" class="bg-black text-white text-sm font-medium focus:outline-none cursor-pointer pr-1"></select>
           </div>
 
-          <!-- Cadeado Visualização / Edição -->
-          <button id="btn-toggle-lock" title="Alternar entre modo Visualização e Edição" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium border transition-colors bg-emerald-950/50 border-emerald-700/60 text-emerald-300 hover:bg-emerald-900/60">
+          <button type="button" id="btn-toggle-lock" title="Alternar entre modo Visualização e Edição" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium border transition-colors bg-emerald-950/50 border-emerald-700/60 text-emerald-300 hover:bg-emerald-900/60">
             <svg id="icon-lock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
               <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
@@ -243,33 +256,33 @@
             <span id="label-lock">Edição</span>
           </button>
 
-          <button id="btn-new-scale" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors">
+          <button type="button" id="btn-new-scale" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
             <span>Nova Escala</span>
           </button>
 
-          <button id="btn-save-cloud" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-gray-800 hover:bg-gray-700 border border-gray-600 text-white transition-colors">
+          <button type="button" id="btn-save-cloud" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-gray-800 hover:bg-gray-700 border border-gray-600 text-white transition-colors">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
             <span>Salvar</span>
           </button>
 
-          <button id="btn-validate" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-gray-900 hover:bg-gray-800 border border-gray-700 text-amber-300 transition-colors">
+          <button type="button" id="btn-validate" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-gray-900 hover:bg-gray-800 border border-gray-700 text-amber-300 transition-colors">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             <span>Validar</span>
             <span id="validation-count-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500/20 text-amber-300 font-bold">0</span>
           </button>
 
-          <button id="btn-swap" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-200 transition-colors">
+          <button type="button" id="btn-swap" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-200 transition-colors">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
             <span>Trocar Plantão</span>
           </button>
 
-          <button id="btn-export-json" title="Exportar Backup JSON" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-300 transition-colors">
+          <button type="button" id="btn-export-json" title="Exportar Backup JSON" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-300 transition-colors">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span class="hidden sm:inline">JSON</span>
           </button>
 
-          <button id="btn-print" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-gray-200 text-black transition-colors">
+          <button type="button" id="btn-print" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-gray-200 text-black transition-colors">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
             <span>Imprimir / PDF</span>
           </button>
@@ -278,16 +291,16 @@
 
       <!-- Abas Internas -->
       <nav class="max-w-[1440px] mx-auto mt-3 flex items-center gap-1 overflow-x-auto pb-0.5">
-        <button data-tab="tab-escala" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors bg-sky-500/15 text-sky-300 border border-sky-500/40">
+        <button type="button" data-tab="tab-escala" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors bg-sky-500/15 text-sky-300 border border-sky-500/40">
           1. Escala Mensal
         </button>
-        <button data-tab="tab-quadro" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-gray-400 hover:text-white hover:bg-gray-900 border border-transparent">
+        <button type="button" data-tab="tab-quadro" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-gray-400 hover:text-white hover:bg-gray-900 border border-transparent">
           2. Quadro &amp; Viaturas
         </button>
-        <button data-tab="tab-obs" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-gray-400 hover:text-white hover:bg-gray-900 border border-transparent">
+        <button type="button" data-tab="tab-obs" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-gray-400 hover:text-white hover:bg-gray-900 border border-transparent">
           3. Observações &amp; Assinatura
         </button>
-        <button data-tab="tab-config" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-gray-400 hover:text-white hover:bg-gray-900 border border-transparent">
+        <button type="button" data-tab="tab-config" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-gray-400 hover:text-white hover:bg-gray-900 border border-transparent">
           4. Brasão &amp; Config
         </button>
       </nav>
@@ -307,10 +320,10 @@
               <h2 class="text-sm font-semibold text-amber-300" id="validation-title">Diagnóstico da Escala</h2>
             </div>
             <div class="flex items-center gap-2">
-              <button id="btn-auto-fix" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors">
+              <button type="button" id="btn-auto-fix" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors">
                 Aplicar Correção Automática
               </button>
-              <button id="btn-close-validation" class="px-2 py-1.5 rounded-lg text-xs text-gray-400 hover:text-white">
+              <button type="button" id="btn-close-validation" class="px-2 py-1.5 rounded-lg text-xs text-gray-400 hover:text-white">
                 Ocultar
               </button>
             </div>
@@ -329,10 +342,10 @@
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-recalc-seq" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-900 hover:bg-gray-800 border border-gray-700 text-sky-300 transition-colors">
+            <button type="button" id="btn-recalc-seq" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-900 hover:bg-gray-800 border border-gray-700 text-sky-300 transition-colors">
               Recalcular Ordem (Pular Férias)
             </button>
-            <button id="btn-delete-scale" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-950/40 hover:bg-red-900/60 border border-red-800/60 text-red-300 transition-colors">
+            <button type="button" id="btn-delete-scale" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-950/40 hover:bg-red-900/60 border border-red-800/60 text-red-300 transition-colors">
               Excluir Mês
             </button>
           </div>
@@ -388,16 +401,15 @@
             <table class="w-full text-left border-collapse text-sm">
               <thead>
                 <tr class="bg-black/80 text-gray-300 border-b border-gray-800 text-xs uppercase tracking-wider">
-                  <th class="py-3 px-3 w-28">Dia</th>
-                  <th class="py-3 px-3 w-28">Tipo</th>
+                  <th class="py-3 px-3 w-36">Dia</th>
+                  <th class="py-3 px-3 w-36">Tipo</th>
                   <th class="py-3 px-3">Delegado</th>
                   <th class="py-3 px-3">Escrivão</th>
                   <th class="py-3 px-3">Investigadores (Apoio)</th>
                   <th class="py-3 px-3 w-36">CEPOL</th>
                 </tr>
               </thead>
-              <tbody id="schedule-tbody" class="divide-y divide-gray-800/80">
-              </tbody>
+              <tbody id="schedule-tbody" class="divide-y divide-gray-800/80"></tbody>
             </table>
           </div>
           <!-- Rodapé das sequências -->
@@ -413,7 +425,7 @@
           <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-semibold text-white">► Servidores de Férias</h3>
-              <button id="btn-add-vacation" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300">
+              <button type="button" id="btn-add-vacation" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300">
                 + Adicionar
               </button>
             </div>
@@ -437,7 +449,7 @@
           <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-semibold text-white">► Licença Médica / Curso de Promoção</h3>
-              <button id="btn-add-leave" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300">
+              <button type="button" id="btn-add-leave" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300">
                 + Adicionar
               </button>
             </div>
@@ -467,7 +479,6 @@
 
       <!-- TAB 2: QUADRO & VIATURAS -->
       <section id="tab-quadro" class="tab-panel hidden space-y-5">
-        <!-- Sequências Fixas -->
         <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 space-y-4">
           <div>
             <h2 class="text-base font-semibold text-white">Sequências Fixas de Rodízio</h2>
@@ -475,26 +486,25 @@
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label class="block text-xs font-medium text-gray-300 mb-1.5">Delegados (por semana)</label>
+              <label for="seq-delegados-input" class="block text-xs font-medium text-gray-300 mb-1.5">Delegados (por semana)</label>
               <input id="seq-delegados-input" type="text" class="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-gray-300 mb-1.5">EPJs / Escrivães (por dia útil)</label>
+              <label for="seq-epj-input" class="block text-xs font-medium text-gray-300 mb-1.5">EPJs / Escrivães (por dia útil)</label>
               <input id="seq-epj-input" type="text" class="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-gray-300 mb-1.5">IPJs / Investigadores (por dia útil)</label>
+              <label for="seq-ipj-input" class="block text-xs font-medium text-gray-300 mb-1.5">IPJs / Investigadores (por dia útil)</label>
               <input id="seq-ipj-input" type="text" class="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
             </div>
           </div>
           <div>
-            <button id="btn-save-sequences" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white">
+            <button type="button" id="btn-save-sequences" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white">
               Atualizar Sequências
             </button>
           </div>
         </div>
 
-        <!-- Seções do Efetivo -->
         <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
@@ -505,14 +515,13 @@
           <div id="roster-container" class="space-y-4"></div>
         </div>
 
-        <!-- Viaturas -->
         <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
               <h2 class="text-base font-semibold text-white">Viaturas à Disposição</h2>
               <p class="text-xs text-gray-400">Lista exibida em bullets na parte inferior da Página 1.</p>
             </div>
-            <button id="btn-add-vehicle" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300">
+            <button type="button" id="btn-add-vehicle" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300">
               + Adicionar Viatura
             </button>
           </div>
@@ -528,7 +537,7 @@
               <h2 class="text-base font-semibold text-white">Observações Fixas da Escala</h2>
               <p class="text-xs text-gray-400">As 3 primeiras observações saem na Página 2; as demais na Página 3. Você pode usar <code>&lt;strong&gt;</code> para negrito e <code>&lt;u&gt;</code> para sublinhado.</p>
             </div>
-            <button id="btn-add-obs" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300">
+            <button type="button" id="btn-add-obs" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300">
               + Adicionar Observação
             </button>
           </div>
@@ -539,9 +548,1638 @@
           <h2 class="text-base font-semibold text-white">Local, Data e Assinatura (Página 3)</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="md:col-span-2">
-              <label class="block text-xs font-medium text-gray-300 mb-1">Local e Data (alinhado à direita)</label>
+              <label for="sig-date-input" class="block text-xs font-medium text-gray-300 mb-1">Local e Data (alinhado à direita)</label>
               <input id="sig-date-input" type="text" class="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
-    // Nova Escala Automática (Fluxo em 3 Etapas: 1. Férias -> 2. Sequência -> 3. Titular)
+            </div>
+            <div>
+              <label for="sig-name-input" class="block text-xs font-medium text-gray-300 mb-1">Nome do Delegado Titular</label>
+              <input id="sig-name-input" type="text" class="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="sig-role-input" class="block text-xs font-medium text-gray-300 mb-1">Cargo</label>
+              <input id="sig-role-input" type="text" class="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
+            </div>
+            <div class="md:col-span-2">
+              <label for="sig-unit-input" class="block text-xs font-medium text-gray-300 mb-1">Unidade</label>
+              <input id="sig-unit-input" type="text" class="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
+            </div>
+          </div>
+          <div class="pt-1">
+            <button type="button" id="btn-save-obs" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors">
+              Salvar Observações e Assinatura
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: BRASÃO & CONFIG -->
+      <section id="tab-config" class="tab-panel hidden space-y-5">
+        <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 space-y-4">
+          <div>
+            <h2 class="text-base font-semibold text-white">Brasão Oficial da Unidade</h2>
+            <p class="text-xs text-gray-400">Por padrão, o sistema carrega automaticamente o brasão <code>icon-512.png</code> da mesma pasta do repositório. Você também pode enviar outra imagem ou ajustar o tamanho na impressão.</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+            <div id="config-brasao-preview" class="w-28 h-28 rounded-xl bg-black border border-gray-700 flex items-center justify-center overflow-hidden p-2 text-xs text-gray-500 flex-shrink-0">
+              Sem brasão
+            </div>
+
+            <div class="flex-1 space-y-3 w-full">
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>Enviar outra imagem</span>
+                  <input id="brasao-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" />
+                </label>
+
+                <button type="button" id="btn-reset-brasao" class="px-3 py-2 rounded-lg text-xs font-medium bg-gray-800 hover:bg-gray-700 border border-gray-600 text-gray-200 transition-colors">
+                  Usar brasão padrão
+                </button>
+
+                <button type="button" id="btn-remove-brasao" class="px-3 py-2 rounded-lg text-xs font-medium bg-red-950/40 hover:bg-red-900/60 border border-red-800/60 text-red-300 transition-colors">
+                  Ocultar brasão
+                </button>
+              </div>
+
+              <div class="max-w-sm">
+                <label for="brasao-size-range" class="block text-xs text-gray-300 mb-1">
+                  Altura do brasão na impressão A4: <strong id="brasao-size-val" class="text-sky-300">72</strong> px
+                </label>
+                <input id="brasao-size-range" type="range" min="40" max="130" value="72" class="w-full accent-sky-500" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 space-y-4">
+            <h2 class="text-base font-semibold text-white">Status de Armazenamento &amp; Backup</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="bg-black border border-gray-800 rounded-lg p-3">
+                <div class="text-gray-400 mb-0.5">Sincronização</div>
+                <div id="config-sync-detail" class="font-semibold text-white break-words">Modo Local</div>
+              </div>
+              <div class="bg-black border border-gray-800 rounded-lg p-3">
+                <div class="text-gray-400 mb-0.5">Meses salvos</div>
+                <div id="config-months-count" class="font-semibold text-sky-300 text-base">1</div>
+              </div>
+              <div class="bg-black border border-gray-800 rounded-lg p-3">
+                <div class="text-gray-400 mb-0.5">Sessão / ID</div>
+                <div id="config-user-id" class="font-mono text-[10px] text-gray-300 break-all">local</div>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-gray-400 leading-relaxed">
+              Todas as alterações são gravadas automaticamente no armazenamento local deste computador (<code>localStorage</code>). Para compartilhar as escalas em tempo real entre vários computadores, conecte um banco Firebase ao lado.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-config-export" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-gray-800 hover:bg-gray-700 border border-gray-600 text-white transition-colors">
+                Exportar Backup (.json)
+              </button>
+
+              <label class="cursor-pointer inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-600/20 hover:bg-sky-600/35 border border-sky-500/50 text-sky-300 transition-colors">
+                <span>Importar Backup (.json)</span>
+                <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" />
+              </label>
+
+              <button type="button" id="btn-reset-local" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-red-950/40 hover:bg-red-900/60 border border-red-800/60 text-red-300 transition-colors">
+                Restaurar Modelo Dez/2026
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 space-y-3">
+            <div>
+              <h2 class="text-base font-semibold text-white">Compartilhamento em Tempo Real (Firebase)</h2>
+              <p class="text-xs text-gray-400 mt-0.5">Cole abaixo o JSON de configuração do seu projeto Firebase (Firestore) para sincronizar este navegador — ou cole em <code>DEFAULT_FIREBASE_CONFIG</code> no <code>index.html</code> para já conectar todos os computadores automaticamente.</p>
+            </div>
+            <textarea id="config-firebase-input" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-xs font-mono text-gray-200 focus:border-sky-500 focus:outline-none"></textarea>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-connect-firebase" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors">
+                Conectar Firebase
+              </button>
+              <button type="button" id="btn-disconnect-firebase" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-gray-800 hover:bg-gray-700 border border-gray-600 text-gray-300 transition-colors">
+                Desconectar (Modo Local)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL GENÉRICO -->
+  <div id="modal-backdrop" class="hidden no-print fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#0d1117] border border-gray-700 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-gray-800 bg-black/50">
+        <h3 id="modal-title" class="text-sm sm:text-base font-bold text-white">Título</h3>
+        <button type="button" id="modal-close-x" class="text-gray-400 hover:text-white text-xl leading-none px-1.5" aria-label="Fechar">&times;</button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto flex-1 space-y-4"></div>
+      <div id="modal-footer" class="px-5 py-3 border-t border-gray-800 bg-black/50 flex items-center justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- CONTAINER DE TOASTS (NOTIFICAÇÕES) -->
+  <div id="toast-container" class="no-print fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
+
+  <!-- ÁREA OFICIAL DE IMPRESSÃO A4 (3 PÁGINAS) -->
+  <div id="print-area"></div>
+
+  <!-- APLICAÇÃO PRINCIPAL -->
+  <script type="module">
+    // =========================================================================
+    // CONFIGURAÇÃO DO FIREBASE (OPCIONAL — PARA COMPARTILHAR ENTRE TODOS OS PCS)
+    // =========================================================================
+    const DEFAULT_FIREBASE_CONFIG = null;
+
+    const LOCAL_STORAGE_KEY = 'escala_dedfaz_state_v1';
+    const LOCAL_FB_KEY = 'escala_dedfaz_firebase_cfg_v1';
+    const DEFAULT_BRASAO_HEADER = './icon-192.png';
+    const DEFAULT_BRASAO_PRINT = './icon-512.png';
+
+    // =========================================================================
+    // CONSTANTES E DADOS PADRÃO (MODELO OFICIAL DEZEMBRO 2026)
+    // =========================================================================
+    const MONTHS_PT = [
+      'JANEIRO', 'FEVEREIRO', 'MARÇO', 'ABRIL', 'MAIO', 'JUNHO',
+      'JULHO', 'AGOSTO', 'SETEMBRO', 'OUTUBRO', 'NOVEMBRO', 'DEZEMBRO'
+    ];
+    const WEEKDAYS_PT = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+    const WEEKDAYS_UPPER = ['DOMINGO', 'SEGUNDA', 'TERÇA', 'QUARTA', 'QUINTA', 'SEXTA', 'SABADO'];
+
+    const DEFAULT_OBSERVATIONS = [
+      'O <u>Cartório Central</u> ficará responsável por <strong>abrir e fechar</strong> o expediente da Delegacia no SIGO.',
+      'A <strong><u>EQUIPE DE INVESTIGAÇÃO</u></strong> é formada pelos <strong><u>IPJs ÁVALOS, FERNANDO, NEILSON, COELHO E SUZANNE.</u></strong>',
+      'O(s) investigador(es) que consta(m) no APOIO deverá(ão) desenvolver suas atividades policiais rotineiras normalmente, sendo que o mesmo poderá ser acionado em situações excepcionais, para apoio no plantão mormente, devendo permanecer com o celular informado ligado.',
+      '<strong><u>APF:</u></strong> A equipe de investigação deverá permanecer durante toda a lavratura de Auto de Prisão em Flagrante, sempre acompanhando o preso.',
+      'Nas ocasiões em que sobrevir prisões (preventiva, temporária, mandados de prisão ou flagrantes) a <strong><u>EQUIPE DE INVESTIGAÇÃO</u></strong> ficará <strong><u>responsável</u></strong> pela apresentação do(s) preso(s) no IMOL, na Audiência de Custódia e outras Unidades da PC, nos Presídios etc., salvo deliberação expressa em contrário.',
+      'O Cartório Central deverá no final de todos os meses apresentar <strong><u>ESTATÍSTICA</u></strong>, elencando o número de <strong><u>ORDENS DE SERVIÇO</u></strong> expedidas e cumpridas.',
+      'Todas as eventuais <strong><u>TROCAS DE PLANTÃO</u></strong> deverão ser previamente solicitadas por escrito ao Delegado Titular, em um prazo mínimo de 24 horas, salvo em caso excepcionais.',
+      'Se houver necessidade de mudança na escala de serviço, será realizada com afixação de <strong><u>ESCALA COMPLEMENTAR</u></strong>.',
+      'Durante o período de férias ou licença médica do IPJ MORAES, o cumprimento dos Mandados de Intimação ficará sob responsabilidade do IPJ FERNANDO, contudo, em decorrência das férias do IPJ FERNANDO, o <strong>cumprimento dos Mandados de Intimação</strong> será feito por intermédio dos investigadores da <strong>EQUIPE DE INVESTIGAÇÃO</strong>, os quais deverão se organizar para o desempenho da missão.',
+      'O IPJ NEILSON é responsável pela recepção, registro e distribuição das ORDENS DE MISSÃO emanadas das Autoridades Policiais, recebimento dos relatórios.',
+      '<strong><u>LEIAM</u></strong> e deem <strong><u>CIÊNCIA.</u></strong>'
+    ];
+
+    function createDefaultConfig() {
+      return {
+        roster: [
+          {
+            title: 'DELEGADOS',
+            members: [
+              { name: 'Dr. Carlos Eduardo Trevelin Millan', role: 'Delegado de Polícia Titular' },
+              { name: 'Dra. Ana Luiza Noriler da Silva Carneiro', role: 'Delegada de Polícia' },
+              { name: "Dr. Heleno Sousa de Sant'Ana", role: 'Delegado de Polícia Adjunto' }
+            ]
+          },
+          {
+            title: 'CARTÓRIO CENTRAL',
+            members: [
+              { name: 'Luana Secco Botega Coelho', role: 'Investigadora de Polícia Judiciária' },
+              { name: 'Danielli Ducatti', role: 'Investigadora de Polícia Judiciária' }
+            ]
+          },
+          {
+            title: 'INTIMAÇÕES',
+            members: [
+              { name: 'Anderson Moraes', role: 'Investigador de Polícia Judiciária' }
+            ]
+          },
+          {
+            title: 'EXPEDIENTES e CPJ',
+            members: [
+              { name: 'João Bosco Caldas Batista', role: 'Investigador de Polícia Judiciária' }
+            ]
+          },
+          {
+            title: 'INVESTIGAÇÕES',
+            members: [
+              { name: 'Antônio Fernando de Carvalho Filho - SIG1', role: 'Investigador de Polícia Judiciária' },
+              { name: 'Neilson Vieira de Araújo - SIG1', role: 'Investigador de Polícia Judiciária' },
+              { name: 'Edemir Ávalos dos Santos – SIG2', role: 'Investigador de Polícia Judiciária' },
+              { name: 'Celso Eugenio de Carvalho Coelho – SIG2', role: 'Investigador de Polícia Judiciária' },
+              { name: 'Suzanne Catonio de Souza Almada – SIG3', role: 'Investigadora de Polícia Judiciária' }
+            ]
+          },
+          {
+            title: '1º CARTÓRIO CRIMINAL',
+            members: [
+              { name: 'Dr. Carlos Eduardo Trevelin Millan', role: 'Delegado de Polícia Titular' },
+              { name: 'Adriane Holdina Pineiro Seibel', role: 'Escrivã de Polícia Judiciária' }
+            ]
+          },
+          {
+            title: '2º CARTÓRIO CRIMINAL',
+            members: [
+              { name: "Dr. Heleno Sousa de Sant'Ana", role: 'Delegado de Polícia' },
+              { name: 'Pamela Monteserrat S.M. Laranjeira', role: 'Escrivã de Polícia Judiciária' }
+            ]
+          },
+          {
+            title: '3º CARTÓRIO CRIMINAL',
+            members: [
+              { name: 'Dra. Ana Luiza Noriler da Silva Carneiro', role: 'Delegada de Polícia' },
+              { name: 'Fernanda Dias Freitas', role: 'Escrivã de Polícia Judiciária' }
+            ]
+          },
+          {
+            title: '4º CARTÓRIO CRIMINAL a',
+            members: [
+              { name: 'Dra. Ana Luiza Noriler da Silva Carneiro', role: 'Delegada de Polícia' },
+              { name: 'Lediane Braz Soares Domingos', role: 'Escrivã de Polícia Judiciária' }
+            ]
+          },
+          {
+            title: '4º CARTÓRIO CRIMINAL b',
+            members: [
+              { name: "Dr. Heleno Sousa de Sant'Ana", role: 'Delegado de Polícia' },
+              { name: 'Lediane Braz Soares Domingos', role: 'Escrivã de Polícia Judiciária' }
+            ]
+          },
+          {
+            title: 'GT –DEAM CARTÓRIO CRIMINAL',
+            members: []
+          }
+        ],
+        vehicles: [
+          'Viatura GM S10, placas RWA-2I31, CARACTERIZADA, ficará a disposição dos policiais desta Especializada para utilização em serviço;',
+          'Viatura Fiat Siena, placas NRZ-4252 (descaracterizada), ficará à disposição dos policiais desta Especializada para utilização em serviço;',
+          'Viatura Chevrolet, Trailblazer, placas UGW7A72 (caracterizada), ficará à disposição dos policiais desta Especializada para utilização em serviço;',
+          'Viatura Fiat Siena, placas HTO3248, (descaracterizada) ficará à disposição dos policiais desta Especializada para utilização em serviço;',
+          'Viatura Renault Sandero STEPWAY ZEN 1.6, placa RWD5D51, (descaracterizada) ficará à disposição dos policiais desta Especializada para utilização em serviço;',
+          'Viatura Renault Sandero STEPWAY ZEN 1.6, placa RWG1G64, (descaracterizada) ficará à disposição dos policiais desta Especializada para utilização em serviço;'
+        ],
+        sequences: {
+          delegados: ['Dr. Carlos', 'Dr. Heleno', 'Dra. Ana Luiza'],
+          epj: ['Lediane', 'Fernanda', 'Pamela', 'Adriane'],
+          ipj: ['Neilson', 'Coelho', 'Fernando', 'Avalos', 'Suzanne', 'Bosco', 'Moraes']
+        },
+        brasaoBase64: '',
+        brasaoHidden: false,
+        brasaoSize: 72
+      };
+    }
+
+    function createDecember2026Scale() {
+      return {
+        id: '2026-12',
+        year: 2026,
+        month: 12,
+        days: [
+          { day: 1,  weekday: 'Terça',   type: 'util',    delegado: 'Dr. Carlos',     escrivao: 'Lediane',  escrivaoBold: false, ipj: 'Coelho',   cepol: '' },
+          { day: 2,  weekday: 'Quarta',  type: 'util',    delegado: 'Dr. Carlos',     escrivao: 'Fernanda', escrivaoBold: true,  ipj: 'Fernando', cepol: '' },
+          { day: 3,  weekday: 'Quinta',  type: 'util',    delegado: 'Dr. Carlos',     escrivao: 'Adriane',  escrivaoBold: false, ipj: 'Avalos',   cepol: '' },
+          { day: 4,  weekday: 'Sexta',   type: 'util',    delegado: 'Dr. Carlos',     escrivao: 'Lediane',  escrivaoBold: false, ipj: 'Suzanne',  cepol: '' },
+          { day: 5,  weekday: 'SABADO',  type: 'sabado',  delegado: '',               escrivao: '',         escrivaoBold: false, ipj: '',         cepol: '' },
+          { day: 6,  weekday: 'DOMINGO', type: 'domingo', delegado: '',               escrivao: '',         escrivaoBold: false, ipj: '',         cepol: '' },
+          { day: 7,  weekday: 'Segunda', type: 'util',    delegado: 'Dr. Heleno',     escrivao: 'Fernanda', escrivaoBold: false, ipj: 'Bosco',    cepol: '' },
+          { day: 8,  weekday: 'Terça',   type: 'util',    delegado: 'Dr. Heleno',     escrivao: 'Adriane',  escrivaoBold: false, ipj: 'Moraes',   cepol: '' },
+          { day: 9,  weekday: 'Quarta',  type: 'util',    delegado: 'Dr. Heleno',     escrivao: 'Lediane',  escrivaoBold: false, ipj: 'Neilson',  cepol: '' },
+          { day: 10, weekday: 'Quinta',  type: 'util',    delegado: 'Dr. Heleno',     escrivao: 'Pamela',   escrivaoBold: false, ipj: 'Coelho',   cepol: '' },
+          { day: 11, weekday: 'Sexta',   type: 'util',    delegado: 'Dr. Heleno',     escrivao: 'Adriane',  escrivaoBold: false, ipj: 'Fernando', cepol: '' },
+          { day: 12, weekday: 'SABADO',  type: 'sabado',  delegado: '',               escrivao: '',         escrivaoBold: false, ipj: '',         cepol: '' },
+          { day: 13, weekday: 'DOMINGO', type: 'domingo', delegado: '',               escrivao: '',         escrivaoBold: false, ipj: '',         cepol: '' },
+          { day: 14, weekday: 'Segunda', type: 'util',    delegado: 'Dra. Ana Luiza', escrivao: 'Lediane',  escrivaoBold: false, ipj: 'Avalos',   cepol: '' },
+          { day: 15, weekday: 'Terça',   type: 'util',    delegado: 'Dra. Ana Luiza', escrivao: 'Pamela',   escrivaoBold: false, ipj: 'Suzanne',  cepol: '' },
+          { day: 16, weekday: 'Quarta',  type: 'util',    delegado: 'Dra. Ana Luiza', escrivao: 'Adriane',  escrivaoBold: false, ipj: 'Bosco',    cepol: '' },
+          { day: 17, weekday: 'Quinta',  type: 'util',    delegado: 'Dra. Ana Luiza', escrivao: 'Lediane',  escrivaoBold: false, ipj: 'Moraes',   cepol: '' },
+          { day: 18, weekday: 'Sexta',   type: 'util',    delegado: 'Dra. Ana Luiza', escrivao: 'Pamela',   escrivaoBold: false, ipj: 'Neilson',  cepol: '' },
+          { day: 19, weekday: 'SABADO',  type: 'sabado',  delegado: '',               escrivao: '',         escrivaoBold: false, ipj: '',         cepol: '' },
+          { day: 20, weekday: 'DOMINGO', type: 'domingo', delegado: '',               escrivao: '',         escrivaoBold: false, ipj: '',         cepol: '' },
+          { day: 21, weekday: 'Segunda', type: 'util',    delegado: 'Dr. Carlos',     escrivao: 'Adriane',  escrivaoBold: false, ipj: 'Coelho',   cepol: '' },
+          { day: 22, weekday: 'Terça',   type: 'util',    delegado: 'Dr. Carlos',     escrivao: 'Lediane',  escrivaoBold: false, ipj: 'Fernando', cepol: '' },
+          { day: 23, weekday: 'Quarta',  type: 'util',    delegado: 'Dr. Carlos',     escrivao: 'Pamela',   escrivaoBold: false, ipj: 'Bosco',    cepol: '' },
+          { day: 24, weekday: 'Quinta',  type: 'recesso', delegado: 'RECESSO',        escrivao: 'RECESSO',  escrivaoBold: false, ipj: '',         cepol: '' },
+          { day: 25, weekday: 'Sexta',   type: 'recesso', delegado: 'RECESSO',        escrivao: 'RECESSO',  escrivaoBold: false, ipj: '',         cepol: '' },
+          { day: 26, weekday: 'SABADO',  type: 'sabado',  delegado: '',               escrivao: '',         escrivaoBold: false, ipj: '',         cepol: '' },
+          { day: 27, weekday: 'DOMINGO', type: 'domingo', delegado: '',               escrivao: '',         escrivaoBold: false, ipj: '',         cepol: '' },
+          { day: 28, weekday: 'Segunda', type: 'util',    delegado: 'Dr. Heleno',     escrivao: 'Fernanda', escrivaoBold: false, ipj: 'Avalos',   cepol: '' },
+          { day: 29, weekday: 'Terça',   type: 'util',    delegado: 'Dr. Heleno',     escrivao: 'Fernanda', escrivaoBold: false, ipj: 'Suzanne',  cepol: '' },
+          { day: 30, weekday: 'Quarta',  type: 'util',    delegado: 'Dr. Heleno',     escrivao: 'Fernanda', escrivaoBold: false, ipj: 'Avalos',   cepol: '' },
+          { day: 31, weekday: 'Quinta',  type: 'recesso', delegado: 'RECESSO',        escrivao: 'RECESSO',  escrivaoBold: false, ipj: '',         cepol: '' }
+        ],
+        vacations: [
+          { matricula: '', name: 'Dra. Ana Luiza', start: '2026-11-23', end: '2026-12-02' },
+          { matricula: '', name: 'Pamela',         start: '2026-11-30', end: '2026-12-09' },
+          { matricula: '', name: 'Fernanda',       start: '2026-12-08', end: '2026-12-18' }
+        ],
+        leaves: [],
+        observations: [...DEFAULT_OBSERVATIONS],
+        signatureDate: 'Campo Grande - MS, 26 de novembro de 2026.',
+        signatureName: 'Dr. Carlos Eduardo Trevelin Millan',
+        signatureRole: 'Delegado de Polícia Titular',
+        signatureUnit: 'DEDFAZ/MS',
+        swaps: []
+      };
+    }
+
+    const state = {
+      appId: (typeof window.__app_id !== 'undefined' && window.__app_id) ? window.__app_id : 'escala-dedfaz',
+      db: null,
+      fbModules: null,
+      fbUsingPreviewPath: false,
+      user: null,
+      firebaseReady: false,
+      locked: false,
+      dirty: false,
+      currentScaleId: '2026-12',
+      validationIssues: [],
+      config: createDefaultConfig(),
+      scales: {
+        '2026-12': createDecember2026Scale()
+      }
+    };
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function isoDate(year, month, day) { return `${year}-${pad2(month)}-${pad2(day)}`; }
+
+    function formatDateBR(iso) {
+      if (!iso || typeof iso !== 'string') return '';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function isDateInRange(dateIso, startIso, endIso) {
+      if (!dateIso || !startIso || !endIso) return false;
+      return dateIso >= startIso && dateIso <= endIso;
+    }
+
+    function normalizeText(str) {
+      return (str || '')
+        .toString()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/\b(dr|dra|ipj|epj|sig\d*)\.?\b/g, ' ')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function namesMatch(a, b) {
+      const na = normalizeText(a);
+      const nb = normalizeText(b);
+      if (!na || !nb) return false;
+      if (na === nb) return true;
+
+      const hasLuana = na.includes('luana') || nb.includes('luana');
+      const hasCelso = na.includes('celso') || nb.includes('celso');
+      if (hasLuana && !hasCelso && (na === 'coelho' || nb === 'coelho')) return false;
+
+      const ta = na.split(' ');
+      const tb = nb.split(' ');
+      if (ta.length === 1) return tb.includes(ta[0]);
+      if (tb.length === 1) return ta.includes(tb[0]);
+
+      const [shorter, longer] = ta.length <= tb.length ? [ta, tb] : [tb, ta];
+      return shorter.every(tok => longer.includes(tok));
+    }
+
+    function isPersonAway(scale, personName, dateIso) {
+      if (!scale || !personName || !dateIso) return false;
+      const list = [...(scale.vacations || []), ...(scale.leaves || [])];
+      return list.some(item => namesMatch(item.name, personName) && isDateInRange(dateIso, item.start, item.end));
+    }
+
+    function getCurrentScale() {
+      if (!state.scales[state.currentScaleId]) {
+        const keys = Object.keys(state.scales).sort();
+        if (keys.length > 0) state.currentScaleId = keys[keys.length - 1];
+      }
+      return state.scales[state.currentScaleId];
+    }
+
+    function getRoleForDelegado(name) {
+      if (!name) return 'Delegado de Polícia Titular';
+      if (name.trim().startsWith('Dra.')) return 'Delegada de Polícia Titular';
+      return 'Delegado de Polícia Titular';
+    }
+
+    function escapeHtml(s) {
+      return (s || '').toString()
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/"/g, '&quot;');
+    }
+
+    function computeEaster(year) {
+      const a = year % 19;
+      const b = Math.floor(year / 100);
+      const c = year % 100;
+      const d = Math.floor(b / 4);
+      const e = b % 4;
+      const f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4);
+      const k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31);
+      const day = ((h + l - 7 * m + 114) % 31) + 1;
+      return new Date(year, month - 1, day);
+    }
+
+    function addDays(dt, n) {
+      const copy = new Date(dt.getTime());
+      copy.setDate(copy.getDate() + n);
+      return copy;
+    }
+
+    function getHolidaysForMonth(year, month) {
+      const map = {};
+      const addFixed = (m, d, label, kind = 'feriado') => {
+        if (m === month) map[d] = { label, kind };
+      };
+
+      addFixed(1, 1, 'Confraternização Universal', 'feriado');
+      addFixed(4, 21, 'Tiradentes', 'feriado');
+      addFixed(5, 1, 'Dia do Trabalho', 'feriado');
+      addFixed(9, 7, 'Independência do Brasil', 'feriado');
+      addFixed(10, 12, 'N. Sra. Aparecida', 'feriado');
+      addFixed(11, 2, 'Finados', 'feriado');
+      addFixed(11, 15, 'Proclamação da República', 'feriado');
+      addFixed(11, 20, 'Consciência Negra', 'feriado');
+      addFixed(12, 25, 'Natal', 'feriado');
+
+      addFixed(6, 13, 'Santo Antônio (Campo Grande)', 'feriado');
+      addFixed(8, 26, 'Aniversário de Campo Grande', 'feriado');
+      addFixed(10, 11, 'Criação do Estado de MS', 'feriado');
+
+      const easter = computeEaster(year);
+      [
+        { dt: addDays(easter, -48), label: 'Carnaval (Segunda)', kind: 'facultativo' },
+        { dt: addDays(easter, -47), label: 'Carnaval (Terça)', kind: 'feriado' },
+        { dt: addDays(easter, -2),  label: 'Sexta-feira da Paixão', kind: 'feriado' },
+        { dt: addDays(easter, 60),  label: 'Corpus Christi', kind: 'facultativo' }
+      ].forEach(item => {
+        if (item.dt.getMonth() + 1 === month) {
+          map[item.dt.getDate()] = { label: item.label, kind: item.kind };
+        }
+      });
+
+      return map;
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
+          version: 1,
+          savedAt: new Date().toISOString(),
+          currentScaleId: state.currentScaleId,
+          config: state.config,
+          scales: state.scales
+        }));
+      } catch (err) {
+        console.warn('Falha ao salvar no localStorage:', err);
+      }
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.config && parsed.config.roster && parsed.config.sequences) {
+          state.config = { ...createDefaultConfig(), ...parsed.config };
+        }
+        if (parsed && parsed.scales && Object.keys(parsed.scales).length > 0) {
+          state.scales = parsed.scales;
+        }
+        if (parsed && parsed.currentScaleId && state.scales[parsed.currentScaleId]) {
+          state.currentScaleId = parsed.currentScaleId;
+        } else {
+          const keys = Object.keys(state.scales).sort();
+          if (keys.length) state.currentScaleId = keys[keys.length - 1];
+        }
+      } catch (err) {
+        console.warn('Erro ao ler localStorage:', err);
+      }
+    }
+
+    function markDirty() {
+      state.dirty = true;
+      saveLocalState();
+      if (state.firebaseReady && state.user) {
+        updateCloudBadge('dirty', 'Alterações não salvas na nuvem');
+      } else {
+        updateCloudBadge('offline', 'Salvo neste computador');
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-600/80 text-emerald-200',
+        warn: 'bg-amber-950/95 border-amber-600/80 text-amber-200',
+        error: 'bg-red-950/95 border-red-600/80 text-red-200',
+        info: 'bg-[#0d1117]/95 border-sky-600/80 text-sky-200'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border shadow-lg text-xs font-medium transition-opacity duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    function openModal({ title, bodyHtml, buttons = [] }) {
+      const backdrop = document.getElementById('modal-backdrop');
+      document.getElementById('modal-title').textContent = title || '';
+      document.getElementById('modal-body').innerHTML = bodyHtml || '';
+      const footer = document.getElementById('modal-footer');
+      footer.innerHTML = '';
+      buttons.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b.label;
+        btn.className = b.className || 'px-4 py-2 rounded-lg text-xs text-gray-300 hover:bg-gray-800';
+        btn.addEventListener('click', () => b.onClick && b.onClick(closeModal));
+        footer.appendChild(btn);
+      });
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    }
+
+    document.getElementById('modal-close-x').addEventListener('click', closeModal);
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    function updateCloudBadge(status, label) {
+      const badge = document.getElementById('cloud-status-badge');
+      const detail = document.getElementById('config-sync-detail');
+      const dots = {
+        synced: 'bg-emerald-400',
+        saving: 'bg-sky-400 animate-pulse',
+        dirty: 'bg-amber-400',
+        offline: 'bg-gray-400'
+      };
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full ${dots[status] || dots.offline}"></span><span>${escapeHtml(label)}</span>`;
+      if (detail) detail.textContent = label;
+    }
+
+    function resolveFirebaseConfig() {
+      if (typeof window.__firebase_config !== 'undefined' && window.__firebase_config) {
+        state.fbUsingPreviewPath = true;
+        return typeof window.__firebase_config === 'string'
+          ? JSON.parse(window.__firebase_config)
+          : window.__firebase_config;
+      }
+      if (DEFAULT_FIREBASE_CONFIG && typeof DEFAULT_FIREBASE_CONFIG === 'object' && DEFAULT_FIREBASE_CONFIG.projectId) {
+        state.fbUsingPreviewPath = false;
+        return DEFAULT_FIREBASE_CONFIG;
+      }
+      try {
+        const stored = localStorage.getItem(LOCAL_FB_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (parsed && parsed.projectId) {
+            state.fbUsingPreviewPath = false;
+            return parsed;
+          }
+        }
+      } catch (e) { /* ignora JSON inválido */ }
+      return null;
+    }
+
+    function getScalesCollectionRef() {
+      const { collection } = state.fbModules;
+      return state.fbUsingPreviewPath
+        ? collection(state.db, 'artifacts', state.appId, 'public', 'data', 'escala_dedfaz_scales')
+        : collection(state.db, 'escala_dedfaz_scales');
+    }
+
+    function getScaleDocRef(scaleId) {
+      const { doc } = state.fbModules;
+      return state.fbUsingPreviewPath
+        ? doc(state.db, 'artifacts', state.appId, 'public', 'data', 'escala_dedfaz_scales', scaleId)
+        : doc(state.db, 'escala_dedfaz_scales', scaleId);
+    }
+
+    function getConfigDocRef() {
+      const { doc } = state.fbModules;
+      return state.fbUsingPreviewPath
+        ? doc(state.db, 'artifacts', state.appId, 'public', 'data', 'escala_dedfaz_config', 'global')
+        : doc(state.db, 'escala_dedfaz_config', 'global');
+    }
+
+    async function initFirebase() {
+      const fbConfig = resolveFirebaseConfig();
+      const fbInput = document.getElementById('config-firebase-input');
+      if (fbInput && fbConfig && !state.fbUsingPreviewPath) {
+        fbInput.value = JSON.stringify(fbConfig, null, 2);
+      }
+
+      if (!fbConfig) {
+        state.firebaseReady = false;
+        updateCloudBadge('offline', 'Modo Local (salvo no PC)');
+        return;
+      }
+
+      try {
+        updateCloudBadge('saving', 'Conectando à nuvem...');
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+        ]);
+
+        state.fbModules = fsMod;
+        const appName = 'escala-dedfaz-app';
+        const existing = appMod.getApps().find(a => a.name === appName);
+        const app = existing || appMod.initializeApp(fbConfig, appName);
+        const auth = authMod.getAuth(app);
+        const db = fsMod.getFirestore(app);
+        state.db = db;
+
+        if (typeof window.__initial_auth_token !== 'undefined' && window.__initial_auth_token) {
+          await authMod.signInWithCustomToken(auth, window.__initial_auth_token);
+        } else if (!auth.currentUser) {
+          await authMod.signInAnonymously(auth);
+        }
+        state.user = auth.currentUser;
+        document.getElementById('config-user-id').textContent = state.user?.uid || 'anônimo';
+
+        if (!state.user) {
+          updateCloudBadge('offline', 'Modo Local (sem auth)');
+          return;
+        }
+        state.firebaseReady = true;
+
+        fsMod.onSnapshot(getScalesCollectionRef(), (snapshot) => {
+          if (snapshot.empty) {
+            const firstScale = state.scales['2026-12'] || getCurrentScale();
+            if (firstScale) saveScaleToCloud(firstScale, true);
+            return;
+          }
+          let changed = false;
+          snapshot.docChanges().forEach(change => {
+            if (change.type === 'added' || change.type === 'modified') {
+              const data = change.doc.data();
+              if (data && data.id) {
+                state.scales[data.id] = {
+                  ...data,
+                  days: typeof data.daysJson === 'string' ? JSON.parse(data.daysJson) : (data.days || []),
+                  vacations: data.vacations || [],
+                  leaves: data.leaves || [],
+                  observations: data.observations || [...DEFAULT_OBSERVATIONS],
+                  swaps: data.swaps || []
+                };
+                changed = true;
+              }
+            } else if (change.type === 'removed') {
+              delete state.scales[change.doc.id];
+              changed = true;
+            }
+          });
+          if (changed && !state.dirty) {
+            if (!state.scales[state.currentScaleId]) {
+              const keys = Object.keys(state.scales).sort();
+              if (keys.length) state.currentScaleId = keys[keys.length - 1];
+            }
+            saveLocalState();
+            renderAll();
+          }
+          updateCloudBadge('synced', 'Sincronizado na nuvem');
+        }, (err) => {
+          console.error('Erro onSnapshot scales:', err);
+          updateCloudBadge('offline', 'Erro de leitura (modo local)');
+        });
+
+        fsMod.onSnapshot(getConfigDocRef(), (snap) => {
+          if (!snap.exists()) {
+            saveConfigToCloud(true);
+            return;
+          }
+          const data = snap.data();
+          if (data) {
+            state.config = {
+              roster: typeof data.rosterJson === 'string' ? JSON.parse(data.rosterJson) : (data.roster || state.config.roster),
+              vehicles: data.vehicles || state.config.vehicles,
+              sequences: data.sequences || state.config.sequences,
+              brasaoBase64: data.brasaoBase64 || '',
+              brasaoHidden: Boolean(data.brasaoHidden),
+              brasaoSize: data.brasaoSize || 72
+            };
+            saveLocalState();
+            renderAll();
+          }
+        }, (err) => {
+          console.error('Erro onSnapshot config:', err);
+        });
+
+        updateCloudBadge('synced', 'Sincronizado na nuvem');
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        state.firebaseReady = false;
+        updateCloudBadge('offline', 'Modo Local (nuvem indisponível)');
+      }
+    }
+
+    async function saveScaleToCloud(scale, silent = false) {
+      if (!scale) return;
+      state.scales[scale.id] = scale;
+      saveLocalState();
+
+      if (!state.firebaseReady || !state.user || !state.fbModules) {
+        state.dirty = false;
+        updateCloudBadge('offline', 'Salvo neste computador');
+        if (!silent) showToast(`Escala ${scale.id} salva neste computador!`, 'success');
+        return;
+      }
+
+      try {
+        updateCloudBadge('saving', 'Salvando na nuvem...');
+        await state.fbModules.setDoc(getScaleDocRef(scale.id), {
+          id: scale.id,
+          year: scale.year,
+          month: scale.month,
+          daysJson: JSON.stringify(scale.days),
+          vacations: scale.vacations || [],
+          leaves: scale.leaves || [],
+          observations: scale.observations || [],
+          signatureDate: scale.signatureDate || '',
+          signatureName: scale.signatureName || '',
+          signatureRole: scale.signatureRole || '',
+          signatureUnit: scale.signatureUnit || '',
+          swaps: scale.swaps || [],
+          updatedAt: new Date().toISOString()
+        });
+        state.dirty = false;
+        updateCloudBadge('synced', 'Sincronizado na nuvem');
+        if (!silent) showToast(`Escala ${scale.id} salva na nuvem!`, 'success');
+      } catch (err) {
+        console.error('Erro ao salvar escala:', err);
+        updateCloudBadge('dirty', 'Erro ao salvar na nuvem (salvo local)');
+        if (!silent) showToast('Não foi possível salvar na nuvem (mantido salvo localmente).', 'error');
+      }
+    }
+
+    async function saveConfigToCloud(silent = false) {
+      saveLocalState();
+      if (!state.firebaseReady || !state.user || !state.fbModules) {
+        if (!silent) showToast('Configurações salvas neste computador!', 'success');
+        return;
+      }
+      try {
+        updateCloudBadge('saving', 'Salvando na nuvem...');
+        await state.fbModules.setDoc(getConfigDocRef(), {
+          rosterJson: JSON.stringify(state.config.roster),
+          vehicles: state.config.vehicles,
+          sequences: state.config.sequences,
+          brasaoBase64: state.config.brasaoBase64 || '',
+          brasaoHidden: Boolean(state.config.brasaoHidden),
+          brasaoSize: state.config.brasaoSize || 72,
+          updatedAt: new Date().toISOString()
+        });
+        updateCloudBadge('synced', 'Sincronizado na nuvem');
+        if (!silent) showToast('Configurações salvas na nuvem!', 'success');
+      } catch (err) {
+        console.error('Erro ao salvar config:', err);
+        if (!silent) showToast('Erro ao salvar configurações na nuvem (mantido local).', 'error');
+      }
+    }
+
+    function validateScale(scale) {
+      const issues = [];
+      const seqIpj = state.config.sequences.ipj || [];
+      const seqEpj = state.config.sequences.epj || [];
+
+      if (!scale.signatureName || scale.signatureName.trim() === '') {
+        issues.push({ day: 0, level: 'error', msg: 'Delegado Titular não informado para assinatura (Página 3).' });
+      }
+
+      let expectedIpjIdx = null;
+      let expectedEpjIdx = null;
+
+      scale.days.forEach(d => {
+        if (d.type !== 'util') return;
+        const dateIso = isoDate(scale.year, scale.month, d.day);
+
+        if (!d.delegado || d.delegado.trim() === '') {
+          issues.push({ day: d.day, level: 'error', msg: `Dia ${pad2(d.day)}: Delegado não preenchido.` });
+        }
+        if (!d.escrivao || d.escrivao.trim() === '') {
+          issues.push({ day: d.day, level: 'error', msg: `Dia ${pad2(d.day)}: Escrivão(ã) não preenchido(a).` });
+        }
+        if (!d.ipj || d.ipj.trim() === '') {
+          issues.push({ day: d.day, level: 'error', msg: `Dia ${pad2(d.day)}: IPJ (Apoio) não preenchido.` });
+        }
+
+        ['delegado', 'escrivao', 'ipj'].forEach(field => {
+          const val = d[field];
+          if (val && isPersonAway(scale, val, dateIso)) {
+            issues.push({ day: d.day, level: 'error', msg: `Dia ${pad2(d.day)}: ${val} está em período de férias ou afastamento.` });
+          }
+        });
+
+        if (seqIpj.length > 0 && d.ipj) {
+          const idx = seqIpj.findIndex(n => namesMatch(n, d.ipj));
+          if (idx !== -1) {
+            if (expectedIpjIdx !== null) {
+              let tries = 0;
+              while (tries < seqIpj.length && isPersonAway(scale, seqIpj[expectedIpjIdx], dateIso)) {
+                expectedIpjIdx = (expectedIpjIdx + 1) % seqIpj.length;
+                tries++;
+              }
+              if (idx !== expectedIpjIdx) {
+                issues.push({
+                  day: d.day,
+                  level: 'warn',
+                  msg: `Dia ${pad2(d.day)} (IPJ): Escalado ${d.ipj}, mas a sequência indicava ${seqIpj[expectedIpjIdx]}.`
+                });
+              }
+            }
+            expectedIpjIdx = (idx + 1) % seqIpj.length;
+          }
+        }
+
+        if (seqEpj.length > 0 && d.escrivao) {
+          const idx = seqEpj.findIndex(n => namesMatch(n, d.escrivao));
+          if (idx !== -1) {
+            if (expectedEpjIdx !== null) {
+              let tries = 0;
+              while (tries < seqEpj.length && isPersonAway(scale, seqEpj[expectedEpjIdx], dateIso)) {
+                expectedEpjIdx = (expectedEpjIdx + 1) % seqEpj.length;
+                tries++;
+              }
+              if (idx !== expectedEpjIdx) {
+                issues.push({
+                  day: d.day,
+                  level: 'warn',
+                  msg: `Dia ${pad2(d.day)} (EPJ): Escalado(a) ${d.escrivao}, mas a sequência indicava ${seqEpj[expectedEpjIdx]}.`
+                });
+              }
+            }
+            expectedEpjIdx = (idx + 1) % seqEpj.length;
+          }
+        }
+      });
+
+      state.validationIssues = issues;
+      return issues;
+    }
+
+    function applyAutoSequence(scale, startDelIdx = 0, startEpjIdx = 0, startIpjIdx = 0) {
+      const seqDel = state.config.sequences.delegados || [];
+      const seqEpj = state.config.sequences.epj || [];
+      const seqIpj = state.config.sequences.ipj || [];
+
+      let delIdx = seqDel.length ? startDelIdx % seqDel.length : 0;
+      let epjIdx = seqEpj.length ? startEpjIdx % seqEpj.length : 0;
+      let ipjIdx = seqIpj.length ? startIpjIdx % seqIpj.length : 0;
+      let prevWasWeekend = false;
+      let hasAssignedAnyBusinessDay = false;
+
+      scale.days.forEach((d) => {
+        if (d.type === 'sabado' || d.type === 'domingo') {
+          d.delegado = '';
+          d.escrivao = '';
+          d.ipj = '';
+          if (hasAssignedAnyBusinessDay) prevWasWeekend = true;
+          return;
+        }
+        if (d.type === 'recesso' || d.type === 'feriado' || d.type === 'facultativo') {
+          const label = d.type === 'recesso' ? 'RECESSO' : (d.type === 'feriado' ? 'FERIADO' : 'PONTO FACULTATIVO');
+          d.delegado = label;
+          d.escrivao = label;
+          d.ipj = '';
+          return;
+        }
+
+        const dateIso = isoDate(scale.year, scale.month, d.day);
+
+        if (prevWasWeekend && seqDel.length > 0) {
+          delIdx = (delIdx + 1) % seqDel.length;
+          prevWasWeekend = false;
+        }
+        hasAssignedAnyBusinessDay = true;
+
+        if (seqDel.length > 0) {
+          let tries = 0;
+          let tmp = delIdx;
+          while (tries < seqDel.length && isPersonAway(scale, seqDel[tmp], dateIso)) {
+            tmp = (tmp + 1) % seqDel.length;
+            tries++;
+          }
+          d.delegado = tries < seqDel.length ? seqDel[tmp] : '';
+        }
+
+        if (seqEpj.length > 0) {
+          let tries = 0;
+          while (tries < seqEpj.length && isPersonAway(scale, seqEpj[epjIdx], dateIso)) {
+            epjIdx = (epjIdx + 1) % seqEpj.length;
+            tries++;
+          }
+          if (tries < seqEpj.length) {
+            d.escrivao = seqEpj[epjIdx];
+            epjIdx = (epjIdx + 1) % seqEpj.length;
+          } else {
+            d.escrivao = '';
+          }
+          d.escrivaoBold = false;
+        }
+
+        if (seqIpj.length > 0) {
+          let tries = 0;
+          while (tries < seqIpj.length && isPersonAway(scale, seqIpj[ipjIdx], dateIso)) {
+            ipjIdx = (ipjIdx + 1) % seqIpj.length;
+            tries++;
+          }
+          if (tries < seqIpj.length) {
+            d.ipj = seqIpj[ipjIdx];
+            ipjIdx = (ipjIdx + 1) % seqIpj.length;
+          } else {
+            d.ipj = '';
+          }
+        }
+      });
+    }
+
+    function renderAll() {
+      renderMonthSelector();
+      renderBrasaoUI();
+      renderScaleTab();
+      renderRosterTab();
+      renderObsTab();
+      renderPrintArea();
+      const mc = document.getElementById('config-months-count');
+      if (mc) mc.textContent = String(Object.keys(state.scales).length);
+    }
+
+    function renderMonthSelector() {
+      const sel = document.getElementById('month-selector');
+      const keys = Object.keys(state.scales).sort();
+      sel.innerHTML = '';
+      keys.forEach(k => {
+        const sc = state.scales[k];
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = `${MONTHS_PT[sc.month - 1]} / ${sc.year}`;
+        if (k === state.currentScaleId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function getShieldFallbackSvg(classes = 'w-6 h-6 text-sky-400') {
+      return `<svg class="${classes}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>`;
+    }
+
+    function getEffectiveBrasaoSrc(forPrint = false) {
+      if (state.config.brasaoHidden) return '';
+      if (state.config.brasaoBase64) return state.config.brasaoBase64;
+      return forPrint ? DEFAULT_BRASAO_PRINT : DEFAULT_BRASAO_HEADER;
+    }
+
+    function renderBrasaoUI() {
+      const wrap = document.getElementById('header-brasao-wrap');
+      const preview = document.getElementById('config-brasao-preview');
+      const range = document.getElementById('brasao-size-range');
+      const valLabel = document.getElementById('brasao-size-val');
+      range.value = state.config.brasaoSize || 72;
+      valLabel.textContent = range.value;
+
+      const headerSrc = getEffectiveBrasaoSrc(false);
+      const previewSrc = getEffectiveBrasaoSrc(true);
+
+      if (headerSrc) {
+        const img = document.createElement('img');
+        img.src = headerSrc;
+        img.alt = 'Brasão DEDFAZ';
+        img.className = 'w-full h-full object-contain p-0.5';
+        img.onerror = () => { wrap.innerHTML = getShieldFallbackSvg('w-6 h-6 text-sky-400'); };
+        wrap.innerHTML = '';
+        wrap.appendChild(img);
+      } else {
+        wrap.innerHTML = getShieldFallbackSvg('w-6 h-6 text-sky-400');
+      }
+
+      if (previewSrc) {
+        const imgP = document.createElement('img');
+        imgP.src = previewSrc;
+        imgP.alt = 'Prévia do Brasão';
+        imgP.className = 'w-full h-full object-contain';
+        imgP.onerror = () => { preview.textContent = 'Sem arquivo local (envie uma imagem)'; };
+        preview.innerHTML = '';
+        preview.appendChild(imgP);
+      } else {
+        preview.textContent = 'Brasão oculto';
+      }
+    }
+
+    function renderScaleTab() {
+      const scale = getCurrentScale();
+      if (!scale) return;
+
+      document.getElementById('current-scale-heading').textContent = `${MONTHS_PT[scale.month - 1]} / ${scale.year}`;
+      const issues = validateScale(scale);
+      document.getElementById('validation-count-badge').textContent = String(issues.length);
+
+      const holidays = getHolidaysForMonth(scale.year, scale.month);
+      const issueByDay = {};
+      issues.forEach(it => {
+        if (!issueByDay[it.day]) issueByDay[it.day] = it.level;
+        else if (it.level === 'error') issueByDay[it.day] = 'error';
+      });
+
+      const tbody = document.getElementById('schedule-tbody');
+      tbody.innerHTML = '';
+
+      scale.days.forEach((d, idx) => {
+        const isBlue = ['sabado', 'domingo', 'feriado', 'recesso', 'facultativo'].includes(d.type);
+        const tr = document.createElement('tr');
+        tr.className = isBlue
+          ? 'row-highlight-blue transition-colors'
+          : 'hover:bg-gray-900/60 transition-colors';
+        if (issueByDay[d.day] === 'error') tr.classList.add('row-error');
+        else if (issueByDay[d.day] === 'warn') tr.classList.add('row-warn');
+
+        const disabledAttr = state.locked ? 'disabled' : '';
+        const inputBase = `w-full bg-transparent px-2 py-1 rounded text-sm focus:outline-none focus:bg-black/70 focus:ring-1 focus:ring-sky-500 ${state.locked ? 'cursor-default' : 'cursor-pointer'}`;
+        const hInfo = holidays[d.day];
+        const holidayHint = hInfo ? `<div class="text-[10px] text-sky-300/80 mt-0.5 leading-tight">${escapeHtml(hInfo.label)}</div>` : '';
+
+        tr.innerHTML = `
+          <td class="py-2 px-3 font-medium whitespace-nowrap">
+            <span class="inline-block w-6 text-right mr-2 ${isBlue ? 'text-sky-300 font-bold' : 'text-gray-400'}">${pad2(d.day)}</span>
+            <span class="${isBlue ? 'font-bold text-sky-300' : ''}">${escapeHtml(d.weekday)}</span>
+          </td>
+          <td class="py-2 px-3">
+            <select data-idx="${idx}" data-field="type" ${disabledAttr} class="bg-black/60 border border-gray-700/70 rounded px-1.5 py-1 text-xs ${isBlue ? 'text-sky-300' : 'text-gray-300'} focus:outline-none">
+              <option value="util" ${d.type === 'util' ? 'selected' : ''}>Útil</option>
+              <option value="sabado" ${d.type === 'sabado' ? 'selected' : ''}>Sábado</option>
+              <option value="domingo" ${d.type === 'domingo' ? 'selected' : ''}>Domingo</option>
+              <option value="feriado" ${d.type === 'feriado' ? 'selected' : ''}>Feriado</option>
+              <option value="recesso" ${d.type === 'recesso' ? 'selected' : ''}>Recesso</option>
+              <option value="facultativo" ${d.type === 'facultativo' ? 'selected' : ''}>P. Facult.</option>
+            </select>
+            ${holidayHint}
+          </td>
+          <td class="py-1.5 px-2">
+            <input list="list-delegados" data-idx="${idx}" data-field="delegado" value="${escapeAttr(d.delegado)}" ${disabledAttr} class="${inputBase}" />
+          </td>
+          <td class="py-1.5 px-2">
+            <input list="list-epj" data-idx="${idx}" data-field="escrivao" value="${escapeAttr(d.escrivao)}" ${disabledAttr} class="${inputBase} ${d.escrivaoBold ? 'font-bold text-white' : ''}" />
+          </td>
+          <td class="py-1.5 px-2">
+            <input list="list-ipj" data-idx="${idx}" data-field="ipj" value="${escapeAttr(d.ipj)}" ${disabledAttr} class="${inputBase}" />
+          </td>
+          <td class="py-1.5 px-2">
+            <input data-idx="${idx}" data-field="cepol" value="${escapeAttr(d.cepol || '')}" ${disabledAttr} class="${inputBase}" placeholder="-" />
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      ensureDatalists();
+
+      tbody.querySelectorAll('input, select').forEach(el => {
+        el.addEventListener('change', (e) => {
+          const i = Number(e.target.dataset.idx);
+          const field = e.target.dataset.field;
+          const val = e.target.value;
+          scale.days[i][field] = val;
+          if (field === 'type') {
+            if (val === 'recesso') { scale.days[i].delegado = 'RECESSO'; scale.days[i].escrivao = 'RECESSO'; scale.days[i].ipj = ''; }
+            else if (val === 'feriado') { scale.days[i].delegado = 'FERIADO'; scale.days[i].escrivao = 'FERIADO'; scale.days[i].ipj = ''; }
+            else if (val === 'facultativo') { scale.days[i].delegado = 'PONTO FACULTATIVO'; scale.days[i].escrivao = 'PONTO FACULTATIVO'; scale.days[i].ipj = ''; }
+            else if (val === 'sabado' || val === 'domingo') { scale.days[i].delegado = ''; scale.days[i].escrivao = ''; scale.days[i].ipj = ''; }
+          }
+          markDirty();
+          renderScaleTab();
+          renderPrintArea();
+        });
+      });
+
+      const ipjText = state.config.sequences.ipj.map((n, i) => `${i + 1} ${n}`).join(', ');
+      const epjText = state.config.sequences.epj.map((n, i) => `${i + 1} ${n}`).join(', ');
+      document.getElementById('footer-seq-ipj').textContent = `Sequência dos IPJ: ${ipjText}`;
+      document.getElementById('footer-seq-epj').textContent = `Sequência dos EPJ: ${epjText}`;
+
+      renderAwayTable('vacations-tbody', scale.vacations || [], 'vacations');
+      renderAwayTable('leaves-tbody', scale.leaves || [], 'leaves');
+      renderTitularCard(scale);
+
+      const swapsCard = document.getElementById('swaps-history-card');
+      const swapsList = document.getElementById('swaps-history-list');
+      if (scale.swaps && scale.swaps.length > 0) {
+        swapsCard.classList.remove('hidden');
+        swapsList.innerHTML = scale.swaps.map(s => `<li class="border-l-2 border-sky-500 pl-2">${escapeHtml(s)}</li>`).join('');
+      } else {
+        swapsCard.classList.add('hidden');
+      }
+
+      if (!document.getElementById('validation-panel').classList.contains('hidden')) {
+        renderValidationList();
+      }
+    }
+
+    function renderTitularCard(scale) {
+      const sel = document.getElementById('titular-select');
+      const nameInp = document.getElementById('titular-name-input');
+      const roleInp = document.getElementById('titular-role-input');
+      const unitInp = document.getElementById('titular-unit-input');
+      const dateInp = document.getElementById('titular-date-input');
+      const card = document.getElementById('titular-card');
+      if (!sel || !nameInp) return;
+
+      const dis = state.locked;
+      [sel, nameInp, roleInp, unitInp, dateInp].forEach(el => { el.disabled = dis; });
+
+      const known = [
+        'Dr. Carlos Eduardo Trevelin Millan',
+        'Dra. Ana Luiza Noriler da Silva Carneiro',
+        "Dr. Heleno Sousa de Sant'Ana"
+      ];
+      sel.value = known.includes(scale.signatureName) ? scale.signatureName : '__manual__';
+
+      if (document.activeElement !== nameInp) nameInp.value = scale.signatureName || '';
+      if (document.activeElement !== roleInp) roleInp.value = scale.signatureRole || '';
+      if (document.activeElement !== unitInp) unitInp.value = scale.signatureUnit || 'DEDFAZ/MS';
+      if (document.activeElement !== dateInp) dateInp.value = scale.signatureDate || '';
+
+      if (!scale.signatureName || !scale.signatureName.trim()) {
+        card.classList.remove('border-sky-900/60');
+        card.classList.add('border-red-600/80');
+      } else {
+        card.classList.add('border-sky-900/60');
+        card.classList.remove('border-red-600/80');
+      }
+    }
+
+    function ensureDatalists() {
+      ['delegados', 'epj', 'ipj'].forEach(key => {
+        let dl = document.getElementById(`list-${key}`);
+        if (!dl) {
+          dl = document.createElement('datalist');
+          dl.id = `list-${key}`;
+          document.body.appendChild(dl);
+        }
+        dl.innerHTML = (state.config.sequences[key] || []).map(n => `<option value="${escapeAttr(n)}">`).join('');
+      });
+    }
+
+    function renderAwayTable(tbodyId, arr, key) {
+      const scale = getCurrentScale();
+      const tbody = document.getElementById(tbodyId);
+      tbody.innerHTML = '';
+      if (!arr.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-3 text-center text-gray-500">Nenhum registro cadastrado.</td></tr>`;
+        return;
+      }
+      arr.forEach((item, idx) => {
+        const tr = document.createElement('tr');
+        const dis = state.locked ? 'disabled' : '';
+        tr.innerHTML = `
+          <td class="py-1.5 pr-1"><input ${dis} data-key="${key}" data-idx="${idx}" data-field="matricula" value="${escapeAttr(item.matricula || '')}" class="w-full bg-black border border-gray-700 rounded px-2 py-1 text-white" placeholder="-" /></td>
+          <td class="py-1.5 px-1"><input ${dis} data-key="${key}" data-idx="${idx}" data-field="name" value="${escapeAttr(item.name || '')}" class="w-full bg-black border border-gray-700 rounded px-2 py-1 text-white" /></td>
+          <td class="py-1.5 px-1"><input ${dis} type="date" data-key="${key}" data-idx="${idx}" data-field="start" value="${escapeAttr(item.start || '')}" class="w-full bg-black border border-gray-700 rounded px-1.5 py-1 text-white" /></td>
+          <td class="py-1.5 px-1"><input ${dis} type="date" data-key="${key}" data-idx="${idx}" data-field="end" value="${escapeAttr(item.end || '')}" class="w-full bg-black border border-gray-700 rounded px-1.5 py-1 text-white" /></td>
+          <td class="py-1.5 pl-1 text-right">
+            <button type="button" ${dis} data-del-key="${key}" data-del-idx="${idx}" class="text-red-400 hover:text-red-300 px-1 font-bold" title="Remover">&times;</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          scale[e.target.dataset.key][Number(e.target.dataset.idx)][e.target.dataset.field] = e.target.value;
+          markDirty();
+          renderScaleTab();
+          renderPrintArea();
+        });
+      });
+
+      tbody.querySelectorAll('button[data-del-idx]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const k = e.currentTarget.dataset.delKey;
+          const i = Number(e.currentTarget.dataset.delIdx);
+          scale[k].splice(i, 1);
+          markDirty();
+          renderScaleTab();
+          renderPrintArea();
+        });
+      });
+    }
+
+    function renderValidationList() {
+      const list = document.getElementById('validation-list');
+      const title = document.getElementById('validation-title');
+      if (!state.validationIssues.length) {
+        title.textContent = 'Nenhuma falha encontrada! Escala íntegra.';
+        title.className = 'text-sm font-semibold text-emerald-400';
+        list.innerHTML = `<li class="text-emerald-300">Todos os dias úteis estão preenchidos, sem conflitos de férias, com Delegado Titular informado e dentro da ordem das sequências.</li>`;
+        return;
+      }
+      title.textContent = `${state.validationIssues.length} alerta(s) encontrado(s) nesta escala`;
+      title.className = 'text-sm font-semibold text-amber-300';
+      list.innerHTML = state.validationIssues.map(it => `
+        <li class="flex items-start gap-2">
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold flex-shrink-0 ${it.level === 'error' ? 'bg-red-500/20 text-red-300' : 'bg-amber-500/20 text-amber-300'}">${it.level === 'error' ? 'ERRO' : 'ORDEM'}</span>
+          <span>${escapeHtml(it.msg)}</span>
+        </li>
+      `).join('');
+    }
+
+    function renderRosterTab() {
+      document.getElementById('seq-delegados-input').value = (state.config.sequences.delegados || []).join(', ');
+      document.getElementById('seq-epj-input').value = (state.config.sequences.epj || []).join(', ');
+      document.getElementById('seq-ipj-input').value = (state.config.sequences.ipj || []).join(', ');
+
+      const rc = document.getElementById('roster-container');
+      rc.innerHTML = '';
+      state.config.roster.forEach((sec, sIdx) => {
+        const div = document.createElement('div');
+        div.className = 'bg-black border border-gray-800 rounded-lg p-3 space-y-2';
+        div.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-sky-300 uppercase tracking-wider">${escapeHtml(sec.title)}</h3>
+            <button type="button" data-add-member="${sIdx}" class="text-xs text-sky-400 hover:text-sky-300">+ Adicionar Servidor</button>
+          </div>
+          <div class="space-y-1.5">
+            ${sec.members.length === 0 ? '<p class="text-xs text-gray-500 italic">Seção vazia.</p>' : sec.members.map((m, mIdx) => `
+              <div class="flex flex-col sm:flex-row gap-2 items-center">
+                <input data-sidx="${sIdx}" data-midx="${mIdx}" data-field="name" value="${escapeAttr(m.name)}" class="flex-1 w-full bg-[#0d1117] border border-gray-700 rounded px-2.5 py-1.5 text-xs text-white" placeholder="Nome completo" />
+                <input data-sidx="${sIdx}" data-midx="${mIdx}" data-field="role" value="${escapeAttr(m.role)}" class="flex-1 w-full bg-[#0d1117] border border-gray-700 rounded px-2.5 py-1.5 text-xs text-gray-300" placeholder="Cargo" />
+                <button type="button" data-del-sidx="${sIdx}" data-del-midx="${mIdx}" class="text-red-400 hover:text-red-300 px-2 py-1 text-xs">Remover</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        rc.appendChild(div);
+      });
+
+      rc.querySelectorAll('button[data-add-member]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sIdx = Number(btn.dataset.addMember);
+          state.config.roster[sIdx].members.push({ name: '', role: '' });
+          saveConfigToCloud(true);
+          renderRosterTab();
+          renderPrintArea();
+        });
+      });
+
+      rc.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          state.config.roster[Number(e.target.dataset.sidx)].members[Number(e.target.dataset.midx)][e.target.dataset.field] = e.target.value;
+          saveConfigToCloud(true);
+          renderPrintArea();
+        });
+      });
+
+      rc.querySelectorAll('button[data-del-midx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.config.roster[Number(btn.dataset.delSidx)].members.splice(Number(btn.dataset.delMidx), 1);
+          saveConfigToCloud(true);
+          renderRosterTab();
+          renderPrintArea();
+        });
+      });
+
+      const vc = document.getElementById('vehicles-container');
+      vc.innerHTML = '';
+      state.config.vehicles.forEach((v, i) => {
+        const row = document.createElement('div');
+        row.className = 'flex gap-2 items-start';
+        row.innerHTML = `
+          <textarea data-vidx="${i}" rows="2" class="flex-1 bg-black border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white focus:border-sky-500 focus:outline-none">${escapeHtml(v)}</textarea>
+          <button type="button" data-del-vidx="${i}" class="px-2 py-1.5 text-xs text-red-400 hover:text-red-300">Remover</button>
+        `;
+        vc.appendChild(row);
+      });
+
+      vc.querySelectorAll('textarea').forEach(ta => {
+        ta.addEventListener('change', (e) => {
+          state.config.vehicles[Number(e.target.dataset.vidx)] = e.target.value;
+          saveConfigToCloud(true);
+          renderPrintArea();
+        });
+      });
+      vc.querySelectorAll('button[data-del-vidx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.config.vehicles.splice(Number(btn.dataset.delVidx), 1);
+          saveConfigToCloud(true);
+          renderRosterTab();
+          renderPrintArea();
+        });
+      });
+    }
+
+    function renderObsTab() {
+      const scale = getCurrentScale();
+      if (!scale) return;
+
+      const oc = document.getElementById('obs-container');
+      oc.innerHTML = '';
+      (scale.observations || []).forEach((obs, i) => {
+        const row = document.createElement('div');
+        row.className = 'flex gap-2 items-start';
+        row.innerHTML = `
+          <span class="text-xs text-gray-500 pt-2 w-6 text-right">${i + 1}.</span>
+          <textarea data-oidx="${i}" rows="2" class="flex-1 bg-black border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white focus:border-sky-500 focus:outline-none">${escapeHtml(obs)}</textarea>
+          <button type="button" data-del-oidx="${i}" class="px-2 py-1.5 text-xs text-red-400 hover:text-red-300">Remover</button>
+        `;
+        oc.appendChild(row);
+      });
+
+      oc.querySelectorAll('textarea').forEach(ta => {
+        ta.addEventListener('change', (e) => {
+          scale.observations[Number(e.target.dataset.oidx)] = e.target.value;
+          markDirty();
+          renderPrintArea();
+        });
+      });
+      oc.querySelectorAll('button[data-del-oidx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          scale.observations.splice(Number(btn.dataset.delOidx), 1);
+          markDirty();
+          renderObsTab();
+          renderPrintArea();
+        });
+      });
+
+      const dInp = document.getElementById('sig-date-input');
+      const nInp = document.getElementById('sig-name-input');
+      const rInp = document.getElementById('sig-role-input');
+      const uInp = document.getElementById('sig-unit-input');
+      if (document.activeElement !== dInp) dInp.value = scale.signatureDate || '';
+      if (document.activeElement !== nInp) nInp.value = scale.signatureName || '';
+      if (document.activeElement !== rInp) rInp.value = scale.signatureRole || '';
+      if (document.activeElement !== uInp) uInp.value = scale.signatureUnit || '';
+    }
+
+    function renderPrintArea() {
+      const scale = getCurrentScale();
+      if (!scale) return;
+      const monthName = MONTHS_PT[scale.month - 1];
+      const brasaoSrc = getEffectiveBrasaoSrc(true);
+      const brasaoHtml = brasaoSrc
+        ? `<img src="${escapeAttr(brasaoSrc)}" class="print-brasao" style="height:${state.config.brasaoSize || 72}px;" alt="Brasão DEDFAZ" onerror="this.style.display='none';" />`
+        : '';
+
+      const rosterRows = state.config.roster.map(sec => {
+        const header = `<tr><td colspan="2" class="print-section-header">${escapeHtml(sec.title)}</td></tr>`;
+        const members = sec.members.length
+          ? sec.members.map(m => `<tr><td style="width:52%;"><strong>${escapeHtml(m.name)}</strong></td><td style="width:48%;">${escapeHtml(m.role)}</td></tr>`).join('')
+          : `<tr><td colspan="2" style="height:14px;"></td></tr>`;
+        return header + members;
+      }).join('');
+
+      const bullets = state.config.vehicles.map(v => `<li>${escapeHtml(v)}</li>`).join('');
+
+      const dayRows = scale.days.map(d => {
+        const isBoldDay = d.type === 'sabado' || d.type === 'domingo';
+        return `
+          <tr>
+            <td style="width:6%; text-align:center;">${pad2(d.day)}</td>
+            <td style="width:16%; ${isBoldDay ? 'font-weight:bold;' : ''}">${escapeHtml(d.weekday)}</td>
+            <td style="width:20%; text-align:center;">${escapeHtml(d.delegado || '')}</td>
+            <td style="width:20%; text-align:center; ${d.escrivaoBold ? 'font-weight:bold;' : ''}">${escapeHtml(d.escrivao || '')}</td>
+            <td style="width:22%; text-align:center;">${escapeHtml(d.ipj || '')}</td>
+            <td style="width:16%; text-align:center;">${escapeHtml(d.cepol || '')}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const ipjSeqStr = state.config.sequences.ipj.map((n, i) => `${i + 1} ${n}`).join(', ');
+      const epjSeqStr = state.config.sequences.epj.map((n, i) => `${i + 1} ${n}`).join(', ');
+
+      const vacList = scale.vacations || [];
+      const vacRows = vacList.map(v => `
+        <tr>
+          <td style="width:16%;">${escapeHtml(v.matricula || '')}</td>
+          <td style="width:44%; text-align:center;">${escapeHtml(v.name || '')}</td>
+          <td style="width:20%; text-align:center;">${formatDateBR(v.start)}</td>
+          <td style="width:20%; text-align:center;">${formatDateBR(v.end)}</td>
+        </tr>
+      `).join('') + (vacList.length < 3 ? `<tr><td colspan="4" style="height:14px;"></td></tr>` : '');
+
+      const leaveList = scale.leaves || [];
+      const leaveRows = leaveList.length
+        ? leaveList.map(l => `
+          <tr>
+            <td style="width:16%;">${escapeHtml(l.matricula || '')}</td>
+            <td style="width:44%; text-align:center;">${escapeHtml(l.name || '')}</td>
+            <td style="width:20%; text-align:center;">${formatDateBR(l.start)}</td>
+            <td style="width:20%; text-align:center;">${formatDateBR(l.end)}</td>
+          </tr>
+        `).join('')
+        : `<tr><td style="width:16%; height:16px;"></td><td style="width:44%;"></td><td style="width:20%;"></td><td style="width:20%;"></td></tr>`;
+
+      const obsAll = scale.observations || [];
+      const obsP2 = obsAll.slice(0, 3).map(o => `<div class="print-obs-item"><span class="print-obs-marker">►</span><div>${o}</div></div>`).join('');
+      const obsP3 = obsAll.slice(3).map(o => `<div class="print-obs-item"><span class="print-obs-marker">►</span><div>${o}</div></div>`).join('');
+
+      document.getElementById('print-area').innerHTML = `
+        <div class="print-page">
+          ${brasaoHtml}
+          <div class="print-title">
+            ESCALA DE EXPEDIENTE REFERENTE AO MÊS DE ${monthName}<br>${scale.year}
+          </div>
+          <table class="print-table">
+            <tbody>${rosterRows}</tbody>
+          </table>
+          <ul class="print-bullets">${bullets}</ul>
+        </div>
+
+        <div class="print-page page-break">
+          <table class="print-table print-table-days">
+            <thead>
+              <tr>
+                <th colspan="2" style="text-align:center;">DIA</th>
+                <th style="text-align:center;">DELEGADO</th>
+                <th style="text-align:center;">ESCRIVÃO</th>
+                <th style="text-align:center;">INVESTIGADORES<br>(APOIO)</th>
+                <th style="text-align:center;">CEPOL</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${dayRows}
+              <tr>
+                <td colspan="6" style="text-align:center; font-weight:bold; font-size:8.2pt;">
+                  Sequência dos IPJ ${escapeHtml(ipjSeqStr)}
+                </td>
+              </tr>
+              <tr>
+                <td colspan="6" style="text-align:center; font-weight:bold; font-size:8.2pt;">
+                  Sequência dos EPJ ${escapeHtml(epjSeqStr)}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="print-subtitle">${monthName}/${scale.year}</div>
+
+          <div style="font-size:8.8pt; margin-top:5px; margin-bottom:2px;"><strong><u>OBS:</u></strong> ► Servidores de férias:</div>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">MATRÍCULA</th>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">NOME</th>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">DATA INICIAL</th>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">DATA FINAL</th>
+              </tr>
+            </thead>
+            <tbody>${vacRows}</tbody>
+          </table>
+
+          <div style="font-size:8.8pt; margin-top:6px; margin-bottom:2px;"><strong><u>OBS:</u></strong> ► Servidores de licença médica / curso de promoção:</div>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">MATRÍCULA</th>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">NOME</th>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">DATA INICIAL</th>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">DATA FINAL</th>
+              </tr>
+            </thead>
+            <tbody>${leaveRows}</tbody>
+          </table>
+
+          <div class="print-obs print-obs-compact">${obsP2}</div>
+        </div>
+
+        <div class="print-page page-break">
+          <div class="print-obs" style="margin-top:6px;">${obsP3}</div>
+
+          <div class="print-signature-date">
+            ${escapeHtml(scale.signatureDate || '')}
+          </div>
+
+          <div class="print-signature-block">
+            <div><strong><em>${escapeHtml(scale.signatureName || '')}</em></strong></div>
+            <div><strong>${escapeHtml(scale.signatureRole || '')}</strong></div>
+            <div>${escapeHtml(scale.signatureUnit || '')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-gray-400 hover:text-white hover:bg-gray-900 border border-transparent';
+        });
+        btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors bg-sky-500/15 text-sky-300 border border-sky-500/40';
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('month-selector').addEventListener('change', (e) => {
+      state.currentScaleId = e.target.value;
+      saveLocalState();
+      renderAll();
+    });
+
+    document.getElementById('titular-select').addEventListener('change', (e) => {
+      const sc = getCurrentScale();
+      if (e.target.value === '__manual__') {
+        document.getElementById('titular-name-input').focus();
+        return;
+      }
+      sc.signatureName = e.target.value;
+      sc.signatureRole = getRoleForDelegado(e.target.value);
+      document.getElementById('titular-name-input').value = sc.signatureName;
+      document.getElementById('titular-role-input').value = sc.signatureRole;
+      markDirty();
+      renderTitularCard(sc);
+      renderObsTab();
+      renderPrintArea();
+      document.getElementById('validation-count-badge').textContent = String(validateScale(sc).length);
+    });
+
+    function syncSignatureField(prop, val) {
+      const sc = getCurrentScale();
+      sc[prop] = val;
+      markDirty();
+      renderTitularCard(sc);
+      renderObsTab();
+      renderPrintArea();
+      document.getElementById('validation-count-badge').textContent = String(validateScale(sc).length);
+    }
+
+    document.getElementById('titular-name-input').addEventListener('input', e => syncSignatureField('signatureName', e.target.value));
+    document.getElementById('titular-role-input').addEventListener('input', e => syncSignatureField('signatureRole', e.target.value));
+    document.getElementById('titular-unit-input').addEventListener('input', e => syncSignatureField('signatureUnit', e.target.value));
+    document.getElementById('titular-date-input').addEventListener('input', e => syncSignatureField('signatureDate', e.target.value));
+
+    document.getElementById('sig-name-input').addEventListener('input', e => syncSignatureField('signatureName', e.target.value));
+    document.getElementById('sig-role-input').addEventListener('input', e => syncSignatureField('signatureRole', e.target.value));
+    document.getElementById('sig-unit-input').addEventListener('input', e => syncSignatureField('signatureUnit', e.target.value));
+    document.getElementById('sig-date-input').addEventListener('input', e => syncSignatureField('signatureDate', e.target.value));
+
+    document.getElementById('btn-toggle-lock').addEventListener('click', () => {
+      state.locked = !state.locked;
+      const btn = document.getElementById('btn-toggle-lock');
+      const label = document.getElementById('label-lock');
+      const icon = document.getElementById('icon-lock');
+      if (state.locked) {
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium border transition-colors bg-gray-800 border-gray-600 text-gray-300';
+        label.textContent = 'Visualização';
+        icon.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>';
+        showToast('Modo Visualização ativado (edições bloqueadas).', 'info');
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium border transition-colors bg-emerald-950/50 border-emerald-700/60 text-emerald-300 hover:bg-emerald-900/60';
+        label.textContent = 'Edição';
+        icon.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
+        showToast('Modo Edição ativado.', 'success');
+      }
+      renderScaleTab();
+    });
+
+    document.getElementById('btn-save-cloud').addEventListener('click', () => {
+      saveScaleToCloud(getCurrentScale(), false);
+    });
+
+    document.getElementById('btn-print').addEventListener('click', () => {
+      renderPrintArea();
+      window.print();
+    });
+
+    document.getElementById('btn-validate').addEventListener('click', () => {
+      const panel = document.getElementById('validation-panel');
+      validateScale(getCurrentScale());
+      renderValidationList();
+      panel.classList.remove('hidden');
+    });
+    document.getElementById('btn-close-validation').addEventListener('click', () => {
+      document.getElementById('validation-panel').classList.add('hidden');
+    });
+
+    const runAutoFix = () => {
+      const sc = getCurrentScale();
+      const firstUtil = sc.days.find(d => d.type === 'util');
+      const delIdx = Math.max(0, state.config.sequences.delegados.findIndex(n => namesMatch(n, firstUtil?.delegado)));
+      const epjIdx = Math.max(0, state.config.sequences.epj.findIndex(n => namesMatch(n, firstUtil?.escrivao)));
+      const ipjIdx = Math.max(0, state.config.sequences.ipj.findIndex(n => namesMatch(n, firstUtil?.ipj)));
+      applyAutoSequence(sc, delIdx, epjIdx, ipjIdx);
+      markDirty();
+      renderScaleTab();
+      renderPrintArea();
+      renderValidationList();
+      showToast('Ordem recalculada pulando férias e afastamentos!', 'success');
+    };
+    document.getElementById('btn-auto-fix').addEventListener('click', runAutoFix);
+    document.getElementById('btn-recalc-seq').addEventListener('click', runAutoFix);
+
     document.getElementById('btn-new-scale').addEventListener('click', () => {
       const cur = getCurrentScale();
       const defaultNextMonth = cur.month === 12 ? 1 : cur.month + 1;
@@ -555,14 +2193,14 @@
       const modalState = {
         month: defaultNextMonth,
         year: defaultNextYear,
-        aways: [], // { kind: 'vacation'|'leave', name, matricula, start, end }
+        aways: [],
         startDelIdx: 0,
         startEpjIdx: 0,
         startIpjIdx: 0,
         skipAways: true,
         includeRecess: true,
         titularName: cur.signatureName || 'Dr. Carlos Eduardo Trevelin Millan',
-        titularRole: getRoleForDelegado(cur.signatureName || 'Dr. Carlos Eduardo Trevelin Millan')
+        titularRole: cur.signatureRole || getRoleForDelegado(cur.signatureName || 'Dr. Carlos Eduardo Trevelin Millan')
       };
 
       const getPrevScaleFor = (y, m) => {
@@ -583,7 +2221,7 @@
           if (dow === 0) { type = 'domingo'; weekday = WEEKDAYS_UPPER[0]; }
           else if (dow === 6) { type = 'sabado'; weekday = WEEKDAYS_UPPER[6]; }
           else if (includeRecess && m === 12 && (d === 24 || d === 25 || d === 31)) { type = 'recesso'; }
-          else if (holidays[d]) { type = 'feriado'; }
+          else if (holidays[d]) { type = holidays[d].kind || 'feriado'; }
           days.push({ day: d, weekday, type, delegado: '', escrivao: '', escrivaoBold: false, ipj: '', cepol: '' });
         }
         return days;
@@ -591,11 +2229,7 @@
 
       const countBusinessDaysAffected = (days, y, m, startIso, endIso) => {
         if (!startIso || !endIso) return 0;
-        return days.filter(d => {
-          if (d.type !== 'util') return false;
-          const iso = isoDate(y, m, d.day);
-          return isDateInRange(iso, startIso, endIso);
-        }).length;
+        return days.filter(d => d.type === 'util' && isDateInRange(isoDate(y, m, d.day), startIso, endIso)).length;
       };
 
       const isAwayInModal = (name, dateIso) => {
@@ -610,9 +2244,9 @@
         const iD = seqD.findIndex(n => namesMatch(n, lastUtil.delegado));
         const iE = seqE.findIndex(n => namesMatch(n, lastUtil.escrivao));
         const iI = seqI.findIndex(n => namesMatch(n, lastUtil.ipj));
-        modalState.startDelIdx = iD >= 0 ? (iD + 1) % seqD.length : 0;
-        modalState.startEpjIdx = iE >= 0 ? (iE + 1) % seqE.length : 0;
-        modalState.startIpjIdx = iI >= 0 ? (iI + 1) % seqI.length : 0;
+        modalState.startDelIdx = (iD >= 0 && seqD.length) ? (iD + 1) % seqD.length : 0;
+        modalState.startEpjIdx = (iE >= 0 && seqE.length) ? (iE + 1) % seqE.length : 0;
+        modalState.startIpjIdx = (iI >= 0 && seqI.length) ? (iI + 1) % seqI.length : 0;
       };
 
       const getCarryoverFromPrevious = (y, m) => {
@@ -633,7 +2267,6 @@
         return out;
       };
 
-      // Inicializa sugestão e afastamentos que atravessam do mês anterior
       suggestFromPrevious(modalState.year, modalState.month);
       modalState.aways = getCarryoverFromPrevious(modalState.year, modalState.month);
 
@@ -702,7 +2335,6 @@
               Informe primeiro os servidores de férias ou afastamento para que o sistema pule automaticamente essas datas e mantenha a ordem exata das sequências.
             </p>
 
-            <!-- MÊS / ANO -->
             <div class="grid grid-cols-2 gap-3 bg-black/60 border border-gray-800 rounded-xl p-3">
               <div>
                 <label class="block text-[11px] font-medium text-gray-300 mb-1">Mês</label>
@@ -723,7 +2355,6 @@
               ` : ''}
             </div>
 
-            <!-- ETAPA 1: FÉRIAS / AFASTAMENTOS -->
             <div class="bg-[#0b1220] border border-sky-800/60 rounded-xl p-3.5 space-y-3">
               <div class="flex items-center justify-between">
                 <h4 class="text-xs font-bold text-sky-300 uppercase tracking-wide">1. Servidores de Férias / Afastamentos</h4>
@@ -762,7 +2393,6 @@
               <div class="space-y-1.5 max-h-36 overflow-y-auto pr-0.5">${awaysHtml}</div>
             </div>
 
-            <!-- ETAPA 2: INÍCIO DA SEQUÊNCIA -->
             <div class="bg-black/60 border border-gray-800 rounded-xl p-3.5 space-y-3">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <h4 class="text-xs font-bold text-white uppercase tracking-wide">2. Início da Sequência Predefinida</h4>
@@ -775,21 +2405,20 @@
                 <div>
                   <label class="block text-[11px] text-gray-300 mb-1">Delegado inicial (semanal)</label>
                   <select id="ns-start-del" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white">${buildOpts(seqD, modalState.startDelIdx)}</select>
-                  ${resD.skipped ? `<p class="text-[11px] text-amber-300 mt-1">⚠️ ${escapeHtml(resD.skipped)} em férias/afast.${resD.endIso ? ` até ${resD.endIso}` : ''} — assumirá <strong>${escapeHtml(resD.chosen)}</strong>.</p>` : ''}
+                  ${resD.skipped ? `<p class="text-[11px] text-amber-300 mt-1">⚠ ${escapeHtml(resD.skipped)} em férias/afast.${resD.endIso ? ` até ${resD.endIso}` : ''} — assumirá <strong>${escapeHtml(resD.chosen)}</strong>.</p>` : ''}
                 </div>
                 <div>
                   <label class="block text-[11px] text-gray-300 mb-1">Escrivão(ã) inicial (EPJ)</label>
                   <select id="ns-start-epj" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white">${buildOpts(seqE, modalState.startEpjIdx)}</select>
-                  ${resE.skipped ? `<p class="text-[11px] text-amber-300 mt-1">⚠️ ${escapeHtml(resE.skipped)} em férias/afast.${resE.endIso ? ` até ${resE.endIso}` : ''} — assumirá <strong>${escapeHtml(resE.chosen)}</strong>.</p>` : ''}
+                  ${resE.skipped ? `<p class="text-[11px] text-amber-300 mt-1">⚠ ${escapeHtml(resE.skipped)} em férias/afast.${resE.endIso ? ` até ${resE.endIso}` : ''} — assumirá <strong>${escapeHtml(resE.chosen)}</strong>.</p>` : ''}
                 </div>
                 <div>
                   <label class="block text-[11px] text-gray-300 mb-1">Investigador(a) inicial (IPJ)</label>
                   <select id="ns-start-ipj" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white">${buildOpts(seqI, modalState.startIpjIdx)}</select>
-                  ${resI.skipped ? `<p class="text-[11px] text-amber-300 mt-1">⚠️ ${escapeHtml(resI.skipped)} em férias/afast.${resI.endIso ? ` até ${resI.endIso}` : ''} — assumirá <strong>${escapeHtml(resI.chosen)}</strong>.</p>` : ''}
+                  ${resI.skipped ? `<p class="text-[11px] text-amber-300 mt-1">⚠ ${escapeHtml(resI.skipped)} em férias/afast.${resI.endIso ? ` até ${resI.endIso}` : ''} — assumirá <strong>${escapeHtml(resI.chosen)}</strong>.</p>` : ''}
                 </div>
               </div>
 
-              <!-- Prévia do 1º dia útil -->
               <div class="bg-[#0d1117] border border-sky-900/60 rounded-lg px-3 py-2 text-[11px]">
                 <div class="text-sky-300 font-semibold mb-0.5">Prévia do 1º Dia Útil (${firstUtilBR}):</div>
                 <div class="text-gray-200">
@@ -809,7 +2438,6 @@
               </div>
             </div>
 
-            <!-- ETAPA 3: DELEGADO TITULAR -->
             <div class="bg-black/60 border border-gray-800 rounded-xl p-3.5 space-y-2">
               <h4 class="text-xs font-bold text-white uppercase tracking-wide">3. Delegado Titular (Assinatura da Escala)</h4>
               <div class="flex flex-wrap gap-1.5">
@@ -837,7 +2465,6 @@
 
         document.getElementById('modal-body').innerHTML = bodyHtml;
 
-        // Bindings dinâmicos
         document.getElementById('ns-month').addEventListener('change', (e) => {
           modalState.month = Number(e.target.value);
           suggestFromPrevious(modalState.year, modalState.month);
@@ -916,6 +2543,7 @@
               const m = modalState.month;
               const y = modalState.year;
               const id = `${y}-${pad2(m)}`;
+
               const createNow = () => {
                 const days = buildMonthDaysTemp(y, m, modalState.includeRecess);
                 const vacations = modalState.aways.filter(a => a.kind === 'vacation').map(a => ({ matricula: a.matricula, name: a.name, start: a.start, end: a.end }));
@@ -935,6 +2563,7 @@
                   signatureUnit: cur.signatureUnit || 'DEDFAZ/MS',
                   swaps: []
                 };
+
                 if (modalState.skipAways) {
                   applyAutoSequence(newScale, modalState.startDelIdx, modalState.startEpjIdx, modalState.startIpjIdx);
                 } else {
@@ -946,6 +2575,7 @@
                   newScale.vacations = tempVac;
                   newScale.leaves = tempLeaves;
                 }
+
                 state.scales[id] = newScale;
                 state.currentScaleId = id;
                 saveScaleToCloud(newScale, false);
@@ -972,1154 +2602,11 @@
 
       renderModalContent();
     });
-      backdrop.classList.remove('hidden');
-    }
 
-    function closeModal() {
-      document.getElementById('modal-backdrop').classList.add('hidden');
-    }
-
-    document.getElementById('modal-close-x').addEventListener('click', closeModal);
-    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
-      if (e.target.id === 'modal-backdrop') closeModal();
-    });
-
-    // =========================================================================
-    // FIREBASE / SINCRONIZAÇÃO EM TEMPO REAL
-    // =========================================================================
-    function updateCloudBadge(status, label) {
-      const badge = document.getElementById('cloud-status-badge');
-      const detail = document.getElementById('config-sync-detail');
-      const dots = {
-        synced: 'bg-emerald-400',
-        saving: 'bg-sky-400 animate-pulse',
-        dirty: 'bg-amber-400',
-        offline: 'bg-gray-400'
-      };
-      badge.innerHTML = `<span class="w-2 h-2 rounded-full ${dots[status] || dots.offline}"></span><span>${label}</span>`;
-      if (detail) detail.textContent = label;
-    }
-
-    async function initFirebase() {
-      try {
-        if (typeof __firebase_config === 'undefined') {
-          updateCloudBadge('offline', 'Modo Local (sem nuvem)');
-          return;
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        state.db = db;
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-        state.user = auth.currentUser;
-        document.getElementById('config-user-id').textContent = state.user?.uid || 'anônimo';
-
-        if (!state.user) return;
-        state.firebaseReady = true;
-
-        // Listener em tempo real das escalas
-        const scalesCol = collection(db, 'artifacts', state.appId, 'public', 'data', 'escala_dedfaz_scales');
-        onSnapshot(scalesCol, (snapshot) => {
-          if (snapshot.empty) {
-            // Publica Dezembro/2026 inicialmente
-            saveScaleToCloud(state.scales['2026-12'], true);
-            return;
-          }
-          let changed = false;
-          snapshot.docChanges().forEach(change => {
-            if (change.type === 'added' || change.type === 'modified') {
-              const data = change.doc.data();
-              if (data && data.id) {
-                state.scales[data.id] = {
-                  ...data,
-                  days: typeof data.daysJson === 'string' ? JSON.parse(data.daysJson) : (data.days || []),
-                  vacations: data.vacations || [],
-                  leaves: data.leaves || [],
-                  observations: data.observations || [...DEFAULT_OBSERVATIONS],
-                  swaps: data.swaps || []
-                };
-                changed = true;
-              }
-            } else if (change.type === 'removed') {
-              delete state.scales[change.doc.id];
-              changed = true;
-            }
-          });
-          if (changed && !state.dirty) {
-            if (!state.scales[state.currentScaleId]) {
-              const keys = Object.keys(state.scales).sort();
-              if (keys.length) state.currentScaleId = keys[keys.length - 1];
-            }
-            renderAll();
-          }
-          updateCloudBadge('synced', 'Sincronizado na nuvem');
-        }, (err) => {
-          console.error('Erro onSnapshot scales:', err);
-          updateCloudBadge('offline', 'Erro de leitura (offline)');
-        });
-
-        // Listener em tempo real da configuração global
-        const configRef = doc(db, 'artifacts', state.appId, 'public', 'data', 'escala_dedfaz_config', 'global');
-        onSnapshot(configRef, (snap) => {
-          if (!snap.exists()) {
-            saveConfigToCloud(true);
-            return;
-          }
-          const data = snap.data();
-          if (data) {
-            state.config = {
-              roster: typeof data.rosterJson === 'string' ? JSON.parse(data.rosterJson) : (data.roster || state.config.roster),
-              vehicles: data.vehicles || state.config.vehicles,
-              sequences: data.sequences || state.config.sequences,
-              brasaoBase64: data.brasaoBase64 || '',
-              brasaoSize: data.brasaoSize || 70
-            };
-            renderAll();
-          }
-        }, (err) => {
-          console.error('Erro onSnapshot config:', err);
-        });
-
-        updateCloudBadge('synced', 'Sincronizado na nuvem');
-      } catch (err) {
-        console.error('Firebase init error:', err);
-        updateCloudBadge('offline', 'Modo Local (offline)');
-      }
-    }
-
-    async function saveScaleToCloud(scale, silent = false) {
-      if (!scale) return;
-      state.scales[scale.id] = scale;
-      if (!state.firebaseReady || !state.user) {
-        state.dirty = false;
-        updateCloudBadge('offline', 'Salvo localmente');
-        if (!silent) showToast('Escala atualizada localmente (nuvem indisponível).', 'warn');
-        return;
-      }
-      try {
-        updateCloudBadge('saving', 'Salvando...');
-        const payload = {
-          id: scale.id,
-          year: scale.year,
-          month: scale.month,
-          daysJson: JSON.stringify(scale.days),
-          vacations: scale.vacations || [],
-          leaves: scale.leaves || [],
-          observations: scale.observations || [],
-          signatureDate: scale.signatureDate || '',
-          signatureName: scale.signatureName || '',
-          signatureRole: scale.signatureRole || '',
-          signatureUnit: scale.signatureUnit || '',
-          swaps: scale.swaps || [],
-          updatedAt: new Date().toISOString()
-        };
-        await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'escala_dedfaz_scales', scale.id), payload);
-        state.dirty = false;
-        updateCloudBadge('synced', 'Sincronizado na nuvem');
-        if (!silent) showToast(`Escala ${scale.id} salva na nuvem!`, 'success');
-      } catch (err) {
-        console.error('Erro ao salvar escala:', err);
-        updateCloudBadge('dirty', 'Erro ao salvar');
-        if (!silent) showToast('Não foi possível salvar na nuvem.', 'error');
-      }
-    }
-
-    async function saveConfigToCloud(silent = false) {
-      if (!state.firebaseReady || !state.user) {
-        if (!silent) showToast('Configurações atualizadas localmente.', 'warn');
-        return;
-      }
-      try {
-        updateCloudBadge('saving', 'Salvando...');
-        const payload = {
-          rosterJson: JSON.stringify(state.config.roster),
-          vehicles: state.config.vehicles,
-          sequences: state.config.sequences,
-          brasaoBase64: state.config.brasaoBase64 || '',
-          brasaoSize: state.config.brasaoSize || 70,
-          updatedAt: new Date().toISOString()
-        };
-        await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'escala_dedfaz_config', 'global'), payload);
-        updateCloudBadge('synced', 'Sincronizado na nuvem');
-        if (!silent) showToast('Configurações salvas na nuvem!', 'success');
-      } catch (err) {
-        console.error('Erro ao salvar config:', err);
-        if (!silent) showToast('Erro ao salvar configurações.', 'error');
-      }
-    }
-
-    function markDirty() {
-      state.dirty = true;
-      updateCloudBadge('dirty', 'Alterações não salvas');
-    }
-
-    // =========================================================================
-    // MOTOR DE VALIDAÇÃO ANTI-FALHAS
-    // =========================================================================
-    function validateScale(scale) {
-      const issues = [];
-      const seqIpj = state.config.sequences.ipj || [];
-      const seqEpj = state.config.sequences.epj || [];
-
-      if (!scale.signatureName || scale.signatureName.trim() === '') {
-        issues.push({ day: 0, level: 'error', msg: 'Delegado Titular não informado para assinatura (Página 3).' });
-      }
-
-      let expectedIpjIdx = null;
-      let expectedEpjIdx = null;
-
-      scale.days.forEach(d => {
-        if (d.type !== 'util') return;
-        const dateIso = isoDate(scale.year, scale.month, d.day);
-
-        // Campos vazios
-        if (!d.delegado || d.delegado.trim() === '') {
-          issues.push({ day: d.day, level: 'error', msg: `Dia ${pad2(d.day)}: Delegado não preenchido.` });
-        }
-        if (!d.escrivao || d.escrivao.trim() === '') {
-          issues.push({ day: d.day, level: 'error', msg: `Dia ${pad2(d.day)}: Escrivão(ã) não preenchido(a).` });
-        }
-        if (!d.ipj || d.ipj.trim() === '') {
-          issues.push({ day: d.day, level: 'error', msg: `Dia ${pad2(d.day)}: IPJ (Apoio) não preenchido.` });
-        }
-
-        // Férias / Licenças
-        ['delegado', 'escrivao', 'ipj'].forEach(field => {
-          const val = d[field];
-          if (val && isPersonAway(scale, val, dateIso)) {
-            issues.push({ day: d.day, level: 'error', msg: `Dia ${pad2(d.day)}: ${val} está em período de férias ou afastamento.` });
-          }
-        });
-
-        // Checagem de sequência IPJ
-        if (seqIpj.length > 0 && d.ipj) {
-          const idx = seqIpj.findIndex(n => namesMatch(n, d.ipj));
-          if (idx !== -1) {
-            if (expectedIpjIdx !== null) {
-              // Avança expectedIpjIdx pulando afastados
-              let tries = 0;
-              while (tries < seqIpj.length && isPersonAway(scale, seqIpj[expectedIpjIdx], dateIso)) {
-                expectedIpjIdx = (expectedIpjIdx + 1) % seqIpj.length;
-                tries++;
-              }
-              if (idx !== expectedIpjIdx) {
-                issues.push({
-                  day: d.day,
-                  level: 'warn',
-                  msg: `Dia ${pad2(d.day)} (IPJ): Escalado ${d.ipj}, mas a sequência indicava ${seqIpj[expectedIpjIdx]}.`
-                });
-              }
-            }
-            expectedIpjIdx = (idx + 1) % seqIpj.length;
-          }
-        }
-
-        // Checagem de sequência EPJ
-        if (seqEpj.length > 0 && d.escrivao) {
-          const idx = seqEpj.findIndex(n => namesMatch(n, d.escrivao));
-          if (idx !== -1) {
-            if (expectedEpjIdx !== null) {
-              let tries = 0;
-              while (tries < seqEpj.length && isPersonAway(scale, seqEpj[expectedEpjIdx], dateIso)) {
-                expectedEpjIdx = (expectedEpjIdx + 1) % seqEpj.length;
-                tries++;
-              }
-              if (idx !== expectedEpjIdx) {
-                issues.push({
-                  day: d.day,
-                  level: 'warn',
-                  msg: `Dia ${pad2(d.day)} (EPJ): Escalado(a) ${d.escrivao}, mas a sequência indicava ${seqEpj[expectedEpjIdx]}.`
-                });
-              }
-            }
-            expectedEpjIdx = (idx + 1) % seqEpj.length;
-          }
-        }
-      });
-
-      state.validationIssues = issues;
-      return issues;
-    }
-
-    function applyAutoSequence(scale, startDelIdx = 0, startEpjIdx = 0, startIpjIdx = 0) {
-      const seqDel = state.config.sequences.delegados || [];
-      const seqEpj = state.config.sequences.epj || [];
-      const seqIpj = state.config.sequences.ipj || [];
-
-      let delIdx = startDelIdx % Math.max(1, seqDel.length);
-      let epjIdx = startEpjIdx % Math.max(1, seqEpj.length);
-      let ipjIdx = startIpjIdx % Math.max(1, seqIpj.length);
-      let prevWasWeekend = false;
-
-      scale.days.forEach((d, i) => {
-        if (d.type === 'sabado' || d.type === 'domingo') {
-          d.delegado = '';
-          d.escrivao = '';
-          d.ipj = '';
-          if (i > 0) prevWasWeekend = true;
-          return;
-        }
-        if (d.type === 'recesso' || d.type === 'feriado' || d.type === 'facultativo') {
-          const label = d.type === 'recesso' ? 'RECESSO' : (d.type === 'feriado' ? 'FERIADO' : 'PONTO FACULTATIVO');
-          d.delegado = label;
-          d.escrivao = label;
-          d.ipj = '';
-          return;
-        }
-
-        const dateIso = isoDate(scale.year, scale.month, d.day);
-
-        // Delegado troca semanalmente na segunda (após fim de semana)
-        if (prevWasWeekend) {
-          delIdx = (delIdx + 1) % Math.max(1, seqDel.length);
-          prevWasWeekend = false;
-        }
-        // Seleciona delegado disponível
-        let chosenDel = seqDel[delIdx] || '';
-        if (seqDel.length > 0) {
-          let tries = 0;
-          let tmp = delIdx;
-          while (tries < seqDel.length && isPersonAway(scale, seqDel[tmp], dateIso)) {
-            tmp = (tmp + 1) % seqDel.length;
-            tries++;
-          }
-          chosenDel = seqDel[tmp];
-        }
-        d.delegado = chosenDel;
-
-        // Seleciona EPJ disponível
-        if (seqEpj.length > 0) {
-          let tries = 0;
-          while (tries < seqEpj.length && isPersonAway(scale, seqEpj[epjIdx], dateIso)) {
-            epjIdx = (epjIdx + 1) % seqEpj.length;
-            tries++;
-          }
-          d.escrivao = seqEpj[epjIdx];
-          d.escrivaoBold = false;
-          epjIdx = (epjIdx + 1) % seqEpj.length;
-        }
-
-        // Seleciona IPJ disponível
-        if (seqIpj.length > 0) {
-          let tries = 0;
-          while (tries < seqIpj.length && isPersonAway(scale, seqIpj[ipjIdx], dateIso)) {
-            ipjIdx = (ipjIdx + 1) % seqIpj.length;
-            tries++;
-          }
-          d.ipj = seqIpj[ipjIdx];
-          ipjIdx = (ipjIdx + 1) % seqIpj.length;
-        }
-      });
-    }
-
-    // =========================================================================
-    // RENDERIZAÇÃO DA INTERFACE
-    // =========================================================================
-    function renderAll() {
-      renderMonthSelector();
-      renderBrasaoUI();
-      renderScaleTab();
-      renderRosterTab();
-      renderObsTab();
-      renderPrintArea();
-      document.getElementById('config-months-count').textContent = Object.keys(state.scales).length;
-    }
-
-    function renderMonthSelector() {
-      const sel = document.getElementById('month-selector');
-      const keys = Object.keys(state.scales).sort();
-      sel.innerHTML = '';
-      keys.forEach(k => {
-        const sc = state.scales[k];
-        const opt = document.createElement('option');
-        opt.value = k;
-        opt.textContent = `${MONTHS_PT[sc.month - 1]} / ${sc.year}`;
-        if (k === state.currentScaleId) opt.selected = true;
-        sel.appendChild(opt);
-      });
-    }
-
-    function renderBrasaoUI() {
-      const b = state.config.brasaoBase64;
-      const wrap = document.getElementById('header-brasao-wrap');
-      const preview = document.getElementById('config-brasao-preview');
-      const range = document.getElementById('brasao-size-range');
-      const valLabel = document.getElementById('brasao-size-val');
-      range.value = state.config.brasaoSize || 70;
-      valLabel.textContent = range.value;
-
-      if (b) {
-        wrap.innerHTML = `<img src="${b}" alt="Brasão" class="w-full h-full object-contain p-0.5" />`;
-        preview.innerHTML = `<img src="${b}" alt="Brasão" class="w-full h-full object-contain" />`;
-      } else {
-        wrap.innerHTML = `<svg class="w-6 h-6 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>`;
-        preview.textContent = 'Sem brasão';
-      }
-    }
-
-    function renderScaleTab() {
-      const scale = getCurrentScale();
-      if (!scale) return;
-
-      document.getElementById('current-scale-heading').textContent = `${MONTHS_PT[scale.month - 1]} / ${scale.year}`;
-      const issues = validateScale(scale);
-      document.getElementById('validation-count-badge').textContent = issues.length;
-
-      const issueByDay = {};
-      issues.forEach(it => {
-        if (!issueByDay[it.day]) issueByDay[it.day] = it.level;
-        else if (it.level === 'error') issueByDay[it.day] = 'error';
-      });
-
-      const tbody = document.getElementById('schedule-tbody');
-      tbody.innerHTML = '';
-
-      scale.days.forEach((d, idx) => {
-        const isBlue = ['sabado', 'domingo', 'feriado', 'recesso', 'facultativo'].includes(d.type);
-        const tr = document.createElement('tr');
-        tr.className = isBlue
-          ? 'row-highlight-blue transition-colors'
-          : 'hover:bg-gray-900/60 transition-colors';
-        if (issueByDay[d.day] === 'error') tr.classList.add('row-error');
-        else if (issueByDay[d.day] === 'warn') tr.classList.add('row-warn');
-
-        const disabledAttr = state.locked ? 'disabled' : '';
-        const inputBase = `w-full bg-transparent px-2 py-1 rounded text-sm focus:outline-none focus:bg-black/70 focus:ring-1 focus:ring-sky-500 ${state.locked ? 'cursor-default' : 'cursor-pointer'}`;
-
-        tr.innerHTML = `
-          <td class="py-2 px-3 font-medium whitespace-nowrap">
-            <span class="inline-block w-6 text-right mr-2 ${isBlue ? 'text-sky-300 font-bold' : 'text-gray-400'}">${pad2(d.day)}</span>
-            <span class="${isBlue ? 'font-bold text-sky-300' : ''}">${d.weekday}</span>
-          </td>
-          <td class="py-2 px-3">
-            <select data-idx="${idx}" data-field="type" ${disabledAttr} class="bg-black/60 border border-gray-700/70 rounded px-1.5 py-1 text-xs ${isBlue ? 'text-sky-300' : 'text-gray-300'} focus:outline-none">
-              <option value="util" ${d.type === 'util' ? 'selected' : ''}>Útil</option>
-              <option value="sabado" ${d.type === 'sabado' ? 'selected' : ''}>Sábado</option>
-              <option value="domingo" ${d.type === 'domingo' ? 'selected' : ''}>Domingo</option>
-              <option value="feriado" ${d.type === 'feriado' ? 'selected' : ''}>Feriado</option>
-              <option value="recesso" ${d.type === 'recesso' ? 'selected' : ''}>Recesso</option>
-              <option value="facultativo" ${d.type === 'facultativo' ? 'selected' : ''}>P. Facult.</option>
-            </select>
-          </td>
-          <td class="py-1.5 px-2">
-            <input list="list-delegados" data-idx="${idx}" data-field="delegado" value="${escapeAttr(d.delegado)}" ${disabledAttr} class="${inputBase}" />
-          </td>
-          <td class="py-1.5 px-2">
-            <input list="list-epj" data-idx="${idx}" data-field="escrivao" value="${escapeAttr(d.escrivao)}" ${disabledAttr} class="${inputBase} ${d.escrivaoBold ? 'font-bold text-white' : ''}" />
-          </td>
-          <td class="py-1.5 px-2">
-            <input list="list-ipj" data-idx="${idx}" data-field="ipj" value="${escapeAttr(d.ipj)}" ${disabledAttr} class="${inputBase}" />
-          </td>
-          <td class="py-1.5 px-2">
-            <input data-idx="${idx}" data-field="cepol" value="${escapeAttr(d.cepol || '')}" ${disabledAttr} class="${inputBase}" placeholder="-" />
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      // Datalists para autocomplete
-      ensureDatalists();
-
-      // Eventos de edição direta
-      tbody.querySelectorAll('input, select').forEach(el => {
-        el.addEventListener('change', (e) => {
-          const i = Number(e.target.dataset.idx);
-          const field = e.target.dataset.field;
-          const val = e.target.value;
-          scale.days[i][field] = val;
-          if (field === 'type') {
-            if (val === 'recesso') { scale.days[i].delegado = 'RECESSO'; scale.days[i].escrivao = 'RECESSO'; scale.days[i].ipj = ''; }
-            else if (val === 'feriado') { scale.days[i].delegado = 'FERIADO'; scale.days[i].escrivao = 'FERIADO'; scale.days[i].ipj = ''; }
-            else if (val === 'facultativo') { scale.days[i].delegado = 'PONTO FACULTATIVO'; scale.days[i].escrivao = 'PONTO FACULTATIVO'; scale.days[i].ipj = ''; }
-            else if (val === 'sabado' || val === 'domingo') { scale.days[i].delegado = ''; scale.days[i].escrivao = ''; scale.days[i].ipj = ''; }
-          }
-          markDirty();
-          renderScaleTab();
-          renderPrintArea();
-        });
-      });
-
-      // Rodapé de sequências
-      const ipjText = state.config.sequences.ipj.map((n, i) => `${i + 1} ${n}`).join(', ');
-      const epjText = state.config.sequences.epj.map((n, i) => `${i + 1} ${n}`).join(', ');
-      document.getElementById('footer-seq-ipj').textContent = `Sequência dos IPJ: ${ipjText}`;
-      document.getElementById('footer-seq-epj').textContent = `Sequência dos EPJ: ${epjText}`;
-
-      // Férias e Licenças
-      renderAwayTable('vacations-tbody', scale.vacations || [], 'vacations');
-      renderAwayTable('leaves-tbody', scale.leaves || [], 'leaves');
-
-      // Card do Delegado Titular (Assinatura)
-      renderTitularCard(scale);
-
-      // Histórico de trocas
-      const swapsCard = document.getElementById('swaps-history-card');
-      const swapsList = document.getElementById('swaps-history-list');
-      if (scale.swaps && scale.swaps.length > 0) {
-        swapsCard.classList.remove('hidden');
-        swapsList.innerHTML = scale.swaps.map(s => `<li class="border-l-2 border-sky-500 pl-2">${s}</li>`).join('');
-      } else {
-        swapsCard.classList.add('hidden');
-      }
-
-      // Se o painel de validação estiver aberto, atualiza
-      if (!document.getElementById('validation-panel').classList.contains('hidden')) {
-        renderValidationList();
-      }
-    }
-
-    function renderTitularCard(scale) {
-      const sel = document.getElementById('titular-select');
-      const nameInp = document.getElementById('titular-name-input');
-      const roleInp = document.getElementById('titular-role-input');
-      const unitInp = document.getElementById('titular-unit-input');
-      const dateInp = document.getElementById('titular-date-input');
-      const card = document.getElementById('titular-card');
-      if (!sel || !nameInp) return;
-
-      const dis = state.locked;
-      [sel, nameInp, roleInp, unitInp, dateInp].forEach(el => { el.disabled = dis; });
-
-      const known = [
-        'Dr. Carlos Eduardo Trevelin Millan',
-        'Dra. Ana Luiza Noriler da Silva Carneiro',
-        "Dr. Heleno Sousa de Sant'Ana"
-      ];
-      if (known.includes(scale.signatureName)) {
-        sel.value = scale.signatureName;
-      } else {
-        sel.value = '__manual__';
-      }
-
-      nameInp.value = scale.signatureName || '';
-      roleInp.value = scale.signatureRole || '';
-      unitInp.value = scale.signatureUnit || 'DEDFAZ/MS';
-      dateInp.value = scale.signatureDate || '';
-
-      if (!scale.signatureName || !scale.signatureName.trim()) {
-        card.classList.remove('border-sky-900/60');
-        card.classList.add('border-red-600/80');
-      } else {
-        card.classList.add('border-sky-900/60');
-        card.classList.remove('border-red-600/80');
-      }
-    }
-
-    function ensureDatalists() {
-      ['delegados', 'epj', 'ipj'].forEach(key => {
-        let dl = document.getElementById(`list-${key}`);
-        if (!dl) {
-          dl = document.createElement('datalist');
-          dl.id = `list-${key}`;
-          document.body.appendChild(dl);
-        }
-        dl.innerHTML = (state.config.sequences[key] || []).map(n => `<option value="${escapeAttr(n)}">`).join('');
-      });
-    }
-
-    function renderAwayTable(tbodyId, arr, key) {
-      const scale = getCurrentScale();
-      const tbody = document.getElementById(tbodyId);
-      tbody.innerHTML = '';
-      if (!arr.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-3 text-center text-gray-500">Nenhum registro cadastrado.</td></tr>`;
-        return;
-      }
-      arr.forEach((item, idx) => {
-        const tr = document.createElement('tr');
-        const dis = state.locked ? 'disabled' : '';
-        tr.innerHTML = `
-          <td class="py-1.5 pr-1"><input ${dis} data-key="${key}" data-idx="${idx}" data-field="matricula" value="${escapeAttr(item.matricula || '')}" class="w-full bg-black border border-gray-700 rounded px-2 py-1 text-white" placeholder="-" /></td>
-          <td class="py-1.5 px-1"><input ${dis} data-key="${key}" data-idx="${idx}" data-field="name" value="${escapeAttr(item.name || '')}" class="w-full bg-black border border-gray-700 rounded px-2 py-1 text-white" /></td>
-          <td class="py-1.5 px-1"><input ${dis} type="date" data-key="${key}" data-idx="${idx}" data-field="start" value="${escapeAttr(item.start || '')}" class="w-full bg-black border border-gray-700 rounded px-1.5 py-1 text-white" /></td>
-          <td class="py-1.5 px-1"><input ${dis} type="date" data-key="${key}" data-idx="${idx}" data-field="end" value="${escapeAttr(item.end || '')}" class="w-full bg-black border border-gray-700 rounded px-1.5 py-1 text-white" /></td>
-          <td class="py-1.5 pl-1 text-right">
-            <button ${dis} data-del-key="${key}" data-del-idx="${idx}" class="text-red-400 hover:text-red-300 px-1" title="Remover">&times;</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      tbody.querySelectorAll('input').forEach(inp => {
-        inp.addEventListener('change', (e) => {
-          scale[e.target.dataset.key][Number(e.target.dataset.idx)][e.target.dataset.field] = e.target.value;
-          markDirty();
-          renderScaleTab();
-          renderPrintArea();
-        });
-      });
-
-      tbody.querySelectorAll('button[data-del-idx]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const k = e.target.dataset.delKey;
-          const i = Number(e.target.dataset.delIdx);
-          scale[k].splice(i, 1);
-          markDirty();
-          renderScaleTab();
-          renderPrintArea();
-        });
-      });
-    }
-
-    function renderStats(scale) {
-      // Estatística de distribuição removida conforme solicitado.
-    }
-
-    function renderValidationList() {
-      const list = document.getElementById('validation-list');
-      const title = document.getElementById('validation-title');
-      if (!state.validationIssues.length) {
-        title.textContent = 'Nenhuma falha encontrada! Escala íntegra.';
-        title.className = 'text-sm font-semibold text-emerald-400';
-        list.innerHTML = `<li class="text-emerald-300">Todos os dias úteis estão preenchidos, sem conflitos de férias e dentro da ordem das sequências.</li>`;
-        return;
-      }
-      title.textContent = `${state.validationIssues.length} alerta(s) encontrado(s) nesta escala`;
-      title.className = 'text-sm font-semibold text-amber-300';
-      list.innerHTML = state.validationIssues.map(it => `
-        <li class="flex items-start gap-2">
-          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${it.level === 'error' ? 'bg-red-500/20 text-red-300' : 'bg-amber-500/20 text-amber-300'}">${it.level === 'error' ? 'ERRO' : 'ORDEM'}</span>
-          <span>${escapeHtml(it.msg)}</span>
-        </li>
-      `).join('');
-    }
-
-    function renderRosterTab() {
-      document.getElementById('seq-delegados-input').value = (state.config.sequences.delegados || []).join(', ');
-      document.getElementById('seq-epj-input').value = (state.config.sequences.epj || []).join(', ');
-      document.getElementById('seq-ipj-input').value = (state.config.sequences.ipj || []).join(', ');
-
-      const rc = document.getElementById('roster-container');
-      rc.innerHTML = '';
-      state.config.roster.forEach((sec, sIdx) => {
-        const div = document.createElement('div');
-        div.className = 'bg-black border border-gray-800 rounded-lg p-3 space-y-2';
-        div.innerHTML = `
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold text-sky-300 uppercase tracking-wider">${escapeHtml(sec.title)}</h3>
-            <button data-add-member="${sIdx}" class="text-xs text-sky-400 hover:text-sky-300">+ Adicionar Servidor</button>
-          </div>
-          <div class="space-y-1.5">
-            ${sec.members.length === 0 ? '<p class="text-xs text-gray-500 italic">Seção vazia.</p>' : sec.members.map((m, mIdx) => `
-              <div class="flex flex-col sm:flex-row gap-2 items-center">
-                <input data-sidx="${sIdx}" data-midx="${mIdx}" data-field="name" value="${escapeAttr(m.name)}" class="flex-1 w-full bg-[#0d1117] border border-gray-700 rounded px-2.5 py-1.5 text-xs text-white" placeholder="Nome completo" />
-                <input data-sidx="${sIdx}" data-midx="${mIdx}" data-field="role" value="${escapeAttr(m.role)}" class="flex-1 w-full bg-[#0d1117] border border-gray-700 rounded px-2.5 py-1.5 text-xs text-gray-300" placeholder="Cargo" />
-                <button data-del-sidx="${sIdx}" data-del-midx="${mIdx}" class="text-red-400 hover:text-red-300 px-2 py-1 text-xs">Remover</button>
-              </div>
-            `).join('')}
-          </div>
-        `;
-        rc.appendChild(div);
-      });
-
-      rc.querySelectorAll('button[data-add-member]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const sIdx = Number(btn.dataset.addMember);
-          state.config.roster[sIdx].members.push({ name: '', role: '' });
-          saveConfigToCloud(true);
-          renderRosterTab();
-          renderPrintArea();
-        });
-      });
-
-      rc.querySelectorAll('input').forEach(inp => {
-        inp.addEventListener('change', (e) => {
-          state.config.roster[Number(e.target.dataset.sidx)].members[Number(e.target.dataset.midx)][e.target.dataset.field] = e.target.value;
-          saveConfigToCloud(true);
-          renderPrintArea();
-        });
-      });
-
-      rc.querySelectorAll('button[data-del-midx]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.config.roster[Number(btn.dataset.delSidx)].members.splice(Number(btn.dataset.delMidx), 1);
-          saveConfigToCloud(true);
-          renderRosterTab();
-          renderPrintArea();
-        });
-      });
-
-      // Viaturas
-      const vc = document.getElementById('vehicles-container');
-      vc.innerHTML = '';
-      state.config.vehicles.forEach((v, i) => {
-        const row = document.createElement('div');
-        row.className = 'flex gap-2 items-start';
-        row.innerHTML = `
-          <textarea data-vidx="${i}" rows="2" class="flex-1 bg-black border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white focus:border-sky-500 focus:outline-none">${escapeHtml(v)}</textarea>
-          <button data-del-vidx="${i}" class="px-2 py-1.5 text-xs text-red-400 hover:text-red-300">Remover</button>
-        `;
-        vc.appendChild(row);
-      });
-
-      vc.querySelectorAll('textarea').forEach(ta => {
-        ta.addEventListener('change', (e) => {
-          state.config.vehicles[Number(e.target.dataset.vidx)] = e.target.value;
-          saveConfigToCloud(true);
-          renderPrintArea();
-        });
-      });
-      vc.querySelectorAll('button[data-del-vidx]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.config.vehicles.splice(Number(btn.dataset.delVidx), 1);
-          saveConfigToCloud(true);
-          renderRosterTab();
-          renderPrintArea();
-        });
-      });
-    }
-
-    function renderObsTab() {
-      const scale = getCurrentScale();
-      if (!scale) return;
-
-      const oc = document.getElementById('obs-container');
-      oc.innerHTML = '';
-      (scale.observations || []).forEach((obs, i) => {
-        const row = document.createElement('div');
-        row.className = 'flex gap-2 items-start';
-        row.innerHTML = `
-          <span class="text-xs text-gray-500 pt-2 w-6 text-right">${i + 1}.</span>
-          <textarea data-oidx="${i}" rows="2" class="flex-1 bg-black border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white focus:border-sky-500 focus:outline-none">${escapeHtml(obs)}</textarea>
-          <button data-del-oidx="${i}" class="px-2 py-1.5 text-xs text-red-400 hover:text-red-300">Remover</button>
-        `;
-        oc.appendChild(row);
-      });
-
-      oc.querySelectorAll('textarea').forEach(ta => {
-        ta.addEventListener('change', (e) => {
-          scale.observations[Number(e.target.dataset.oidx)] = e.target.value;
-          markDirty();
-          renderPrintArea();
-        });
-      });
-      oc.querySelectorAll('button[data-del-oidx]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          scale.observations.splice(Number(btn.dataset.delOidx), 1);
-          markDirty();
-          renderObsTab();
-          renderPrintArea();
-        });
-      });
-
-      document.getElementById('sig-date-input').value = scale.signatureDate || '';
-      document.getElementById('sig-name-input').value = scale.signatureName || '';
-      document.getElementById('sig-role-input').value = scale.signatureRole || '';
-      document.getElementById('sig-unit-input').value = scale.signatureUnit || '';
-    }
-
-    // =========================================================================
-    // RENDERIZAÇÃO OFICIAL DE IMPRESSÃO A4 (3 PÁGINAS FIÉIS AO MODELO)
-    // =========================================================================
-    function renderPrintArea() {
-      const scale = getCurrentScale();
-      if (!scale) return;
-      const monthName = MONTHS_PT[scale.month - 1];
-      const brasaoHtml = state.config.brasaoBase64
-        ? `<img src="${state.config.brasaoBase64}" class="print-brasao" style="height:${state.config.brasaoSize || 70}px;" alt="Brasão" />`
-        : '';
-
-      // Página 1: Quadro de Efetivo + Viaturas
-      const rosterRows = state.config.roster.map(sec => {
-        const header = `<tr><td colspan="2" class="print-section-header">${escapeHtml(sec.title)}</td></tr>`;
-        const members = sec.members.length
-          ? sec.members.map(m => `<tr><td style="width:52%;"><strong>${escapeHtml(m.name)}</strong></td><td style="width:48%;">${escapeHtml(m.role)}</td></tr>`).join('')
-          : `<tr><td colspan="2" style="height:14px;"></td></tr>`;
-        return header + members;
-      }).join('');
-
-      const bullets = state.config.vehicles.map(v => `<li>${escapeHtml(v)}</li>`).join('');
-
-      // Página 2: Tabela mensal + sequências + férias + licenças + primeiras 3 observações
-      const dayRows = scale.days.map(d => {
-        const isBoldDay = d.type === 'sabado' || d.type === 'domingo';
-        return `
-          <tr>
-            <td style="width:6%; text-align:center;">${pad2(d.day)}</td>
-            <td style="width:16%; ${isBoldDay ? 'font-weight:bold;' : ''}">${escapeHtml(d.weekday)}</td>
-            <td style="width:20%; text-align:center;">${escapeHtml(d.delegado || '')}</td>
-            <td style="width:20%; text-align:center; ${d.escrivaoBold ? 'font-weight:bold;' : ''}">${escapeHtml(d.escrivao || '')}</td>
-            <td style="width:22%; text-align:center;">${escapeHtml(d.ipj || '')}</td>
-            <td style="width:16%; text-align:center;">${escapeHtml(d.cepol || '')}</td>
-          </tr>
-        `;
-      }).join('');
-
-      const ipjSeqStr = state.config.sequences.ipj.map((n, i) => `${i + 1} ${n}`).join(', ');
-      const epjSeqStr = state.config.sequences.epj.map((n, i) => `${i + 1} ${n}`).join(', ');
-
-      const vacRows = (scale.vacations || []).map(v => `
-        <tr>
-          <td style="width:16%;">${escapeHtml(v.matricula || '')}</td>
-          <td style="width:44%; text-align:center;">${escapeHtml(v.name || '')}</td>
-          <td style="width:20%; text-align:center;">${formatDateBR(v.start)}</td>
-          <td style="width:20%; text-align:center;">${formatDateBR(v.end)}</td>
-        </tr>
-      `).join('') + (scale.vacations.length < 3 ? `<tr><td colspan="4" style="height:16px;"></td></tr>` : '');
-
-      const leaveRows = (scale.leaves && scale.leaves.length)
-        ? scale.leaves.map(l => `
-          <tr>
-            <td style="width:16%;">${escapeHtml(l.matricula || '')}</td>
-            <td style="width:44%; text-align:center;">${escapeHtml(l.name || '')}</td>
-            <td style="width:20%; text-align:center;">${formatDateBR(l.start)}</td>
-            <td style="width:20%; text-align:center;">${formatDateBR(l.end)}</td>
-          </tr>
-        `).join('')
-        : `<tr><td style="width:16%; height:18px;"></td><td style="width:44%;"></td><td style="width:20%;"></td><td style="width:20%;"></td></tr>`;
-
-      const obsAll = scale.observations || [];
-      const obsP2 = obsAll.slice(0, 3).map(o => `<div class="print-obs-item"><span class="print-obs-marker">►</span><div>${o}</div></div>`).join('');
-      const obsP3 = obsAll.slice(3).map(o => `<div class="print-obs-item"><span class="print-obs-marker">►</span><div>${o}</div></div>`).join('');
-
-      document.getElementById('print-area').innerHTML = `
-        <!-- PÁGINA 1 -->
-        <div class="print-page">
-          ${brasaoHtml}
-          <div class="print-title">
-            ESCALA DE EXPEDIENTE REFERENTE AO MÊS DE ${monthName}<br>${scale.year}
-          </div>
-          <table class="print-table">
-            <tbody>${rosterRows}</tbody>
-          </table>
-          <ul class="print-bullets">${bullets}</ul>
-        </div>
-
-        <!-- PÁGINA 2 -->
-        <div class="print-page page-break">
-          <table class="print-table">
-            <thead>
-              <tr>
-                <th colspan="2" style="text-align:center;">DIA</th>
-                <th style="text-align:center;">DELEGADO</th>
-                <th style="text-align:center;">ESCRIVÃO</th>
-                <th style="text-align:center;">INVESTIGADORES<br>(APOIO)</th>
-                <th style="text-align:center;">CEPOL</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${dayRows}
-              <tr>
-                <td colspan="6" style="text-align:center; font-weight:bold; font-size:8.6pt;">
-                  Sequência dos IPJ ${escapeHtml(ipjSeqStr)}
-                </td>
-              </tr>
-              <tr>
-                <td colspan="6" style="text-align:center; font-weight:bold; font-size:8.6pt;">
-                  Sequência dos EPJ ${escapeHtml(epjSeqStr)}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div class="print-subtitle">${monthName}/${scale.year}</div>
-
-          <div style="font-size:9.3pt; margin-top:8px; margin-bottom:2px;"><strong><u>OBS:</u></strong> ► Servidores de férias:</div>
-          <table class="print-table">
-            <thead>
-              <tr>
-                <th style="text-align:left; font-style:italic; font-weight:normal;">MATRÍCULA</th>
-                <th style="text-align:left; font-style:italic; font-weight:normal;">NOME</th>
-                <th style="text-align:left; font-style:italic; font-weight:normal;">DATA INICIAL</th>
-                <th style="text-align:left; font-style:italic; font-weight:normal;">DATA FINAL</th>
-              </tr>
-            </thead>
-            <tbody>${vacRows}</tbody>
-          </table>
-
-          <div style="font-size:9.3pt; margin-top:10px; margin-bottom:2px;"><strong><u>OBS:</u></strong> ► Servidores de licença médica / curso de promoção:</div>
-          <table class="print-table">
-            <thead>
-              <tr>
-                <th style="text-align:left; font-style:italic; font-weight:normal;">MATRÍCULA</th>
-                <th style="text-align:left; font-style:italic; font-weight:normal;">NOME</th>
-                <th style="text-align:left; font-style:italic; font-weight:normal;">DATA INICIAL</th>
-                <th style="text-align:left; font-style:italic; font-weight:normal;">DATA FINAL</th>
-              </tr>
-            </thead>
-            <tbody>${leaveRows}</tbody>
-          </table>
-
-          <div class="print-obs" style="margin-top:12px;">${obsP2}</div>
-        </div>
-
-        <!-- PÁGINA 3 -->
-        <div class="print-page page-break">
-          <div class="print-obs" style="margin-top:6px;">${obsP3}</div>
-
-          <div class="print-signature-date">
-            ${escapeHtml(scale.signatureDate || '')}
-          </div>
-
-          <div class="print-signature-block">
-            <div><strong><em>${escapeHtml(scale.signatureName || '')}</em></strong></div>
-            <div><strong>${escapeHtml(scale.signatureRole || '')}</strong></div>
-            <div>${escapeHtml(scale.signatureUnit || '')}</div>
-          </div>
-        </div>
-      `;
-    }
-
-    function escapeHtml(s) {
-      return (s || '').toString()
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    }
-    function escapeAttr(s) {
-      return escapeHtml(s).replace(/"/g, '&quot;');
-    }
-
-    // =========================================================================
-    // EVENTOS E MODAIS (NOVA ESCALA, TROCA DE PLANTÃO, EXCLUSÃO, BACKUP)
-    // =========================================================================
-    // Navegação de abas
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => {
-          b.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-gray-400 hover:text-white hover:bg-gray-900 border border-transparent';
-        });
-        btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors bg-sky-500/15 text-sky-300 border border-sky-500/40';
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        document.getElementById(btn.dataset.tab).classList.remove('hidden');
-      });
-    });
-
-    // Seletor de mês
-    document.getElementById('month-selector').addEventListener('change', (e) => {
-      state.currentScaleId = e.target.value;
-      renderAll();
-    });
-
-    // Eventos do Card Delegado Titular (Assinatura)
-    const getRoleForDelegado = (name) => {
-      if (!name) return 'Delegado de Polícia Titular';
-      if (name.trim().startsWith('Dra.')) return 'Delegada de Polícia Titular';
-      return 'Delegado de Polícia Titular';
-    };
-
-    document.getElementById('titular-select').addEventListener('change', (e) => {
-      const sc = getCurrentScale();
-      if (e.target.value === '__manual__') {
-        document.getElementById('titular-name-input').focus();
-        return;
-      }
-      sc.signatureName = e.target.value;
-      sc.signatureRole = getRoleForDelegado(e.target.value);
-      document.getElementById('titular-name-input').value = sc.signatureName;
-      document.getElementById('titular-role-input').value = sc.signatureRole;
-      markDirty();
-      renderTitularCard(sc);
-      renderObsTab();
-      renderPrintArea();
-      const issues = validateScale(sc);
-      document.getElementById('validation-count-badge').textContent = issues.length;
-    });
-
-    ['titular-name-input', 'titular-role-input', 'titular-unit-input', 'titular-date-input'].forEach(id => {
-      document.getElementById(id).addEventListener('input', (e) => {
-        const sc = getCurrentScale();
-        if (id === 'titular-name-input') sc.signatureName = e.target.value;
-        if (id === 'titular-role-input') sc.signatureRole = e.target.value;
-        if (id === 'titular-unit-input') sc.signatureUnit = e.target.value;
-        if (id === 'titular-date-input') sc.signatureDate = e.target.value;
-        markDirty();
-        renderTitularCard(sc);
-        renderObsTab();
-        renderPrintArea();
-        const issues = validateScale(sc);
-        document.getElementById('validation-count-badge').textContent = issues.length;
-      });
-    });
-
-    // Cadeado Visualização / Edição
-    document.getElementById('btn-toggle-lock').addEventListener('click', () => {
-      state.locked = !state.locked;
-      const btn = document.getElementById('btn-toggle-lock');
-      const label = document.getElementById('label-lock');
-      if (state.locked) {
-        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium border transition-colors bg-gray-800 border-gray-600 text-gray-300';
-        label.textContent = 'Visualização';
-        showToast('Modo Visualização ativado (edições bloqueadas).', 'info');
-      } else {
-        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium border transition-colors bg-emerald-950/50 border-emerald-700/60 text-emerald-300 hover:bg-emerald-900/60';
-        label.textContent = 'Edição';
-        showToast('Modo Edição ativado.', 'success');
-      }
-      renderScaleTab();
-    });
-
-    // Salvar na nuvem
-    document.getElementById('btn-save-cloud').addEventListener('click', () => {
-      saveScaleToCloud(getCurrentScale());
-    });
-
-    // Imprimir / PDF
-    document.getElementById('btn-print').addEventListener('click', () => {
-      renderPrintArea();
-      window.print();
-    });
-
-    // Validar
-    document.getElementById('btn-validate').addEventListener('click', () => {
-      const panel = document.getElementById('validation-panel');
-      validateScale(getCurrentScale());
-      renderValidationList();
-      panel.classList.remove('hidden');
-    });
-    document.getElementById('btn-close-validation').addEventListener('click', () => {
-      document.getElementById('validation-panel').classList.add('hidden');
-    });
-
-    // Correção automática / Recalcular ordem
-    const runAutoFix = () => {
-      const sc = getCurrentScale();
-      const firstUtil = sc.days.find(d => d.type === 'util');
-      const delIdx = Math.max(0, state.config.sequences.delegados.findIndex(n => namesMatch(n, firstUtil?.delegado)));
-      const epjIdx = Math.max(0, state.config.sequences.epj.findIndex(n => namesMatch(n, firstUtil?.escrivao)));
-      const ipjIdx = Math.max(0, state.config.sequences.ipj.findIndex(n => namesMatch(n, firstUtil?.ipj)));
-      applyAutoSequence(sc, delIdx, epjIdx, ipjIdx);
-      markDirty();
-      renderScaleTab();
-      renderPrintArea();
-      renderValidationList();
-      showToast('Ordem recalculada pulando férias e afastamentos!', 'success');
-    };
-    document.getElementById('btn-auto-fix').addEventListener('click', runAutoFix);
-    document.getElementById('btn-recalc-seq').addEventListener('click', runAutoFix);
-
-    // Nova Escala Automática
-    document.getElementById('btn-new-scale').addEventListener('click', () => {
-      const cur = getCurrentScale();
-      const nextMonth = cur.month === 12 ? 1 : cur.month + 1;
-      const nextYear = cur.month === 12 ? cur.year + 1 : cur.year;
-
-      // Sugere próximo da sequência após o último dia útil do mês atual
-      const lastUtil = [...cur.days].reverse().find(d => d.type === 'util');
-      const seqD = state.config.sequences.delegados;
-      const seqE = state.config.sequences.epj;
-      const seqI = state.config.sequences.ipj;
-      const suggestD = lastUtil ? (Math.max(0, seqD.findIndex(n => namesMatch(n, lastUtil.delegado))) + 1) % seqD.length : 0;
-      const suggestE = lastUtil ? (Math.max(0, seqE.findIndex(n => namesMatch(n, lastUtil.escrivao))) + 1) % seqE.length : 0;
-      const suggestI = lastUtil ? (Math.max(0, seqI.findIndex(n => namesMatch(n, lastUtil.ipj))) + 1) % seqI.length : 0;
-
-      const opt = (arr, sel) => arr.map((n, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('');
-
-      openModal({
-        title: 'Gerar Nova Escala Mensal',
-        bodyHtml: `
-          <p class="text-xs text-gray-400">O sistema detectará automaticamente finais de semana e feriados de Campo Grande/MS e seguirá a ordem exata das sequências.</p>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs text-gray-300 mb-1">Mês</label>
-              <select id="new-month" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white">
-                ${MONTHS_PT.map((m, i) => `<option value="${i + 1}" ${i + 1 === nextMonth ? 'selected' : ''}>${m}</option>`).join('')}
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs text-gray-300 mb-1">Ano</label>
-              <input id="new-year" type="number" value="${nextYear}" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white" />
-            </div>
-          </div>
-          <div class="space-y-2 pt-1">
-            <div>
-              <label class="block text-xs text-gray-300 mb-1">Delegado inicial</label>
-              <select id="new-start-del" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white">${opt(seqD, suggestD)}</select>
-            </div>
-            <div>
-              <label class="block text-xs text-gray-300 mb-1">Escrivão(ã) inicial (EPJ)</label>
-              <select id="new-start-epj" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white">${opt(seqE, suggestE)}</select>
-            </div>
-            <div>
-              <label class="block text-xs text-gray-300 mb-1">Investigador(a) inicial (IPJ)</label>
-              <select id="new-start-ipj" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white">${opt(seqI, suggestI)}</select>
-            </div>
-            <div class="pt-2 border-t border-gray-800">
-              <label class="block text-xs text-sky-300 font-semibold mb-1">Delegado Titular (Assinatura da Escala)</label>
-              <input id="new-titular-name" type="text" value="${escapeAttr(cur.signatureName || 'Dr. Carlos Eduardo Trevelin Millan')}" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white" placeholder="Nome completo para assinatura" />
-            </div>
-          </div>
-        `,
-        buttons: [
-          { label: 'Cancelar', className: 'px-4 py-2 rounded-lg text-xs text-gray-300 hover:bg-gray-800', onClick: close => close() },
-          {
-            label: 'Gerar Escala',
-            className: 'px-4 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white',
-            onClick: (close) => {
-              const m = Number(document.getElementById('new-month').value);
-              const y = Number(document.getElementById('new-year').value);
-              const id = `${y}-${pad2(m)}`;
-              const startD = Number(document.getElementById('new-start-del').value);
-              const startE = Number(document.getElementById('new-start-epj').value);
-              const startI = Number(document.getElementById('new-start-ipj').value);
-              const titularName = (document.getElementById('new-titular-name').value || '').trim();
-
-              const createNow = () => {
-                const daysInMonth = new Date(y, m, 0).getDate();
-                const holidays = getHolidaysForMonth(y, m);
-                const days = [];
-                for (let d = 1; d <= daysInMonth; d++) {
-                  const dt = new Date(y, m - 1, d);
-                  const dow = dt.getDay();
-                  let type = 'util';
-                  let weekday = WEEKDAYS_PT[dow];
-                  if (dow === 0) { type = 'domingo'; weekday = WEEKDAYS_UPPER[0]; }
-                  else if (dow === 6) { type = 'sabado'; weekday = WEEKDAYS_UPPER[6]; }
-                  else if (holidays[d]) { type = 'feriado'; }
-                  days.push({ day: d, weekday, type, delegado: '', escrivao: '', escrivaoBold: false, ipj: '', cepol: '' });
-                }
-
-                const newScale = {
-                  id,
-                  year: y,
-                  month: m,
-                  days,
-                  vacations: [],
-                  leaves: [],
-                  observations: [...(cur.observations || DEFAULT_OBSERVATIONS)],
-                  signatureDate: `Campo Grande - MS, ${pad2(new Date().getDate())} de ${MONTHS_PT[new Date().getMonth()].toLowerCase()} de ${new Date().getFullYear()}.`,
-                  signatureName: titularName || cur.signatureName || 'Dr. Carlos Eduardo Trevelin Millan',
-                  signatureRole: getRoleForDelegado(titularName || cur.signatureName),
-                  signatureUnit: cur.signatureUnit || 'DEDFAZ/MS',
-                  swaps: []
-                };
-                applyAutoSequence(newScale, startD, startE, startI);
-                state.scales[id] = newScale;
-                state.currentScaleId = id;
-                saveScaleToCloud(newScale, false);
-                renderAll();
-                close();
-              };
-
-              if (state.scales[id]) {
-                openModal({
-                  title: 'Sobrescrever Escala Existente?',
-                  bodyHtml: `<p class="text-xs text-gray-300">Já existe uma escala salva para <strong>${MONTHS_PT[m - 1]}/${y}</strong>. Deseja realmente substituir?</p>`,
-                  buttons: [
-                    { label: 'Cancelar', className: 'px-4 py-2 rounded-lg text-xs text-gray-300 hover:bg-gray-800', onClick: c => c() },
-                    { label: 'Sim, Substituir', className: 'px-4 py-2 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-500 text-white', onClick: c => { createNow(); c(); } }
-                  ]
-                });
-              } else {
-                createNow();
-              }
-            }
-          }
-        ]
-      });
-    });
-
-    // Trocar Plantão
     document.getElementById('btn-swap').addEventListener('click', () => {
       const sc = getCurrentScale();
       const utilDays = sc.days.filter(d => d.type === 'util');
-      const dayOpts = utilDays.map(d => `<option value="${d.day}">Dia ${pad2(d.day)} (${d.weekday})</option>`).join('');
+      const dayOpts = utilDays.map(d => `<option value="${d.day}">Dia ${pad2(d.day)} (${escapeHtml(d.weekday)})</option>`).join('');
 
       openModal({
         title: 'Trocar Plantão (Permuta)',
@@ -2168,15 +2655,16 @@
                 showToast('Selecione dois dias úteis diferentes.', 'warn');
                 return;
               }
-              const tmp = dA[field];
-              dA[field] = dB[field];
-              dB[field] = tmp;
+              const oldA = dA[field];
+              const oldB = dB[field];
+              dA[field] = oldB;
+              dB[field] = oldA;
               if (field === 'escrivao' && markBold) {
                 dA.escrivaoBold = true;
                 dB.escrivaoBold = true;
               }
               sc.swaps = sc.swaps || [];
-              sc.swaps.push(`[${field.toUpperCase()}] Dia ${pad2(dA.day)} (${dB[field]} → ${dA[field]}) ↔ Dia ${pad2(dB.day)} (${dA[field]} → ${dB[field]})${reason ? ' — ' + reason : ''}`);
+              sc.swaps.push(`[${field.toUpperCase()}] Dia ${pad2(dA.day)} (${oldA} → ${dA[field]}) ↔ Dia ${pad2(dB.day)} (${oldB} → ${dB[field]})${reason ? ' — ' + reason : ''}`);
               markDirty();
               renderScaleTab();
               renderPrintArea();
@@ -2188,7 +2676,6 @@
       });
     });
 
-    // Excluir mês
     document.getElementById('btn-delete-scale').addEventListener('click', () => {
       const keys = Object.keys(state.scales);
       if (keys.length <= 1) {
@@ -2208,9 +2695,10 @@
               const delId = sc.id;
               delete state.scales[delId];
               state.currentScaleId = Object.keys(state.scales).sort().pop();
-              if (state.firebaseReady && state.user) {
+              saveLocalState();
+              if (state.firebaseReady && state.user && state.fbModules) {
                 try {
-                  await deleteDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'escala_dedfaz_scales', delId));
+                  await state.fbModules.deleteDoc(getScaleDocRef(delId));
                 } catch (e) { console.error(e); }
               }
               renderAll();
@@ -2222,7 +2710,6 @@
       });
     });
 
-    // Férias / Licenças add
     document.getElementById('btn-add-vacation').addEventListener('click', () => {
       const sc = getCurrentScale();
       sc.vacations.push({ matricula: '', name: '', start: isoDate(sc.year, sc.month, 1), end: isoDate(sc.year, sc.month, 10) });
@@ -2238,7 +2725,6 @@
       renderPrintArea();
     });
 
-    // Quadro & Viaturas salvar
     document.getElementById('btn-save-sequences').addEventListener('click', () => {
       const parse = (id) => document.getElementById(id).value.split(',').map(s => s.trim()).filter(Boolean);
       state.config.sequences = {
@@ -2246,7 +2732,7 @@
         epj: parse('seq-epj-input'),
         ipj: parse('seq-ipj-input')
       };
-      saveConfigToCloud();
+      saveConfigToCloud(false);
       renderAll();
     });
 
@@ -2257,7 +2743,6 @@
       renderPrintArea();
     });
 
-    // Observações & Assinatura
     document.getElementById('btn-add-obs').addEventListener('click', () => {
       getCurrentScale().observations.push('');
       markDirty();
@@ -2271,11 +2756,11 @@
       sc.signatureName = document.getElementById('sig-name-input').value;
       sc.signatureRole = document.getElementById('sig-role-input').value;
       sc.signatureUnit = document.getElementById('sig-unit-input').value;
-      saveScaleToCloud(sc);
+      saveScaleToCloud(sc, false);
+      renderTitularCard(sc);
       renderPrintArea();
     });
 
-    // Upload e redimensionamento automático do Brasão
     document.getElementById('brasao-file-input').addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -2283,22 +2768,24 @@
       reader.onload = () => {
         if (file.type === 'image/svg+xml') {
           state.config.brasaoBase64 = reader.result;
-          saveConfigToCloud();
+          state.config.brasaoHidden = false;
+          saveConfigToCloud(false);
           renderBrasaoUI();
           renderPrintArea();
           return;
         }
         const img = new Image();
         img.onload = () => {
-          const maxDim = 260;
+          const maxDim = 280;
           let w = img.width, h = img.height;
           if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
           else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
           const canvas = document.createElement('canvas');
           canvas.width = w; canvas.height = h;
           canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          state.config.brasaoBase64 = canvas.toDataURL('image/png', 0.9);
-          saveConfigToCloud();
+          state.config.brasaoBase64 = canvas.toDataURL('image/png', 0.92);
+          state.config.brasaoHidden = false;
+          saveConfigToCloud(false);
           renderBrasaoUI();
           renderPrintArea();
         };
@@ -2314,14 +2801,53 @@
     });
     document.getElementById('brasao-size-range').addEventListener('change', () => saveConfigToCloud(true));
 
-    document.getElementById('btn-remove-brasao').addEventListener('click', () => {
+    document.getElementById('btn-reset-brasao').addEventListener('click', () => {
       state.config.brasaoBase64 = '';
-      saveConfigToCloud();
+      state.config.brasaoHidden = false;
+      saveConfigToCloud(false);
       renderBrasaoUI();
       renderPrintArea();
     });
 
-    // Exportar / Importar Backup JSON
+    document.getElementById('btn-remove-brasao').addEventListener('click', () => {
+      state.config.brasaoBase64 = '';
+      state.config.brasaoHidden = true;
+      saveConfigToCloud(false);
+      renderBrasaoUI();
+      renderPrintArea();
+    });
+
+    document.getElementById('btn-connect-firebase').addEventListener('click', async () => {
+      const raw = (document.getElementById('config-firebase-input').value || '').trim();
+      if (!raw) {
+        showToast('Cole o JSON de configuração do Firebase.', 'warn');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.projectId || !parsed.apiKey) {
+          showToast('JSON incompleto: informe ao menos apiKey e projectId.', 'warn');
+          return;
+        }
+        localStorage.setItem(LOCAL_FB_KEY, JSON.stringify(parsed));
+        showToast('Configuração salva! Conectando...', 'info');
+        await initFirebase();
+      } catch (err) {
+        showToast('JSON inválido. Verifique chaves e aspas duplas.', 'error');
+      }
+    });
+
+    document.getElementById('btn-disconnect-firebase').addEventListener('click', () => {
+      localStorage.removeItem(LOCAL_FB_KEY);
+      document.getElementById('config-firebase-input').value = '';
+      state.firebaseReady = false;
+      state.db = null;
+      state.user = null;
+      document.getElementById('config-user-id').textContent = 'local';
+      updateCloudBadge('offline', 'Modo Local (salvo no PC)');
+      showToast('Desconectado da nuvem. Operando em modo local.', 'info');
+    });
+
     const doExport = () => {
       const payload = { version: 1, exportedAt: new Date().toISOString(), config: state.config, scales: state.scales };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -2343,8 +2869,8 @@
       reader.onload = async () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (parsed.config) state.config = parsed.config;
-          if (parsed.scales) {
+          if (parsed.config) state.config = { ...createDefaultConfig(), ...parsed.config };
+          if (parsed.scales && Object.keys(parsed.scales).length > 0) {
             state.scales = parsed.scales;
             state.currentScaleId = Object.keys(state.scales).sort().pop();
           }
@@ -2353,7 +2879,7 @@
             await saveScaleToCloud(sc, true);
           }
           renderAll();
-          showToast('Backup JSON importado e sincronizado!', 'success');
+          showToast('Backup JSON importado e salvo!', 'success');
         } catch (err) {
           showToast('Arquivo JSON inválido.', 'error');
         }
@@ -2361,11 +2887,30 @@
       reader.readAsText(file);
     });
 
-    // =========================================================================
-    // INICIALIZAÇÃO
-    // =========================================================================
-    // INICIALIZAÇÃO E REGISTRO PWA (SERVICE WORKER)
-    // =========================================================================
+    document.getElementById('btn-reset-local').addEventListener('click', () => {
+      openModal({
+        title: 'Restaurar Modelo Oficial Dezembro/2026?',
+        bodyHtml: `<p class="text-xs text-gray-300">Isso restaurará o quadro de efetivo, viaturas, sequências e a escala de <strong>Dezembro/2026</strong> para os valores originais do documento modelo (demais meses salvos continuarão preservados).</p>`,
+        buttons: [
+          { label: 'Cancelar', className: 'px-4 py-2 rounded-lg text-xs text-gray-300 hover:bg-gray-800', onClick: c => c() },
+          {
+            label: 'Restaurar',
+            className: 'px-4 py-2 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-500 text-white',
+            onClick: (c) => {
+              state.config = createDefaultConfig();
+              state.scales['2026-12'] = createDecember2026Scale();
+              state.currentScaleId = '2026-12';
+              saveConfigToCloud(true);
+              saveScaleToCloud(state.scales['2026-12'], true);
+              renderAll();
+              showToast('Modelo oficial Dezembro/2026 restaurado!', 'success');
+              c();
+            }
+          }
+        ]
+      });
+    });
+
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { scope: './' })
@@ -2378,6 +2923,7 @@
       });
     }
 
+    loadLocalState();
     renderAll();
     initFirebase();
   </script>
