@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <meta name="theme-color" content="#0b1117">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Escala DEDFAZ">
+  <meta name="description" content="Sistema oficial de geração, validação e compartilhamento de escala mensal da DEDFAZ/MS - PCMS." />
+  <title>Escala DEDFAZ — PCMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #000000;
+      color: #f3f4f6;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Destaque obrigatório em AZUL CLARO para finais de semana, feriados e recesso */
+    .row-highlight-blue {
+      background-color: rgba(56, 189, 248, 0.16) !important;
+      color: #7dd3fc !important;
+      border-color: #0284c7 !important;
+    }
+    .row-highlight-blue td {
+      border-color: rgba(2, 132, 199, 0.55) !important;
+    }
+
+    .row-error {
+      box-shadow: inset 3px 0 0 #ef4444;
+      background-color: rgba(239, 68, 68, 0.08);
+    }
+    .row-warn {
+      box-shadow: inset 3px 0 0 #f59e0b;
+    }
+
+    /* Scrollbars discretas no tema escuro */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0d1117; }
+    ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+    /* ÁREA DE IMPRESSÃO (oculta na tela, visível apenas ao imprimir/PDF) */
+    #print-area {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 12mm 12mm 12mm;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: Arial, "Liberation Sans", Helvetica, sans-serif !important;
+        font-size: 10pt !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      #app-shell,
+      .no-print,
+      #modal-backdrop,
+      #toast-container {
+        display: none !important;
+      }
+
+      #print-area {
+        display: block !important;
+        width: 100%;
+        color: #000000;
+        background: #ffffff;
+      }
+
+      .print-page {
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 6px;
+        margin-bottom: 8px;
+      }
+
+      .print-table th,
+      .print-table td {
+        border: 1px solid #000000 !important;
+        padding: 2.5px 6px !important;
+        font-size: 9.2pt !important;
+        line-height: 1.25 !important;
+        color: #000000 !important;
+        background: #ffffff !important;
+      }
+
+      .print-section-header {
+        font-weight: bold !important;
+        text-align: center !important;
+        text-transform: uppercase !important;
+        font-size: 9.5pt !important;
+        padding: 2px 4px !important;
+      }
+
+      .print-title {
+        text-align: center;
+        font-weight: bold;
+        font-size: 11.5pt;
+        text-transform: uppercase;
+        margin: 4px 0 8px 0;
+        line-height: 1.3;
+      }
+
+      .print-subtitle {
+        text-align: center;
+        font-weight: bold;
+        text-decoration: underline;
+        font-size: 10pt;
+        margin: 6px 0 8px 0;
+      }
+
+      .print-bullets {
+        margin: 8px 0 0 18px;
+        padding: 0;
+        font-size: 9.2pt;
+        line-height: 1.3;
+      }
+
+      .print-bullets li {
+        margin-bottom: 3px;
+        list-style-type: disc;
+      }
+
+      .print-obs {
+        font-size: 9.5pt;
+        line-height: 1.4;
+        margin: 6px 0;
+        text-align: justify;
+      }
+
+      .print-obs-item {
+        margin-bottom: 7px;
+        display: flex;
+        gap: 6px;
+        align-items: flex-start;
+      }
+
+      .print-obs-marker {
+        font-size: 8.5pt;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      .print-signature-date {
+        text-align: right;
+        margin-top: 28px;
+        font-size: 10pt;
+      }
+
+      .print-signature-block {
+        text-align: center;
+        margin-top: 42px;
+        font-size: 10pt;
+        line-height: 1.35;
+      }
+
+      .print-brasao {
+        display: block;
+        margin: 0 auto 6px auto;
+        object-fit: contain;
+      }
+    }
+  </style>
+</head>
+<body class="bg-black text-gray-100 min-h-screen">
+
+  <!-- SHELL PRINCIPAL (NA TELA) -->
+  <div id="app-shell" class="no-print flex flex-col min-h-screen">
+
+    <!-- BARRA SUPERIOR FIXA -->
+    <header class="sticky top-0 z-30 bg-[#0d1117]/95 backdrop-blur border-b border-gray-800 px-3 sm:px-5 py-3">
+      <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Identidade -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="header-brasao-wrap" class="w-10 h-10 rounded-lg bg-black border border-gray-700 flex items-center justify-center overflow-hidden flex-shrink-0">
+            <svg class="w-6 h-6 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Escala DEDFAZ</h1>
+              <span id="cloud-status-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-800 text-gray-300 border border-gray-700">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span>Conectando...</span>
+              </span>
+            </div>
+            <p class="text-[11px] text-gray-400 truncate">DEDFAZ/MS • Polícia Civil de Mato Grosso do Sul • Campo Grande</p>
+          </div>
+        </div>
+
+        <!-- Seletor de Mês + Ações -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Seletor de Mês -->
+          <div class="flex items-center gap-1.5 bg-black border border-gray-700 rounded-lg px-2 py-1.5">
+            <label for="month-selector" class="text-[11px] text-gray-400 hidden sm:inline">Mês:</label>
+            <select id="month-selector" class="bg-black text-white text-sm font-medium focus:outline-none cursor-pointer pr-1">
+            </select>
+          </div>
+
+          <!-- Cadeado Visualização / Edição -->
+          <button id="btn-toggle-lock" title="Alternar entre modo Visualização e Edição" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium border transition-colors bg-emerald-950/50 border-emerald-700/60 text-emerald-300 hover:bg-emerald-900/60">
+            <svg id="icon-lock" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+            </svg>
+            <span id="label-lock">Edição</span>
+          </button>
+
+          <button id="btn-new-scale" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Nova Escala</span>
+          </button>
+
+          <button id="btn-save-cloud" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-gray-800 hover:bg-gray-700 border border-gray-600 text-white transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span>Salvar</span>
+          </button>
+
+          <button id="btn-validate" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-gray-900 hover:bg-gray-800 border border-gray-700 text-amber-300 transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Validar</span>
+            <span id="validation-count-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500/20 text-amber-300 font-bold">0</span>
+          </button>
+
+          <button id="btn-swap" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-200 transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            <span>Trocar Plantão</span>
+          </button>
+
+          <button id="btn-export-json" title="Exportar Backup JSON" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-300 transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="hidden sm:inline">JSON</span>
+          </button>
+
+          <button id="btn-print" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-gray-200 text-black transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Imprimir / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Abas Internas -->
+      <nav class="max-w-[1440px] mx-auto mt-3 flex items-center gap-1 overflow-x-auto pb-0.5">
+        <button data-tab="tab-escala" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors bg-sky-500/15 text-sky-300 border border-sky-500/40">
+          1. Escala Mensal
+        </button>
+        <button data-tab="tab-quadro" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-gray-400 hover:text-white hover:bg-gray-900 border border-transparent">
+          2. Quadro &amp; Viaturas
+        </button>
+        <button data-tab="tab-obs" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-gray-400 hover:text-white hover:bg-gray-900 border border-transparent">
+          3. Observações &amp; Assinatura
+        </button>
+        <button data-tab="tab-config" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-gray-400 hover:text-white hover:bg-gray-900 border border-transparent">
+          4. Brasão &amp; Config
+        </button>
+      </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-5 space-y-5">
+
+      <!-- TAB 1: ESCALA MENSAL -->
+      <section id="tab-escala" class="tab-panel space-y-5">
+
+        <!-- Painel de Validação (Alertas em Tempo Real) -->
+        <div id="validation-panel" class="hidden bg-[#0d1117] border border-amber-700/60 rounded-xl p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <h2 class="text-sm font-semibold text-amber-300" id="validation-title">Diagnóstico da Escala</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-auto-fix" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors">
+                Aplicar Correção Automática
+              </button>
+              <button id="btn-close-validation" class="px-2 py-1.5 rounded-lg text-xs text-gray-400 hover:text-white">
+                Ocultar
+              </button>
+            </div>
+          </div>
+          <ul id="validation-list" class="space-y-1.5 text-xs text-gray-200 max-h-56 overflow-y-auto pr-1"></ul>
+        </div>
+
+        <!-- Cabeçalho da Escala Atual -->
+        <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 id="current-scale-heading" class="text-lg sm:text-xl font-bold text-white uppercase tracking-wide">
+              DEZEMBRO / 2026
+            </h2>
+            <p class="text-xs text-gray-400 mt-0.5">
+              Clique em qualquer célula para editar diretamente. Linhas em <span class="text-sky-300 font-medium">azul claro</span> indicam Sábado, Domingo, Feriado ou Recesso.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-recalc-seq" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-900 hover:bg-gray-800 border border-gray-700 text-sky-300 transition-colors">
+              Recalcular Ordem (Pular Férias)
+            </button>
+            <button id="btn-delete-scale" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-950/40 hover:bg-red-900/60 border border-red-800/60 text-red-300 transition-colors">
+              Excluir Mês
+            </button>
+          </div>
+        </div>
+
+        <!-- CAMPO OBRIGATÓRIO: Delegado Titular (Assinatura da Escala) -->
+        <div id="titular-card" class="bg-[#0d1117] border border-sky-900/60 rounded-xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-sky-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+              <h3 class="text-sm font-semibold text-white">Delegado Titular (Assinatura da Escala)</h3>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">Obrigatório</span>
+            </div>
+            <span class="text-[11px] text-gray-400">Sincronizado diretamente com o bloco de assinatura da Página 3</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label for="titular-select" class="block text-[11px] font-medium text-gray-300 mb-1">Selecionar Delegado(a)</label>
+              <select id="titular-select" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white focus:border-sky-500 focus:outline-none">
+                <option value="Dr. Carlos Eduardo Trevelin Millan">Dr. Carlos Eduardo Trevelin Millan</option>
+                <option value="Dra. Ana Luiza Noriler da Silva Carneiro">Dra. Ana Luiza Noriler da Silva Carneiro</option>
+                <option value="Dr. Heleno Sousa de Sant'Ana">Dr. Heleno Sousa de Sant'Ana</option>
+                <option value="__manual__">Outro / Digitar manualmente...</option>
+              </select>
+            </div>
+            <div>
+              <label for="titular-name-input" class="block text-[11px] font-medium text-gray-300 mb-1">Nome completo para assinatura</label>
+              <input id="titular-name-input" type="text" placeholder="Ex.: Dr. Carlos Eduardo Trevelin Millan" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white focus:border-sky-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="titular-role-input" class="block text-[11px] font-medium text-gray-300 mb-1">Cargo na assinatura</label>
+              <input id="titular-role-input" type="text" placeholder="Ex.: Delegado de Polícia Titular" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white focus:border-sky-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="titular-unit-input" class="block text-[11px] font-medium text-gray-300 mb-1">Unidade</label>
+              <input id="titular-unit-input" type="text" placeholder="DEDFAZ/MS" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white focus:border-sky-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="titular-date-input" class="block text-[11px] font-medium text-gray-300 mb-1">Local e Data da Assinatura</label>
+            <input id="titular-date-input" type="text" placeholder="Campo Grande - MS, 26 de novembro de 2026." class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white focus:border-sky-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Tabela Mensal -->
+        <div class="bg-[#0d1117] border border-gray-800 rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-black/80 text-gray-300 border-b border-gray-800 text-xs uppercase tracking-wider">
+                  <th class="py-3 px-3 w-28">Dia</th>
+                  <th class="py-3 px-3 w-28">Tipo</th>
+                  <th class="py-3 px-3">Delegado</th>
+                  <th class="py-3 px-3">Escrivão</th>
+                  <th class="py-3 px-3">Investigadores (Apoio)</th>
+                  <th class="py-3 px-3 w-36">CEPOL</th>
+                </tr>
+              </thead>
+              <tbody id="schedule-tbody" class="divide-y divide-gray-800/80">
+              </tbody>
+            </table>
+          </div>
+          <!-- Rodapé das sequências -->
+          <div class="bg-black/60 border-t border-gray-800 px-4 py-3 text-xs text-gray-300 space-y-1">
+            <p id="footer-seq-ipj" class="font-medium"></p>
+            <p id="footer-seq-epj" class="font-medium"></p>
+          </div>
+        </div>
+
+        <!-- Férias e Licenças -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Férias -->
+          <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-white">► Servidores de Férias</h3>
+              <button id="btn-add-vacation" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300">
+                + Adicionar
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse">
+                <thead>
+                  <tr class="text-gray-400 border-b border-gray-800">
+                    <th class="py-2 pr-2 text-left w-24">Matrícula</th>
+                    <th class="py-2 px-2 text-left">Nome</th>
+                    <th class="py-2 px-2 text-left w-28">Data Inicial</th>
+                    <th class="py-2 px-2 text-left w-28">Data Final</th>
+                    <th class="py-2 pl-2 w-8"></th>
+                  </tr>
+                </thead>
+                <tbody id="vacations-tbody" class="divide-y divide-gray-800/60"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Licenças / Curso -->
+          <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-white">► Licença Médica / Curso de Promoção</h3>
+              <button id="btn-add-leave" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300">
+                + Adicionar
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse">
+                <thead>
+                  <tr class="text-gray-400 border-b border-gray-800">
+                    <th class="py-2 pr-2 text-left w-24">Matrícula</th>
+                    <th class="py-2 px-2 text-left">Nome</th>
+                    <th class="py-2 px-2 text-left w-28">Data Inicial</th>
+                    <th class="py-2 px-2 text-left w-28">Data Final</th>
+                    <th class="py-2 pl-2 w-8"></th>
+                  </tr>
+                </thead>
+                <tbody id="leaves-tbody" class="divide-y divide-gray-800/60"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Histórico de Trocas -->
+        <div id="swaps-history-card" class="hidden bg-[#0d1117] border border-gray-800 rounded-xl p-4">
+          <h3 class="text-sm font-semibold text-white mb-2">Histórico de Trocas de Plantão deste Mês</h3>
+          <ul id="swaps-history-list" class="space-y-1.5 text-xs text-gray-300"></ul>
+        </div>
+      </section>
+
+      <!-- TAB 2: QUADRO & VIATURAS -->
+      <section id="tab-quadro" class="tab-panel hidden space-y-5">
+        <!-- Sequências Fixas -->
+        <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 space-y-4">
+          <div>
+            <h2 class="text-base font-semibold text-white">Sequências Fixas de Rodízio</h2>
+            <p class="text-xs text-gray-400">Separe os nomes por vírgula, exatamente na ordem desejada. Essas listas alimentam o gerador automático e o validador.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1.5">Delegados (por semana)</label>
+              <input id="seq-delegados-input" type="text" class="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1.5">EPJs / Escrivães (por dia útil)</label>
+              <input id="seq-epj-input" type="text" class="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1.5">IPJs / Investigadores (por dia útil)</label>
+              <input id="seq-ipj-input" type="text" class="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <button id="btn-save-sequences" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white">
+              Atualizar Sequências
+            </button>
+          </div>
+        </div>
+
+        <!-- Seções do Efetivo -->
+        <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-white">Quadro de Efetivo e Cartórios</h2>
+              <p class="text-xs text-gray-400">Edite nomes e cargos que compõem a Página 1 oficial da escala.</p>
+            </div>
+          </div>
+          <div id="roster-container" class="space-y-4"></div>
+        </div>
+
+        <!-- Viaturas -->
+        <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-semibold text-white">Viaturas à Disposição</h2>
+              <p class="text-xs text-gray-400">Lista exibida em bullets na parte inferior da Página 1.</p>
+            </div>
+            <button id="btn-add-vehicle" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300">
+              + Adicionar Viatura
+            </button>
+          </div>
+          <div id="vehicles-container" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: OBSERVAÇÕES & ASSINATURA -->
+      <section id="tab-obs" class="tab-panel hidden space-y-5">
+        <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-white">Observações Fixas da Escala</h2>
+              <p class="text-xs text-gray-400">As 3 primeiras observações saem na Página 2; as demais na Página 3. Você pode usar <code>&lt;strong&gt;</code> para negrito e <code>&lt;u&gt;</code> para sublinhado.</p>
+            </div>
+            <button id="btn-add-obs" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300">
+              + Adicionar Observação
+            </button>
+          </div>
+          <div id="obs-container" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-4 space-y-4">
+          <h2 class="text-base font-semibold text-white">Local, Data e Assinatura (Página 3)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="md:col-span-2">
+              <label class="block text-xs font-medium text-gray-300 mb-1">Local e Data (alinhado à direita)</label>
+              <input id="sig-date-input" type="text" class="w-full bg-black border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
+    // Nova Escala Automática (Fluxo em 3 Etapas: 1. Férias -> 2. Sequência -> 3. Titular)
+    document.getElementById('btn-new-scale').addEventListener('click', () => {
+      const cur = getCurrentScale();
+      const defaultNextMonth = cur.month === 12 ? 1 : cur.month + 1;
+      const defaultNextYear = cur.month === 12 ? cur.year + 1 : cur.year;
+
+      const seqD = state.config.sequences.delegados || [];
+      const seqE = state.config.sequences.epj || [];
+      const seqI = state.config.sequences.ipj || [];
+      const allStaff = [...seqD, ...seqE, ...seqI];
+
+      const modalState = {
+        month: defaultNextMonth,
+        year: defaultNextYear,
+        aways: [], // { kind: 'vacation'|'leave', name, matricula, start, end }
+        startDelIdx: 0,
+        startEpjIdx: 0,
+        startIpjIdx: 0,
+        skipAways: true,
+        includeRecess: true,
+        titularName: cur.signatureName || 'Dr. Carlos Eduardo Trevelin Millan',
+        titularRole: getRoleForDelegado(cur.signatureName || 'Dr. Carlos Eduardo Trevelin Millan')
+      };
+
+      const getPrevScaleFor = (y, m) => {
+        const pm = m === 1 ? 12 : m - 1;
+        const py = m === 1 ? y - 1 : y;
+        return state.scales[`${py}-${pad2(pm)}`] || null;
+      };
+
+      const buildMonthDaysTemp = (y, m, includeRecess) => {
+        const daysInMonth = new Date(y, m, 0).getDate();
+        const holidays = getHolidaysForMonth(y, m);
+        const days = [];
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(y, m - 1, d);
+          const dow = dt.getDay();
+          let type = 'util';
+          let weekday = WEEKDAYS_PT[dow];
+          if (dow === 0) { type = 'domingo'; weekday = WEEKDAYS_UPPER[0]; }
+          else if (dow === 6) { type = 'sabado'; weekday = WEEKDAYS_UPPER[6]; }
+          else if (includeRecess && m === 12 && (d === 24 || d === 25 || d === 31)) { type = 'recesso'; }
+          else if (holidays[d]) { type = 'feriado'; }
+          days.push({ day: d, weekday, type, delegado: '', escrivao: '', escrivaoBold: false, ipj: '', cepol: '' });
+        }
+        return days;
+      };
+
+      const countBusinessDaysAffected = (days, y, m, startIso, endIso) => {
+        if (!startIso || !endIso) return 0;
+        return days.filter(d => {
+          if (d.type !== 'util') return false;
+          const iso = isoDate(y, m, d.day);
+          return isDateInRange(iso, startIso, endIso);
+        }).length;
+      };
+
+      const isAwayInModal = (name, dateIso) => {
+        return modalState.aways.some(a => namesMatch(a.name, name) && isDateInRange(dateIso, a.start, a.end));
+      };
+
+      const suggestFromPrevious = (y, m) => {
+        const prev = getPrevScaleFor(y, m);
+        if (!prev) return;
+        const lastUtil = [...prev.days].reverse().find(d => d.type === 'util');
+        if (!lastUtil) return;
+        const iD = seqD.findIndex(n => namesMatch(n, lastUtil.delegado));
+        const iE = seqE.findIndex(n => namesMatch(n, lastUtil.escrivao));
+        const iI = seqI.findIndex(n => namesMatch(n, lastUtil.ipj));
+        modalState.startDelIdx = iD >= 0 ? (iD + 1) % seqD.length : 0;
+        modalState.startEpjIdx = iE >= 0 ? (iE + 1) % seqE.length : 0;
+        modalState.startIpjIdx = iI >= 0 ? (iI + 1) % seqI.length : 0;
+      };
+
+      const getCarryoverFromPrevious = (y, m) => {
+        const prev = getPrevScaleFor(y, m);
+        if (!prev) return [];
+        const firstDayIso = isoDate(y, m, 1);
+        const out = [];
+        (prev.vacations || []).forEach(v => {
+          if (v.end && v.end >= firstDayIso) {
+            out.push({ kind: 'vacation', name: v.name, matricula: v.matricula || '', start: v.start, end: v.end });
+          }
+        });
+        (prev.leaves || []).forEach(l => {
+          if (l.end && l.end >= firstDayIso) {
+            out.push({ kind: 'leave', name: l.name, matricula: l.matricula || '', start: l.start, end: l.end });
+          }
+        });
+        return out;
+      };
+
+      // Inicializa sugestão e afastamentos que atravessam do mês anterior
+      suggestFromPrevious(modalState.year, modalState.month);
+      modalState.aways = getCarryoverFromPrevious(modalState.year, modalState.month);
+
+      const renderModalContent = () => {
+        const y = modalState.year;
+        const m = modalState.month;
+        const daysInMonth = new Date(y, m, 0).getDate();
+        const defaultStart = isoDate(y, m, 1);
+        const defaultEnd = isoDate(y, m, daysInMonth);
+        const tempDays = buildMonthDaysTemp(y, m, modalState.includeRecess);
+        const firstUtil = tempDays.find(d => d.type === 'util');
+        const firstUtilIso = firstUtil ? isoDate(y, m, firstUtil.day) : defaultStart;
+        const firstUtilBR = firstUtil ? `${pad2(firstUtil.day)}/${pad2(m)}/${y}` : '-';
+
+        const resolveAvailable = (arr, startIdx) => {
+          if (!arr.length) return { chosen: '', skipped: null, endIso: '' };
+          const initial = arr[startIdx] || arr[0];
+          if (!modalState.skipAways || !firstUtil) return { chosen: initial, skipped: null, endIso: '' };
+          let tries = 0;
+          let idx = startIdx % arr.length;
+          while (tries < arr.length && isAwayInModal(arr[idx], firstUtilIso)) {
+            idx = (idx + 1) % arr.length;
+            tries++;
+          }
+          if (tries === arr.length) return { chosen: '(Todos afastados!)', skipped: initial, endIso: '' };
+          if (tries > 0) {
+            const awayRec = modalState.aways.find(a => namesMatch(a.name, initial) && isDateInRange(firstUtilIso, a.start, a.end));
+            return { chosen: arr[idx], skipped: initial, endIso: awayRec ? formatDateBR(awayRec.end) : '' };
+          }
+          return { chosen: initial, skipped: null, endIso: '' };
+        };
+
+        const resD = resolveAvailable(seqD, modalState.startDelIdx);
+        const resE = resolveAvailable(seqE, modalState.startEpjIdx);
+        const resI = resolveAvailable(seqI, modalState.startIpjIdx);
+
+        const buildOpts = (arr, selIdx) => arr.map((n, i) => {
+          const away = firstUtil && isAwayInModal(n, firstUtilIso);
+          return `<option value="${i}" ${i === selIdx ? 'selected' : ''}>${escapeHtml(n)}${away ? ' (em férias/afast.)' : ''}</option>`;
+        }).join('');
+
+        const awaysHtml = modalState.aways.length === 0
+          ? `<div class="text-xs text-gray-500 italic py-2 text-center border border-dashed border-gray-800 rounded-lg">Nenhum afastamento informado para este mês.</div>`
+          : modalState.aways.map((a, idx) => {
+              const affected = countBusinessDaysAffected(tempDays, y, m, a.start, a.end);
+              const badge = a.kind === 'leave'
+                ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">Licença/Curso</span>`
+                : `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30">Férias</span>`;
+              return `
+                <div class="flex items-center justify-between gap-2 bg-black border border-gray-800 rounded-lg px-2.5 py-1.5 text-xs">
+                  <div class="min-w-0 flex flex-wrap items-center gap-1.5">
+                    ${badge}
+                    <span class="font-semibold text-white truncate">${escapeHtml(a.name)}</span>
+                    <span class="text-gray-400">${formatDateBR(a.start)} a ${formatDateBR(a.end)}</span>
+                    <span class="text-[10px] text-sky-300/90">(${affected} dia(s) útil)</span>
+                  </div>
+                  <button type="button" data-rm-away="${idx}" class="text-red-400 hover:text-red-300 px-1.5 font-bold" title="Remover">&times;</button>
+                </div>
+              `;
+            }).join('');
+
+        const carryoverCount = getCarryoverFromPrevious(y, m).length;
+        const bodyHtml = `
+          <div class="space-y-4">
+            <p class="text-xs text-gray-400 leading-relaxed">
+              Informe primeiro os servidores de férias ou afastamento para que o sistema pule automaticamente essas datas e mantenha a ordem exata das sequências.
+            </p>
+
+            <!-- MÊS / ANO -->
+            <div class="grid grid-cols-2 gap-3 bg-black/60 border border-gray-800 rounded-xl p-3">
+              <div>
+                <label class="block text-[11px] font-medium text-gray-300 mb-1">Mês</label>
+                <select id="ns-month" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-sky-500 focus:outline-none">
+                  ${MONTHS_PT.map((mn, i) => `<option value="${i + 1}" ${i + 1 === m ? 'selected' : ''}>${mn}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-gray-300 mb-1">Ano</label>
+                <input id="ns-year" type="number" value="${y}" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-sky-500 focus:outline-none" />
+              </div>
+              ${carryoverCount > 0 ? `
+                <div class="col-span-2 flex justify-end">
+                  <button type="button" id="ns-load-carryover" class="text-[11px] text-sky-400 hover:text-sky-300 underline">
+                    Carregar afastamentos do mês anterior que se estendem a ${MONTHS_PT[m - 1]}/${y} (${carryoverCount})
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- ETAPA 1: FÉRIAS / AFASTAMENTOS -->
+            <div class="bg-[#0b1220] border border-sky-800/60 rounded-xl p-3.5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-bold text-sky-300 uppercase tracking-wide">1. Servidores de Férias / Afastamentos</h4>
+                <span class="text-[10px] text-gray-400">${modalState.aways.length} registrado(s)</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] text-gray-400 mb-0.5">Tipo</label>
+                  <select id="ns-away-kind" class="w-full bg-black border border-gray-700 rounded-lg px-2 py-1.5 text-xs text-white">
+                    <option value="vacation">Férias</option>
+                    <option value="leave">Licença médica / curso de promoção</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] text-gray-400 mb-0.5">Servidor</label>
+                  <input id="ns-away-name" list="ns-all-staff" placeholder="Selecione ou digite..." class="w-full bg-black border border-gray-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+                  <datalist id="ns-all-staff">
+                    ${allStaff.map(n => `<option value="${escapeAttr(n)}">`).join('')}
+                  </datalist>
+                </div>
+                <div>
+                  <label class="block text-[10px] text-gray-400 mb-0.5">Data Inicial</label>
+                  <input id="ns-away-start" type="date" value="${defaultStart}" class="w-full bg-black border border-gray-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-gray-400 mb-0.5">Data Final</label>
+                  <input id="ns-away-end" type="date" value="${defaultEnd}" class="w-full bg-black border border-gray-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="ns-away-mat" type="text" placeholder="Matrícula (opcional)" class="w-36 bg-black border border-gray-700 rounded-lg px-2 py-1.5 text-xs text-white" />
+                <button type="button" id="ns-add-away" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-sky-600/25 hover:bg-sky-600/40 border border-sky-500/50 text-sky-200 transition-colors">
+                  + Adicionar Férias / Afastamento
+                </button>
+              </div>
+              <div class="space-y-1.5 max-h-36 overflow-y-auto pr-0.5">${awaysHtml}</div>
+            </div>
+
+            <!-- ETAPA 2: INÍCIO DA SEQUÊNCIA -->
+            <div class="bg-black/60 border border-gray-800 rounded-xl p-3.5 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <h4 class="text-xs font-bold text-white uppercase tracking-wide">2. Início da Sequência Predefinida</h4>
+                <button type="button" id="ns-suggest-prev" class="text-[11px] text-sky-400 hover:text-sky-300 underline">
+                  Sugerir continuação do mês anterior
+                </button>
+              </div>
+
+              <div class="space-y-2.5">
+                <div>
+                  <label class="block text-[11px] text-gray-300 mb-1">Delegado inicial (semanal)</label>
+                  <select id="ns-start-del" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white">${buildOpts(seqD, modalState.startDelIdx)}</select>
+                  ${resD.skipped ? `<p class="text-[11px] text-amber-300 mt-1">⚠️ ${escapeHtml(resD.skipped)} em férias/afast.${resD.endIso ? ` até ${resD.endIso}` : ''} — assumirá <strong>${escapeHtml(resD.chosen)}</strong>.</p>` : ''}
+                </div>
+                <div>
+                  <label class="block text-[11px] text-gray-300 mb-1">Escrivão(ã) inicial (EPJ)</label>
+                  <select id="ns-start-epj" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white">${buildOpts(seqE, modalState.startEpjIdx)}</select>
+                  ${resE.skipped ? `<p class="text-[11px] text-amber-300 mt-1">⚠️ ${escapeHtml(resE.skipped)} em férias/afast.${resE.endIso ? ` até ${resE.endIso}` : ''} — assumirá <strong>${escapeHtml(resE.chosen)}</strong>.</p>` : ''}
+                </div>
+                <div>
+                  <label class="block text-[11px] text-gray-300 mb-1">Investigador(a) inicial (IPJ)</label>
+                  <select id="ns-start-ipj" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white">${buildOpts(seqI, modalState.startIpjIdx)}</select>
+                  ${resI.skipped ? `<p class="text-[11px] text-amber-300 mt-1">⚠️ ${escapeHtml(resI.skipped)} em férias/afast.${resI.endIso ? ` até ${resI.endIso}` : ''} — assumirá <strong>${escapeHtml(resI.chosen)}</strong>.</p>` : ''}
+                </div>
+              </div>
+
+              <!-- Prévia do 1º dia útil -->
+              <div class="bg-[#0d1117] border border-sky-900/60 rounded-lg px-3 py-2 text-[11px]">
+                <div class="text-sky-300 font-semibold mb-0.5">Prévia do 1º Dia Útil (${firstUtilBR}):</div>
+                <div class="text-gray-200">
+                  Delegado: <strong>${escapeHtml(resD.chosen)}</strong> • EPJ: <strong>${escapeHtml(resE.chosen)}</strong> • IPJ: <strong>${escapeHtml(resI.chosen)}</strong>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 pt-1 text-[11px] text-gray-300">
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input id="ns-skip-aways" type="checkbox" ${modalState.skipAways ? 'checked' : ''} class="accent-sky-500" />
+                  Pular férias/afastamentos automaticamente
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input id="ns-include-recess" type="checkbox" ${modalState.includeRecess ? 'checked' : ''} class="accent-sky-500" />
+                  Considerar recessos (24, 25 e 31/12)
+                </label>
+              </div>
+            </div>
+
+            <!-- ETAPA 3: DELEGADO TITULAR -->
+            <div class="bg-black/60 border border-gray-800 rounded-xl p-3.5 space-y-2">
+              <h4 class="text-xs font-bold text-white uppercase tracking-wide">3. Delegado Titular (Assinatura da Escala)</h4>
+              <div class="flex flex-wrap gap-1.5">
+                ${[
+                  'Dr. Carlos Eduardo Trevelin Millan',
+                  'Dra. Ana Luiza Noriler da Silva Carneiro',
+                  "Dr. Heleno Sousa de Sant'Ana"
+                ].map(n => `
+                  <button type="button" data-pick-titular="${escapeAttr(n)}" class="px-2 py-1 rounded-md text-[10px] border transition-colors ${modalState.titularName === n ? 'bg-sky-600/30 border-sky-500 text-sky-200' : 'bg-black border-gray-700 text-gray-400 hover:text-white'}">
+                    ${escapeHtml(n.split(' ')[0] + ' ' + n.split(' ')[1])}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="ns-titular-name" type="text" value="${escapeAttr(modalState.titularName)}" placeholder="Nome completo para assinatura" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+                <input id="ns-titular-role" type="text" value="${escapeAttr(modalState.titularRole)}" placeholder="Cargo" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+              </div>
+            </div>
+
+            <div class="text-[11px] text-gray-400 pt-1">
+              ${modalState.aways.length} afastamento(s) • 1º dia útil: <strong class="text-sky-300">${firstUtilBR}</strong>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('modal-body').innerHTML = bodyHtml;
+
+        // Bindings dinâmicos
+        document.getElementById('ns-month').addEventListener('change', (e) => {
+          modalState.month = Number(e.target.value);
+          suggestFromPrevious(modalState.year, modalState.month);
+          renderModalContent();
+        });
+        document.getElementById('ns-year').addEventListener('change', (e) => {
+          modalState.year = Number(e.target.value) || modalState.year;
+          suggestFromPrevious(modalState.year, modalState.month);
+          renderModalContent();
+        });
+
+        const loadBtn = document.getElementById('ns-load-carryover');
+        if (loadBtn) {
+          loadBtn.addEventListener('click', () => {
+            const carried = getCarryoverFromPrevious(modalState.year, modalState.month);
+            carried.forEach(c => {
+              const dup = modalState.aways.some(a => namesMatch(a.name, c.name) && a.start === c.start && a.end === c.end);
+              if (!dup) modalState.aways.push(c);
+            });
+            showToast('Afastamentos do mês anterior carregados.', 'info');
+            renderModalContent();
+          });
+        }
+
+        document.getElementById('ns-add-away').addEventListener('click', () => {
+          const kind = document.getElementById('ns-away-kind').value;
+          const name = (document.getElementById('ns-away-name').value || '').trim();
+          const matricula = (document.getElementById('ns-away-mat').value || '').trim();
+          const start = document.getElementById('ns-away-start').value;
+          const end = document.getElementById('ns-away-end').value;
+          if (!name) { showToast('Informe o nome do servidor.', 'warn'); return; }
+          if (!start || !end || start > end) { showToast('Período inválido (Data Inicial deve ser menor ou igual à Final).', 'warn'); return; }
+          modalState.aways.push({ kind, name, matricula, start, end });
+          renderModalContent();
+        });
+
+        document.querySelectorAll('button[data-rm-away]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            modalState.aways.splice(Number(btn.dataset.rmAway), 1);
+            renderModalContent();
+          });
+        });
+
+        document.getElementById('ns-suggest-prev').addEventListener('click', () => {
+          suggestFromPrevious(modalState.year, modalState.month);
+          renderModalContent();
+        });
+
+        document.getElementById('ns-start-del').addEventListener('change', (e) => { modalState.startDelIdx = Number(e.target.value); renderModalContent(); });
+        document.getElementById('ns-start-epj').addEventListener('change', (e) => { modalState.startEpjIdx = Number(e.target.value); renderModalContent(); });
+        document.getElementById('ns-start-ipj').addEventListener('change', (e) => { modalState.startIpjIdx = Number(e.target.value); renderModalContent(); });
+
+        document.getElementById('ns-skip-aways').addEventListener('change', (e) => { modalState.skipAways = e.target.checked; renderModalContent(); });
+        document.getElementById('ns-include-recess').addEventListener('change', (e) => { modalState.includeRecess = e.target.checked; renderModalContent(); });
+
+        document.querySelectorAll('button[data-pick-titular]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            modalState.titularName = btn.dataset.pickTitular;
+            modalState.titularRole = getRoleForDelegado(modalState.titularName);
+            renderModalContent();
+          });
+        });
+        document.getElementById('ns-titular-name').addEventListener('input', (e) => { modalState.titularName = e.target.value; });
+        document.getElementById('ns-titular-role').addEventListener('input', (e) => { modalState.titularRole = e.target.value; });
+      };
+
+      openModal({
+        title: 'Gerar Nova Escala Mensal',
+        bodyHtml: '',
+        buttons: [
+          { label: 'Cancelar', className: 'px-4 py-2 rounded-lg text-xs text-gray-300 hover:bg-gray-800', onClick: close => close() },
+          {
+            label: 'Gerar Escala',
+            className: 'px-4 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white',
+            onClick: (close) => {
+              const m = modalState.month;
+              const y = modalState.year;
+              const id = `${y}-${pad2(m)}`;
+              const createNow = () => {
+                const days = buildMonthDaysTemp(y, m, modalState.includeRecess);
+                const vacations = modalState.aways.filter(a => a.kind === 'vacation').map(a => ({ matricula: a.matricula, name: a.name, start: a.start, end: a.end }));
+                const leaves = modalState.aways.filter(a => a.kind === 'leave').map(a => ({ matricula: a.matricula, name: a.name, start: a.start, end: a.end }));
+
+                const newScale = {
+                  id,
+                  year: y,
+                  month: m,
+                  days,
+                  vacations,
+                  leaves,
+                  observations: [...(cur.observations || DEFAULT_OBSERVATIONS)],
+                  signatureDate: `Campo Grande - MS, ${pad2(new Date().getDate())} de ${MONTHS_PT[new Date().getMonth()].toLowerCase()} de ${new Date().getFullYear()}.`,
+                  signatureName: (modalState.titularName || '').trim() || cur.signatureName || 'Dr. Carlos Eduardo Trevelin Millan',
+                  signatureRole: (modalState.titularRole || '').trim() || getRoleForDelegado(modalState.titularName),
+                  signatureUnit: cur.signatureUnit || 'DEDFAZ/MS',
+                  swaps: []
+                };
+                if (modalState.skipAways) {
+                  applyAutoSequence(newScale, modalState.startDelIdx, modalState.startEpjIdx, modalState.startIpjIdx);
+                } else {
+                  const tempVac = newScale.vacations;
+                  const tempLeaves = newScale.leaves;
+                  newScale.vacations = [];
+                  newScale.leaves = [];
+                  applyAutoSequence(newScale, modalState.startDelIdx, modalState.startEpjIdx, modalState.startIpjIdx);
+                  newScale.vacations = tempVac;
+                  newScale.leaves = tempLeaves;
+                }
+                state.scales[id] = newScale;
+                state.currentScaleId = id;
+                saveScaleToCloud(newScale, false);
+                renderAll();
+                close();
+              };
+
+              if (state.scales[id]) {
+                openModal({
+                  title: 'Sobrescrever Escala Existente?',
+                  bodyHtml: `<p class="text-xs text-gray-300">Já existe uma escala salva para <strong>${MONTHS_PT[m - 1]}/${y}</strong>. Deseja realmente substituir?</p>`,
+                  buttons: [
+                    { label: 'Cancelar', className: 'px-4 py-2 rounded-lg text-xs text-gray-300 hover:bg-gray-800', onClick: c => c() },
+                    { label: 'Sim, Substituir', className: 'px-4 py-2 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-500 text-white', onClick: c => { createNow(); c(); } }
+                  ]
+                });
+              } else {
+                createNow();
+              }
+            }
+          }
+        ]
+      });
+
+      renderModalContent();
+    });
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    }
+
+    document.getElementById('modal-close-x').addEventListener('click', closeModal);
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    // =========================================================================
+    // FIREBASE / SINCRONIZAÇÃO EM TEMPO REAL
+    // =========================================================================
+    function updateCloudBadge(status, label) {
+      const badge = document.getElementById('cloud-status-badge');
+      const detail = document.getElementById('config-sync-detail');
+      const dots = {
+        synced: 'bg-emerald-400',
+        saving: 'bg-sky-400 animate-pulse',
+        dirty: 'bg-amber-400',
+        offline: 'bg-gray-400'
+      };
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full ${dots[status] || dots.offline}"></span><span>${label}</span>`;
+      if (detail) detail.textContent = label;
+    }
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          updateCloudBadge('offline', 'Modo Local (sem nuvem)');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        state.db = db;
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        state.user = auth.currentUser;
+        document.getElementById('config-user-id').textContent = state.user?.uid || 'anônimo';
+
+        if (!state.user) return;
+        state.firebaseReady = true;
+
+        // Listener em tempo real das escalas
+        const scalesCol = collection(db, 'artifacts', state.appId, 'public', 'data', 'escala_dedfaz_scales');
+        onSnapshot(scalesCol, (snapshot) => {
+          if (snapshot.empty) {
+            // Publica Dezembro/2026 inicialmente
+            saveScaleToCloud(state.scales['2026-12'], true);
+            return;
+          }
+          let changed = false;
+          snapshot.docChanges().forEach(change => {
+            if (change.type === 'added' || change.type === 'modified') {
+              const data = change.doc.data();
+              if (data && data.id) {
+                state.scales[data.id] = {
+                  ...data,
+                  days: typeof data.daysJson === 'string' ? JSON.parse(data.daysJson) : (data.days || []),
+                  vacations: data.vacations || [],
+                  leaves: data.leaves || [],
+                  observations: data.observations || [...DEFAULT_OBSERVATIONS],
+                  swaps: data.swaps || []
+                };
+                changed = true;
+              }
+            } else if (change.type === 'removed') {
+              delete state.scales[change.doc.id];
+              changed = true;
+            }
+          });
+          if (changed && !state.dirty) {
+            if (!state.scales[state.currentScaleId]) {
+              const keys = Object.keys(state.scales).sort();
+              if (keys.length) state.currentScaleId = keys[keys.length - 1];
+            }
+            renderAll();
+          }
+          updateCloudBadge('synced', 'Sincronizado na nuvem');
+        }, (err) => {
+          console.error('Erro onSnapshot scales:', err);
+          updateCloudBadge('offline', 'Erro de leitura (offline)');
+        });
+
+        // Listener em tempo real da configuração global
+        const configRef = doc(db, 'artifacts', state.appId, 'public', 'data', 'escala_dedfaz_config', 'global');
+        onSnapshot(configRef, (snap) => {
+          if (!snap.exists()) {
+            saveConfigToCloud(true);
+            return;
+          }
+          const data = snap.data();
+          if (data) {
+            state.config = {
+              roster: typeof data.rosterJson === 'string' ? JSON.parse(data.rosterJson) : (data.roster || state.config.roster),
+              vehicles: data.vehicles || state.config.vehicles,
+              sequences: data.sequences || state.config.sequences,
+              brasaoBase64: data.brasaoBase64 || '',
+              brasaoSize: data.brasaoSize || 70
+            };
+            renderAll();
+          }
+        }, (err) => {
+          console.error('Erro onSnapshot config:', err);
+        });
+
+        updateCloudBadge('synced', 'Sincronizado na nuvem');
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        updateCloudBadge('offline', 'Modo Local (offline)');
+      }
+    }
+
+    async function saveScaleToCloud(scale, silent = false) {
+      if (!scale) return;
+      state.scales[scale.id] = scale;
+      if (!state.firebaseReady || !state.user) {
+        state.dirty = false;
+        updateCloudBadge('offline', 'Salvo localmente');
+        if (!silent) showToast('Escala atualizada localmente (nuvem indisponível).', 'warn');
+        return;
+      }
+      try {
+        updateCloudBadge('saving', 'Salvando...');
+        const payload = {
+          id: scale.id,
+          year: scale.year,
+          month: scale.month,
+          daysJson: JSON.stringify(scale.days),
+          vacations: scale.vacations || [],
+          leaves: scale.leaves || [],
+          observations: scale.observations || [],
+          signatureDate: scale.signatureDate || '',
+          signatureName: scale.signatureName || '',
+          signatureRole: scale.signatureRole || '',
+          signatureUnit: scale.signatureUnit || '',
+          swaps: scale.swaps || [],
+          updatedAt: new Date().toISOString()
+        };
+        await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'escala_dedfaz_scales', scale.id), payload);
+        state.dirty = false;
+        updateCloudBadge('synced', 'Sincronizado na nuvem');
+        if (!silent) showToast(`Escala ${scale.id} salva na nuvem!`, 'success');
+      } catch (err) {
+        console.error('Erro ao salvar escala:', err);
+        updateCloudBadge('dirty', 'Erro ao salvar');
+        if (!silent) showToast('Não foi possível salvar na nuvem.', 'error');
+      }
+    }
+
+    async function saveConfigToCloud(silent = false) {
+      if (!state.firebaseReady || !state.user) {
+        if (!silent) showToast('Configurações atualizadas localmente.', 'warn');
+        return;
+      }
+      try {
+        updateCloudBadge('saving', 'Salvando...');
+        const payload = {
+          rosterJson: JSON.stringify(state.config.roster),
+          vehicles: state.config.vehicles,
+          sequences: state.config.sequences,
+          brasaoBase64: state.config.brasaoBase64 || '',
+          brasaoSize: state.config.brasaoSize || 70,
+          updatedAt: new Date().toISOString()
+        };
+        await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'escala_dedfaz_config', 'global'), payload);
+        updateCloudBadge('synced', 'Sincronizado na nuvem');
+        if (!silent) showToast('Configurações salvas na nuvem!', 'success');
+      } catch (err) {
+        console.error('Erro ao salvar config:', err);
+        if (!silent) showToast('Erro ao salvar configurações.', 'error');
+      }
+    }
+
+    function markDirty() {
+      state.dirty = true;
+      updateCloudBadge('dirty', 'Alterações não salvas');
+    }
+
+    // =========================================================================
+    // MOTOR DE VALIDAÇÃO ANTI-FALHAS
+    // =========================================================================
+    function validateScale(scale) {
+      const issues = [];
+      const seqIpj = state.config.sequences.ipj || [];
+      const seqEpj = state.config.sequences.epj || [];
+
+      if (!scale.signatureName || scale.signatureName.trim() === '') {
+        issues.push({ day: 0, level: 'error', msg: 'Delegado Titular não informado para assinatura (Página 3).' });
+      }
+
+      let expectedIpjIdx = null;
+      let expectedEpjIdx = null;
+
+      scale.days.forEach(d => {
+        if (d.type !== 'util') return;
+        const dateIso = isoDate(scale.year, scale.month, d.day);
+
+        // Campos vazios
+        if (!d.delegado || d.delegado.trim() === '') {
+          issues.push({ day: d.day, level: 'error', msg: `Dia ${pad2(d.day)}: Delegado não preenchido.` });
+        }
+        if (!d.escrivao || d.escrivao.trim() === '') {
+          issues.push({ day: d.day, level: 'error', msg: `Dia ${pad2(d.day)}: Escrivão(ã) não preenchido(a).` });
+        }
+        if (!d.ipj || d.ipj.trim() === '') {
+          issues.push({ day: d.day, level: 'error', msg: `Dia ${pad2(d.day)}: IPJ (Apoio) não preenchido.` });
+        }
+
+        // Férias / Licenças
+        ['delegado', 'escrivao', 'ipj'].forEach(field => {
+          const val = d[field];
+          if (val && isPersonAway(scale, val, dateIso)) {
+            issues.push({ day: d.day, level: 'error', msg: `Dia ${pad2(d.day)}: ${val} está em período de férias ou afastamento.` });
+          }
+        });
+
+        // Checagem de sequência IPJ
+        if (seqIpj.length > 0 && d.ipj) {
+          const idx = seqIpj.findIndex(n => namesMatch(n, d.ipj));
+          if (idx !== -1) {
+            if (expectedIpjIdx !== null) {
+              // Avança expectedIpjIdx pulando afastados
+              let tries = 0;
+              while (tries < seqIpj.length && isPersonAway(scale, seqIpj[expectedIpjIdx], dateIso)) {
+                expectedIpjIdx = (expectedIpjIdx + 1) % seqIpj.length;
+                tries++;
+              }
+              if (idx !== expectedIpjIdx) {
+                issues.push({
+                  day: d.day,
+                  level: 'warn',
+                  msg: `Dia ${pad2(d.day)} (IPJ): Escalado ${d.ipj}, mas a sequência indicava ${seqIpj[expectedIpjIdx]}.`
+                });
+              }
+            }
+            expectedIpjIdx = (idx + 1) % seqIpj.length;
+          }
+        }
+
+        // Checagem de sequência EPJ
+        if (seqEpj.length > 0 && d.escrivao) {
+          const idx = seqEpj.findIndex(n => namesMatch(n, d.escrivao));
+          if (idx !== -1) {
+            if (expectedEpjIdx !== null) {
+              let tries = 0;
+              while (tries < seqEpj.length && isPersonAway(scale, seqEpj[expectedEpjIdx], dateIso)) {
+                expectedEpjIdx = (expectedEpjIdx + 1) % seqEpj.length;
+                tries++;
+              }
+              if (idx !== expectedEpjIdx) {
+                issues.push({
+                  day: d.day,
+                  level: 'warn',
+                  msg: `Dia ${pad2(d.day)} (EPJ): Escalado(a) ${d.escrivao}, mas a sequência indicava ${seqEpj[expectedEpjIdx]}.`
+                });
+              }
+            }
+            expectedEpjIdx = (idx + 1) % seqEpj.length;
+          }
+        }
+      });
+
+      state.validationIssues = issues;
+      return issues;
+    }
+
+    function applyAutoSequence(scale, startDelIdx = 0, startEpjIdx = 0, startIpjIdx = 0) {
+      const seqDel = state.config.sequences.delegados || [];
+      const seqEpj = state.config.sequences.epj || [];
+      const seqIpj = state.config.sequences.ipj || [];
+
+      let delIdx = startDelIdx % Math.max(1, seqDel.length);
+      let epjIdx = startEpjIdx % Math.max(1, seqEpj.length);
+      let ipjIdx = startIpjIdx % Math.max(1, seqIpj.length);
+      let prevWasWeekend = false;
+
+      scale.days.forEach((d, i) => {
+        if (d.type === 'sabado' || d.type === 'domingo') {
+          d.delegado = '';
+          d.escrivao = '';
+          d.ipj = '';
+          if (i > 0) prevWasWeekend = true;
+          return;
+        }
+        if (d.type === 'recesso' || d.type === 'feriado' || d.type === 'facultativo') {
+          const label = d.type === 'recesso' ? 'RECESSO' : (d.type === 'feriado' ? 'FERIADO' : 'PONTO FACULTATIVO');
+          d.delegado = label;
+          d.escrivao = label;
+          d.ipj = '';
+          return;
+        }
+
+        const dateIso = isoDate(scale.year, scale.month, d.day);
+
+        // Delegado troca semanalmente na segunda (após fim de semana)
+        if (prevWasWeekend) {
+          delIdx = (delIdx + 1) % Math.max(1, seqDel.length);
+          prevWasWeekend = false;
+        }
+        // Seleciona delegado disponível
+        let chosenDel = seqDel[delIdx] || '';
+        if (seqDel.length > 0) {
+          let tries = 0;
+          let tmp = delIdx;
+          while (tries < seqDel.length && isPersonAway(scale, seqDel[tmp], dateIso)) {
+            tmp = (tmp + 1) % seqDel.length;
+            tries++;
+          }
+          chosenDel = seqDel[tmp];
+        }
+        d.delegado = chosenDel;
+
+        // Seleciona EPJ disponível
+        if (seqEpj.length > 0) {
+          let tries = 0;
+          while (tries < seqEpj.length && isPersonAway(scale, seqEpj[epjIdx], dateIso)) {
+            epjIdx = (epjIdx + 1) % seqEpj.length;
+            tries++;
+          }
+          d.escrivao = seqEpj[epjIdx];
+          d.escrivaoBold = false;
+          epjIdx = (epjIdx + 1) % seqEpj.length;
+        }
+
+        // Seleciona IPJ disponível
+        if (seqIpj.length > 0) {
+          let tries = 0;
+          while (tries < seqIpj.length && isPersonAway(scale, seqIpj[ipjIdx], dateIso)) {
+            ipjIdx = (ipjIdx + 1) % seqIpj.length;
+            tries++;
+          }
+          d.ipj = seqIpj[ipjIdx];
+          ipjIdx = (ipjIdx + 1) % seqIpj.length;
+        }
+      });
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DA INTERFACE
+    // =========================================================================
+    function renderAll() {
+      renderMonthSelector();
+      renderBrasaoUI();
+      renderScaleTab();
+      renderRosterTab();
+      renderObsTab();
+      renderPrintArea();
+      document.getElementById('config-months-count').textContent = Object.keys(state.scales).length;
+    }
+
+    function renderMonthSelector() {
+      const sel = document.getElementById('month-selector');
+      const keys = Object.keys(state.scales).sort();
+      sel.innerHTML = '';
+      keys.forEach(k => {
+        const sc = state.scales[k];
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = `${MONTHS_PT[sc.month - 1]} / ${sc.year}`;
+        if (k === state.currentScaleId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderBrasaoUI() {
+      const b = state.config.brasaoBase64;
+      const wrap = document.getElementById('header-brasao-wrap');
+      const preview = document.getElementById('config-brasao-preview');
+      const range = document.getElementById('brasao-size-range');
+      const valLabel = document.getElementById('brasao-size-val');
+      range.value = state.config.brasaoSize || 70;
+      valLabel.textContent = range.value;
+
+      if (b) {
+        wrap.innerHTML = `<img src="${b}" alt="Brasão" class="w-full h-full object-contain p-0.5" />`;
+        preview.innerHTML = `<img src="${b}" alt="Brasão" class="w-full h-full object-contain" />`;
+      } else {
+        wrap.innerHTML = `<svg class="w-6 h-6 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>`;
+        preview.textContent = 'Sem brasão';
+      }
+    }
+
+    function renderScaleTab() {
+      const scale = getCurrentScale();
+      if (!scale) return;
+
+      document.getElementById('current-scale-heading').textContent = `${MONTHS_PT[scale.month - 1]} / ${scale.year}`;
+      const issues = validateScale(scale);
+      document.getElementById('validation-count-badge').textContent = issues.length;
+
+      const issueByDay = {};
+      issues.forEach(it => {
+        if (!issueByDay[it.day]) issueByDay[it.day] = it.level;
+        else if (it.level === 'error') issueByDay[it.day] = 'error';
+      });
+
+      const tbody = document.getElementById('schedule-tbody');
+      tbody.innerHTML = '';
+
+      scale.days.forEach((d, idx) => {
+        const isBlue = ['sabado', 'domingo', 'feriado', 'recesso', 'facultativo'].includes(d.type);
+        const tr = document.createElement('tr');
+        tr.className = isBlue
+          ? 'row-highlight-blue transition-colors'
+          : 'hover:bg-gray-900/60 transition-colors';
+        if (issueByDay[d.day] === 'error') tr.classList.add('row-error');
+        else if (issueByDay[d.day] === 'warn') tr.classList.add('row-warn');
+
+        const disabledAttr = state.locked ? 'disabled' : '';
+        const inputBase = `w-full bg-transparent px-2 py-1 rounded text-sm focus:outline-none focus:bg-black/70 focus:ring-1 focus:ring-sky-500 ${state.locked ? 'cursor-default' : 'cursor-pointer'}`;
+
+        tr.innerHTML = `
+          <td class="py-2 px-3 font-medium whitespace-nowrap">
+            <span class="inline-block w-6 text-right mr-2 ${isBlue ? 'text-sky-300 font-bold' : 'text-gray-400'}">${pad2(d.day)}</span>
+            <span class="${isBlue ? 'font-bold text-sky-300' : ''}">${d.weekday}</span>
+          </td>
+          <td class="py-2 px-3">
+            <select data-idx="${idx}" data-field="type" ${disabledAttr} class="bg-black/60 border border-gray-700/70 rounded px-1.5 py-1 text-xs ${isBlue ? 'text-sky-300' : 'text-gray-300'} focus:outline-none">
+              <option value="util" ${d.type === 'util' ? 'selected' : ''}>Útil</option>
+              <option value="sabado" ${d.type === 'sabado' ? 'selected' : ''}>Sábado</option>
+              <option value="domingo" ${d.type === 'domingo' ? 'selected' : ''}>Domingo</option>
+              <option value="feriado" ${d.type === 'feriado' ? 'selected' : ''}>Feriado</option>
+              <option value="recesso" ${d.type === 'recesso' ? 'selected' : ''}>Recesso</option>
+              <option value="facultativo" ${d.type === 'facultativo' ? 'selected' : ''}>P. Facult.</option>
+            </select>
+          </td>
+          <td class="py-1.5 px-2">
+            <input list="list-delegados" data-idx="${idx}" data-field="delegado" value="${escapeAttr(d.delegado)}" ${disabledAttr} class="${inputBase}" />
+          </td>
+          <td class="py-1.5 px-2">
+            <input list="list-epj" data-idx="${idx}" data-field="escrivao" value="${escapeAttr(d.escrivao)}" ${disabledAttr} class="${inputBase} ${d.escrivaoBold ? 'font-bold text-white' : ''}" />
+          </td>
+          <td class="py-1.5 px-2">
+            <input list="list-ipj" data-idx="${idx}" data-field="ipj" value="${escapeAttr(d.ipj)}" ${disabledAttr} class="${inputBase}" />
+          </td>
+          <td class="py-1.5 px-2">
+            <input data-idx="${idx}" data-field="cepol" value="${escapeAttr(d.cepol || '')}" ${disabledAttr} class="${inputBase}" placeholder="-" />
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Datalists para autocomplete
+      ensureDatalists();
+
+      // Eventos de edição direta
+      tbody.querySelectorAll('input, select').forEach(el => {
+        el.addEventListener('change', (e) => {
+          const i = Number(e.target.dataset.idx);
+          const field = e.target.dataset.field;
+          const val = e.target.value;
+          scale.days[i][field] = val;
+          if (field === 'type') {
+            if (val === 'recesso') { scale.days[i].delegado = 'RECESSO'; scale.days[i].escrivao = 'RECESSO'; scale.days[i].ipj = ''; }
+            else if (val === 'feriado') { scale.days[i].delegado = 'FERIADO'; scale.days[i].escrivao = 'FERIADO'; scale.days[i].ipj = ''; }
+            else if (val === 'facultativo') { scale.days[i].delegado = 'PONTO FACULTATIVO'; scale.days[i].escrivao = 'PONTO FACULTATIVO'; scale.days[i].ipj = ''; }
+            else if (val === 'sabado' || val === 'domingo') { scale.days[i].delegado = ''; scale.days[i].escrivao = ''; scale.days[i].ipj = ''; }
+          }
+          markDirty();
+          renderScaleTab();
+          renderPrintArea();
+        });
+      });
+
+      // Rodapé de sequências
+      const ipjText = state.config.sequences.ipj.map((n, i) => `${i + 1} ${n}`).join(', ');
+      const epjText = state.config.sequences.epj.map((n, i) => `${i + 1} ${n}`).join(', ');
+      document.getElementById('footer-seq-ipj').textContent = `Sequência dos IPJ: ${ipjText}`;
+      document.getElementById('footer-seq-epj').textContent = `Sequência dos EPJ: ${epjText}`;
+
+      // Férias e Licenças
+      renderAwayTable('vacations-tbody', scale.vacations || [], 'vacations');
+      renderAwayTable('leaves-tbody', scale.leaves || [], 'leaves');
+
+      // Card do Delegado Titular (Assinatura)
+      renderTitularCard(scale);
+
+      // Histórico de trocas
+      const swapsCard = document.getElementById('swaps-history-card');
+      const swapsList = document.getElementById('swaps-history-list');
+      if (scale.swaps && scale.swaps.length > 0) {
+        swapsCard.classList.remove('hidden');
+        swapsList.innerHTML = scale.swaps.map(s => `<li class="border-l-2 border-sky-500 pl-2">${s}</li>`).join('');
+      } else {
+        swapsCard.classList.add('hidden');
+      }
+
+      // Se o painel de validação estiver aberto, atualiza
+      if (!document.getElementById('validation-panel').classList.contains('hidden')) {
+        renderValidationList();
+      }
+    }
+
+    function renderTitularCard(scale) {
+      const sel = document.getElementById('titular-select');
+      const nameInp = document.getElementById('titular-name-input');
+      const roleInp = document.getElementById('titular-role-input');
+      const unitInp = document.getElementById('titular-unit-input');
+      const dateInp = document.getElementById('titular-date-input');
+      const card = document.getElementById('titular-card');
+      if (!sel || !nameInp) return;
+
+      const dis = state.locked;
+      [sel, nameInp, roleInp, unitInp, dateInp].forEach(el => { el.disabled = dis; });
+
+      const known = [
+        'Dr. Carlos Eduardo Trevelin Millan',
+        'Dra. Ana Luiza Noriler da Silva Carneiro',
+        "Dr. Heleno Sousa de Sant'Ana"
+      ];
+      if (known.includes(scale.signatureName)) {
+        sel.value = scale.signatureName;
+      } else {
+        sel.value = '__manual__';
+      }
+
+      nameInp.value = scale.signatureName || '';
+      roleInp.value = scale.signatureRole || '';
+      unitInp.value = scale.signatureUnit || 'DEDFAZ/MS';
+      dateInp.value = scale.signatureDate || '';
+
+      if (!scale.signatureName || !scale.signatureName.trim()) {
+        card.classList.remove('border-sky-900/60');
+        card.classList.add('border-red-600/80');
+      } else {
+        card.classList.add('border-sky-900/60');
+        card.classList.remove('border-red-600/80');
+      }
+    }
+
+    function ensureDatalists() {
+      ['delegados', 'epj', 'ipj'].forEach(key => {
+        let dl = document.getElementById(`list-${key}`);
+        if (!dl) {
+          dl = document.createElement('datalist');
+          dl.id = `list-${key}`;
+          document.body.appendChild(dl);
+        }
+        dl.innerHTML = (state.config.sequences[key] || []).map(n => `<option value="${escapeAttr(n)}">`).join('');
+      });
+    }
+
+    function renderAwayTable(tbodyId, arr, key) {
+      const scale = getCurrentScale();
+      const tbody = document.getElementById(tbodyId);
+      tbody.innerHTML = '';
+      if (!arr.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-3 text-center text-gray-500">Nenhum registro cadastrado.</td></tr>`;
+        return;
+      }
+      arr.forEach((item, idx) => {
+        const tr = document.createElement('tr');
+        const dis = state.locked ? 'disabled' : '';
+        tr.innerHTML = `
+          <td class="py-1.5 pr-1"><input ${dis} data-key="${key}" data-idx="${idx}" data-field="matricula" value="${escapeAttr(item.matricula || '')}" class="w-full bg-black border border-gray-700 rounded px-2 py-1 text-white" placeholder="-" /></td>
+          <td class="py-1.5 px-1"><input ${dis} data-key="${key}" data-idx="${idx}" data-field="name" value="${escapeAttr(item.name || '')}" class="w-full bg-black border border-gray-700 rounded px-2 py-1 text-white" /></td>
+          <td class="py-1.5 px-1"><input ${dis} type="date" data-key="${key}" data-idx="${idx}" data-field="start" value="${escapeAttr(item.start || '')}" class="w-full bg-black border border-gray-700 rounded px-1.5 py-1 text-white" /></td>
+          <td class="py-1.5 px-1"><input ${dis} type="date" data-key="${key}" data-idx="${idx}" data-field="end" value="${escapeAttr(item.end || '')}" class="w-full bg-black border border-gray-700 rounded px-1.5 py-1 text-white" /></td>
+          <td class="py-1.5 pl-1 text-right">
+            <button ${dis} data-del-key="${key}" data-del-idx="${idx}" class="text-red-400 hover:text-red-300 px-1" title="Remover">&times;</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          scale[e.target.dataset.key][Number(e.target.dataset.idx)][e.target.dataset.field] = e.target.value;
+          markDirty();
+          renderScaleTab();
+          renderPrintArea();
+        });
+      });
+
+      tbody.querySelectorAll('button[data-del-idx]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const k = e.target.dataset.delKey;
+          const i = Number(e.target.dataset.delIdx);
+          scale[k].splice(i, 1);
+          markDirty();
+          renderScaleTab();
+          renderPrintArea();
+        });
+      });
+    }
+
+    function renderStats(scale) {
+      // Estatística de distribuição removida conforme solicitado.
+    }
+
+    function renderValidationList() {
+      const list = document.getElementById('validation-list');
+      const title = document.getElementById('validation-title');
+      if (!state.validationIssues.length) {
+        title.textContent = 'Nenhuma falha encontrada! Escala íntegra.';
+        title.className = 'text-sm font-semibold text-emerald-400';
+        list.innerHTML = `<li class="text-emerald-300">Todos os dias úteis estão preenchidos, sem conflitos de férias e dentro da ordem das sequências.</li>`;
+        return;
+      }
+      title.textContent = `${state.validationIssues.length} alerta(s) encontrado(s) nesta escala`;
+      title.className = 'text-sm font-semibold text-amber-300';
+      list.innerHTML = state.validationIssues.map(it => `
+        <li class="flex items-start gap-2">
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${it.level === 'error' ? 'bg-red-500/20 text-red-300' : 'bg-amber-500/20 text-amber-300'}">${it.level === 'error' ? 'ERRO' : 'ORDEM'}</span>
+          <span>${escapeHtml(it.msg)}</span>
+        </li>
+      `).join('');
+    }
+
+    function renderRosterTab() {
+      document.getElementById('seq-delegados-input').value = (state.config.sequences.delegados || []).join(', ');
+      document.getElementById('seq-epj-input').value = (state.config.sequences.epj || []).join(', ');
+      document.getElementById('seq-ipj-input').value = (state.config.sequences.ipj || []).join(', ');
+
+      const rc = document.getElementById('roster-container');
+      rc.innerHTML = '';
+      state.config.roster.forEach((sec, sIdx) => {
+        const div = document.createElement('div');
+        div.className = 'bg-black border border-gray-800 rounded-lg p-3 space-y-2';
+        div.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-sky-300 uppercase tracking-wider">${escapeHtml(sec.title)}</h3>
+            <button data-add-member="${sIdx}" class="text-xs text-sky-400 hover:text-sky-300">+ Adicionar Servidor</button>
+          </div>
+          <div class="space-y-1.5">
+            ${sec.members.length === 0 ? '<p class="text-xs text-gray-500 italic">Seção vazia.</p>' : sec.members.map((m, mIdx) => `
+              <div class="flex flex-col sm:flex-row gap-2 items-center">
+                <input data-sidx="${sIdx}" data-midx="${mIdx}" data-field="name" value="${escapeAttr(m.name)}" class="flex-1 w-full bg-[#0d1117] border border-gray-700 rounded px-2.5 py-1.5 text-xs text-white" placeholder="Nome completo" />
+                <input data-sidx="${sIdx}" data-midx="${mIdx}" data-field="role" value="${escapeAttr(m.role)}" class="flex-1 w-full bg-[#0d1117] border border-gray-700 rounded px-2.5 py-1.5 text-xs text-gray-300" placeholder="Cargo" />
+                <button data-del-sidx="${sIdx}" data-del-midx="${mIdx}" class="text-red-400 hover:text-red-300 px-2 py-1 text-xs">Remover</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        rc.appendChild(div);
+      });
+
+      rc.querySelectorAll('button[data-add-member]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sIdx = Number(btn.dataset.addMember);
+          state.config.roster[sIdx].members.push({ name: '', role: '' });
+          saveConfigToCloud(true);
+          renderRosterTab();
+          renderPrintArea();
+        });
+      });
+
+      rc.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          state.config.roster[Number(e.target.dataset.sidx)].members[Number(e.target.dataset.midx)][e.target.dataset.field] = e.target.value;
+          saveConfigToCloud(true);
+          renderPrintArea();
+        });
+      });
+
+      rc.querySelectorAll('button[data-del-midx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.config.roster[Number(btn.dataset.delSidx)].members.splice(Number(btn.dataset.delMidx), 1);
+          saveConfigToCloud(true);
+          renderRosterTab();
+          renderPrintArea();
+        });
+      });
+
+      // Viaturas
+      const vc = document.getElementById('vehicles-container');
+      vc.innerHTML = '';
+      state.config.vehicles.forEach((v, i) => {
+        const row = document.createElement('div');
+        row.className = 'flex gap-2 items-start';
+        row.innerHTML = `
+          <textarea data-vidx="${i}" rows="2" class="flex-1 bg-black border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white focus:border-sky-500 focus:outline-none">${escapeHtml(v)}</textarea>
+          <button data-del-vidx="${i}" class="px-2 py-1.5 text-xs text-red-400 hover:text-red-300">Remover</button>
+        `;
+        vc.appendChild(row);
+      });
+
+      vc.querySelectorAll('textarea').forEach(ta => {
+        ta.addEventListener('change', (e) => {
+          state.config.vehicles[Number(e.target.dataset.vidx)] = e.target.value;
+          saveConfigToCloud(true);
+          renderPrintArea();
+        });
+      });
+      vc.querySelectorAll('button[data-del-vidx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.config.vehicles.splice(Number(btn.dataset.delVidx), 1);
+          saveConfigToCloud(true);
+          renderRosterTab();
+          renderPrintArea();
+        });
+      });
+    }
+
+    function renderObsTab() {
+      const scale = getCurrentScale();
+      if (!scale) return;
+
+      const oc = document.getElementById('obs-container');
+      oc.innerHTML = '';
+      (scale.observations || []).forEach((obs, i) => {
+        const row = document.createElement('div');
+        row.className = 'flex gap-2 items-start';
+        row.innerHTML = `
+          <span class="text-xs text-gray-500 pt-2 w-6 text-right">${i + 1}.</span>
+          <textarea data-oidx="${i}" rows="2" class="flex-1 bg-black border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white focus:border-sky-500 focus:outline-none">${escapeHtml(obs)}</textarea>
+          <button data-del-oidx="${i}" class="px-2 py-1.5 text-xs text-red-400 hover:text-red-300">Remover</button>
+        `;
+        oc.appendChild(row);
+      });
+
+      oc.querySelectorAll('textarea').forEach(ta => {
+        ta.addEventListener('change', (e) => {
+          scale.observations[Number(e.target.dataset.oidx)] = e.target.value;
+          markDirty();
+          renderPrintArea();
+        });
+      });
+      oc.querySelectorAll('button[data-del-oidx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          scale.observations.splice(Number(btn.dataset.delOidx), 1);
+          markDirty();
+          renderObsTab();
+          renderPrintArea();
+        });
+      });
+
+      document.getElementById('sig-date-input').value = scale.signatureDate || '';
+      document.getElementById('sig-name-input').value = scale.signatureName || '';
+      document.getElementById('sig-role-input').value = scale.signatureRole || '';
+      document.getElementById('sig-unit-input').value = scale.signatureUnit || '';
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO OFICIAL DE IMPRESSÃO A4 (3 PÁGINAS FIÉIS AO MODELO)
+    // =========================================================================
+    function renderPrintArea() {
+      const scale = getCurrentScale();
+      if (!scale) return;
+      const monthName = MONTHS_PT[scale.month - 1];
+      const brasaoHtml = state.config.brasaoBase64
+        ? `<img src="${state.config.brasaoBase64}" class="print-brasao" style="height:${state.config.brasaoSize || 70}px;" alt="Brasão" />`
+        : '';
+
+      // Página 1: Quadro de Efetivo + Viaturas
+      const rosterRows = state.config.roster.map(sec => {
+        const header = `<tr><td colspan="2" class="print-section-header">${escapeHtml(sec.title)}</td></tr>`;
+        const members = sec.members.length
+          ? sec.members.map(m => `<tr><td style="width:52%;"><strong>${escapeHtml(m.name)}</strong></td><td style="width:48%;">${escapeHtml(m.role)}</td></tr>`).join('')
+          : `<tr><td colspan="2" style="height:14px;"></td></tr>`;
+        return header + members;
+      }).join('');
+
+      const bullets = state.config.vehicles.map(v => `<li>${escapeHtml(v)}</li>`).join('');
+
+      // Página 2: Tabela mensal + sequências + férias + licenças + primeiras 3 observações
+      const dayRows = scale.days.map(d => {
+        const isBoldDay = d.type === 'sabado' || d.type === 'domingo';
+        return `
+          <tr>
+            <td style="width:6%; text-align:center;">${pad2(d.day)}</td>
+            <td style="width:16%; ${isBoldDay ? 'font-weight:bold;' : ''}">${escapeHtml(d.weekday)}</td>
+            <td style="width:20%; text-align:center;">${escapeHtml(d.delegado || '')}</td>
+            <td style="width:20%; text-align:center; ${d.escrivaoBold ? 'font-weight:bold;' : ''}">${escapeHtml(d.escrivao || '')}</td>
+            <td style="width:22%; text-align:center;">${escapeHtml(d.ipj || '')}</td>
+            <td style="width:16%; text-align:center;">${escapeHtml(d.cepol || '')}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const ipjSeqStr = state.config.sequences.ipj.map((n, i) => `${i + 1} ${n}`).join(', ');
+      const epjSeqStr = state.config.sequences.epj.map((n, i) => `${i + 1} ${n}`).join(', ');
+
+      const vacRows = (scale.vacations || []).map(v => `
+        <tr>
+          <td style="width:16%;">${escapeHtml(v.matricula || '')}</td>
+          <td style="width:44%; text-align:center;">${escapeHtml(v.name || '')}</td>
+          <td style="width:20%; text-align:center;">${formatDateBR(v.start)}</td>
+          <td style="width:20%; text-align:center;">${formatDateBR(v.end)}</td>
+        </tr>
+      `).join('') + (scale.vacations.length < 3 ? `<tr><td colspan="4" style="height:16px;"></td></tr>` : '');
+
+      const leaveRows = (scale.leaves && scale.leaves.length)
+        ? scale.leaves.map(l => `
+          <tr>
+            <td style="width:16%;">${escapeHtml(l.matricula || '')}</td>
+            <td style="width:44%; text-align:center;">${escapeHtml(l.name || '')}</td>
+            <td style="width:20%; text-align:center;">${formatDateBR(l.start)}</td>
+            <td style="width:20%; text-align:center;">${formatDateBR(l.end)}</td>
+          </tr>
+        `).join('')
+        : `<tr><td style="width:16%; height:18px;"></td><td style="width:44%;"></td><td style="width:20%;"></td><td style="width:20%;"></td></tr>`;
+
+      const obsAll = scale.observations || [];
+      const obsP2 = obsAll.slice(0, 3).map(o => `<div class="print-obs-item"><span class="print-obs-marker">►</span><div>${o}</div></div>`).join('');
+      const obsP3 = obsAll.slice(3).map(o => `<div class="print-obs-item"><span class="print-obs-marker">►</span><div>${o}</div></div>`).join('');
+
+      document.getElementById('print-area').innerHTML = `
+        <!-- PÁGINA 1 -->
+        <div class="print-page">
+          ${brasaoHtml}
+          <div class="print-title">
+            ESCALA DE EXPEDIENTE REFERENTE AO MÊS DE ${monthName}<br>${scale.year}
+          </div>
+          <table class="print-table">
+            <tbody>${rosterRows}</tbody>
+          </table>
+          <ul class="print-bullets">${bullets}</ul>
+        </div>
+
+        <!-- PÁGINA 2 -->
+        <div class="print-page page-break">
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th colspan="2" style="text-align:center;">DIA</th>
+                <th style="text-align:center;">DELEGADO</th>
+                <th style="text-align:center;">ESCRIVÃO</th>
+                <th style="text-align:center;">INVESTIGADORES<br>(APOIO)</th>
+                <th style="text-align:center;">CEPOL</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${dayRows}
+              <tr>
+                <td colspan="6" style="text-align:center; font-weight:bold; font-size:8.6pt;">
+                  Sequência dos IPJ ${escapeHtml(ipjSeqStr)}
+                </td>
+              </tr>
+              <tr>
+                <td colspan="6" style="text-align:center; font-weight:bold; font-size:8.6pt;">
+                  Sequência dos EPJ ${escapeHtml(epjSeqStr)}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="print-subtitle">${monthName}/${scale.year}</div>
+
+          <div style="font-size:9.3pt; margin-top:8px; margin-bottom:2px;"><strong><u>OBS:</u></strong> ► Servidores de férias:</div>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">MATRÍCULA</th>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">NOME</th>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">DATA INICIAL</th>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">DATA FINAL</th>
+              </tr>
+            </thead>
+            <tbody>${vacRows}</tbody>
+          </table>
+
+          <div style="font-size:9.3pt; margin-top:10px; margin-bottom:2px;"><strong><u>OBS:</u></strong> ► Servidores de licença médica / curso de promoção:</div>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">MATRÍCULA</th>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">NOME</th>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">DATA INICIAL</th>
+                <th style="text-align:left; font-style:italic; font-weight:normal;">DATA FINAL</th>
+              </tr>
+            </thead>
+            <tbody>${leaveRows}</tbody>
+          </table>
+
+          <div class="print-obs" style="margin-top:12px;">${obsP2}</div>
+        </div>
+
+        <!-- PÁGINA 3 -->
+        <div class="print-page page-break">
+          <div class="print-obs" style="margin-top:6px;">${obsP3}</div>
+
+          <div class="print-signature-date">
+            ${escapeHtml(scale.signatureDate || '')}
+          </div>
+
+          <div class="print-signature-block">
+            <div><strong><em>${escapeHtml(scale.signatureName || '')}</em></strong></div>
+            <div><strong>${escapeHtml(scale.signatureRole || '')}</strong></div>
+            <div>${escapeHtml(scale.signatureUnit || '')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(s) {
+      return (s || '').toString()
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // EVENTOS E MODAIS (NOVA ESCALA, TROCA DE PLANTÃO, EXCLUSÃO, BACKUP)
+    // =========================================================================
+    // Navegação de abas
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-gray-400 hover:text-white hover:bg-gray-900 border border-transparent';
+        });
+        btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors bg-sky-500/15 text-sky-300 border border-sky-500/40';
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // Seletor de mês
+    document.getElementById('month-selector').addEventListener('change', (e) => {
+      state.currentScaleId = e.target.value;
+      renderAll();
+    });
+
+    // Eventos do Card Delegado Titular (Assinatura)
+    const getRoleForDelegado = (name) => {
+      if (!name) return 'Delegado de Polícia Titular';
+      if (name.trim().startsWith('Dra.')) return 'Delegada de Polícia Titular';
+      return 'Delegado de Polícia Titular';
+    };
+
+    document.getElementById('titular-select').addEventListener('change', (e) => {
+      const sc = getCurrentScale();
+      if (e.target.value === '__manual__') {
+        document.getElementById('titular-name-input').focus();
+        return;
+      }
+      sc.signatureName = e.target.value;
+      sc.signatureRole = getRoleForDelegado(e.target.value);
+      document.getElementById('titular-name-input').value = sc.signatureName;
+      document.getElementById('titular-role-input').value = sc.signatureRole;
+      markDirty();
+      renderTitularCard(sc);
+      renderObsTab();
+      renderPrintArea();
+      const issues = validateScale(sc);
+      document.getElementById('validation-count-badge').textContent = issues.length;
+    });
+
+    ['titular-name-input', 'titular-role-input', 'titular-unit-input', 'titular-date-input'].forEach(id => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        const sc = getCurrentScale();
+        if (id === 'titular-name-input') sc.signatureName = e.target.value;
+        if (id === 'titular-role-input') sc.signatureRole = e.target.value;
+        if (id === 'titular-unit-input') sc.signatureUnit = e.target.value;
+        if (id === 'titular-date-input') sc.signatureDate = e.target.value;
+        markDirty();
+        renderTitularCard(sc);
+        renderObsTab();
+        renderPrintArea();
+        const issues = validateScale(sc);
+        document.getElementById('validation-count-badge').textContent = issues.length;
+      });
+    });
+
+    // Cadeado Visualização / Edição
+    document.getElementById('btn-toggle-lock').addEventListener('click', () => {
+      state.locked = !state.locked;
+      const btn = document.getElementById('btn-toggle-lock');
+      const label = document.getElementById('label-lock');
+      if (state.locked) {
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium border transition-colors bg-gray-800 border-gray-600 text-gray-300';
+        label.textContent = 'Visualização';
+        showToast('Modo Visualização ativado (edições bloqueadas).', 'info');
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium border transition-colors bg-emerald-950/50 border-emerald-700/60 text-emerald-300 hover:bg-emerald-900/60';
+        label.textContent = 'Edição';
+        showToast('Modo Edição ativado.', 'success');
+      }
+      renderScaleTab();
+    });
+
+    // Salvar na nuvem
+    document.getElementById('btn-save-cloud').addEventListener('click', () => {
+      saveScaleToCloud(getCurrentScale());
+    });
+
+    // Imprimir / PDF
+    document.getElementById('btn-print').addEventListener('click', () => {
+      renderPrintArea();
+      window.print();
+    });
+
+    // Validar
+    document.getElementById('btn-validate').addEventListener('click', () => {
+      const panel = document.getElementById('validation-panel');
+      validateScale(getCurrentScale());
+      renderValidationList();
+      panel.classList.remove('hidden');
+    });
+    document.getElementById('btn-close-validation').addEventListener('click', () => {
+      document.getElementById('validation-panel').classList.add('hidden');
+    });
+
+    // Correção automática / Recalcular ordem
+    const runAutoFix = () => {
+      const sc = getCurrentScale();
+      const firstUtil = sc.days.find(d => d.type === 'util');
+      const delIdx = Math.max(0, state.config.sequences.delegados.findIndex(n => namesMatch(n, firstUtil?.delegado)));
+      const epjIdx = Math.max(0, state.config.sequences.epj.findIndex(n => namesMatch(n, firstUtil?.escrivao)));
+      const ipjIdx = Math.max(0, state.config.sequences.ipj.findIndex(n => namesMatch(n, firstUtil?.ipj)));
+      applyAutoSequence(sc, delIdx, epjIdx, ipjIdx);
+      markDirty();
+      renderScaleTab();
+      renderPrintArea();
+      renderValidationList();
+      showToast('Ordem recalculada pulando férias e afastamentos!', 'success');
+    };
+    document.getElementById('btn-auto-fix').addEventListener('click', runAutoFix);
+    document.getElementById('btn-recalc-seq').addEventListener('click', runAutoFix);
+
+    // Nova Escala Automática
+    document.getElementById('btn-new-scale').addEventListener('click', () => {
+      const cur = getCurrentScale();
+      const nextMonth = cur.month === 12 ? 1 : cur.month + 1;
+      const nextYear = cur.month === 12 ? cur.year + 1 : cur.year;
+
+      // Sugere próximo da sequência após o último dia útil do mês atual
+      const lastUtil = [...cur.days].reverse().find(d => d.type === 'util');
+      const seqD = state.config.sequences.delegados;
+      const seqE = state.config.sequences.epj;
+      const seqI = state.config.sequences.ipj;
+      const suggestD = lastUtil ? (Math.max(0, seqD.findIndex(n => namesMatch(n, lastUtil.delegado))) + 1) % seqD.length : 0;
+      const suggestE = lastUtil ? (Math.max(0, seqE.findIndex(n => namesMatch(n, lastUtil.escrivao))) + 1) % seqE.length : 0;
+      const suggestI = lastUtil ? (Math.max(0, seqI.findIndex(n => namesMatch(n, lastUtil.ipj))) + 1) % seqI.length : 0;
+
+      const opt = (arr, sel) => arr.map((n, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('');
+
+      openModal({
+        title: 'Gerar Nova Escala Mensal',
+        bodyHtml: `
+          <p class="text-xs text-gray-400">O sistema detectará automaticamente finais de semana e feriados de Campo Grande/MS e seguirá a ordem exata das sequências.</p>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Mês</label>
+              <select id="new-month" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white">
+                ${MONTHS_PT.map((m, i) => `<option value="${i + 1}" ${i + 1 === nextMonth ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Ano</label>
+              <input id="new-year" type="number" value="${nextYear}" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+            </div>
+          </div>
+          <div class="space-y-2 pt-1">
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Delegado inicial</label>
+              <select id="new-start-del" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white">${opt(seqD, suggestD)}</select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Escrivão(ã) inicial (EPJ)</label>
+              <select id="new-start-epj" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white">${opt(seqE, suggestE)}</select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Investigador(a) inicial (IPJ)</label>
+              <select id="new-start-ipj" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white">${opt(seqI, suggestI)}</select>
+            </div>
+            <div class="pt-2 border-t border-gray-800">
+              <label class="block text-xs text-sky-300 font-semibold mb-1">Delegado Titular (Assinatura da Escala)</label>
+              <input id="new-titular-name" type="text" value="${escapeAttr(cur.signatureName || 'Dr. Carlos Eduardo Trevelin Millan')}" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white" placeholder="Nome completo para assinatura" />
+            </div>
+          </div>
+        `,
+        buttons: [
+          { label: 'Cancelar', className: 'px-4 py-2 rounded-lg text-xs text-gray-300 hover:bg-gray-800', onClick: close => close() },
+          {
+            label: 'Gerar Escala',
+            className: 'px-4 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white',
+            onClick: (close) => {
+              const m = Number(document.getElementById('new-month').value);
+              const y = Number(document.getElementById('new-year').value);
+              const id = `${y}-${pad2(m)}`;
+              const startD = Number(document.getElementById('new-start-del').value);
+              const startE = Number(document.getElementById('new-start-epj').value);
+              const startI = Number(document.getElementById('new-start-ipj').value);
+              const titularName = (document.getElementById('new-titular-name').value || '').trim();
+
+              const createNow = () => {
+                const daysInMonth = new Date(y, m, 0).getDate();
+                const holidays = getHolidaysForMonth(y, m);
+                const days = [];
+                for (let d = 1; d <= daysInMonth; d++) {
+                  const dt = new Date(y, m - 1, d);
+                  const dow = dt.getDay();
+                  let type = 'util';
+                  let weekday = WEEKDAYS_PT[dow];
+                  if (dow === 0) { type = 'domingo'; weekday = WEEKDAYS_UPPER[0]; }
+                  else if (dow === 6) { type = 'sabado'; weekday = WEEKDAYS_UPPER[6]; }
+                  else if (holidays[d]) { type = 'feriado'; }
+                  days.push({ day: d, weekday, type, delegado: '', escrivao: '', escrivaoBold: false, ipj: '', cepol: '' });
+                }
+
+                const newScale = {
+                  id,
+                  year: y,
+                  month: m,
+                  days,
+                  vacations: [],
+                  leaves: [],
+                  observations: [...(cur.observations || DEFAULT_OBSERVATIONS)],
+                  signatureDate: `Campo Grande - MS, ${pad2(new Date().getDate())} de ${MONTHS_PT[new Date().getMonth()].toLowerCase()} de ${new Date().getFullYear()}.`,
+                  signatureName: titularName || cur.signatureName || 'Dr. Carlos Eduardo Trevelin Millan',
+                  signatureRole: getRoleForDelegado(titularName || cur.signatureName),
+                  signatureUnit: cur.signatureUnit || 'DEDFAZ/MS',
+                  swaps: []
+                };
+                applyAutoSequence(newScale, startD, startE, startI);
+                state.scales[id] = newScale;
+                state.currentScaleId = id;
+                saveScaleToCloud(newScale, false);
+                renderAll();
+                close();
+              };
+
+              if (state.scales[id]) {
+                openModal({
+                  title: 'Sobrescrever Escala Existente?',
+                  bodyHtml: `<p class="text-xs text-gray-300">Já existe uma escala salva para <strong>${MONTHS_PT[m - 1]}/${y}</strong>. Deseja realmente substituir?</p>`,
+                  buttons: [
+                    { label: 'Cancelar', className: 'px-4 py-2 rounded-lg text-xs text-gray-300 hover:bg-gray-800', onClick: c => c() },
+                    { label: 'Sim, Substituir', className: 'px-4 py-2 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-500 text-white', onClick: c => { createNow(); c(); } }
+                  ]
+                });
+              } else {
+                createNow();
+              }
+            }
+          }
+        ]
+      });
+    });
+
+    // Trocar Plantão
+    document.getElementById('btn-swap').addEventListener('click', () => {
+      const sc = getCurrentScale();
+      const utilDays = sc.days.filter(d => d.type === 'util');
+      const dayOpts = utilDays.map(d => `<option value="${d.day}">Dia ${pad2(d.day)} (${d.weekday})</option>`).join('');
+
+      openModal({
+        title: 'Trocar Plantão (Permuta)',
+        bodyHtml: `
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Cargo</label>
+              <select id="swap-field" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white">
+                <option value="ipj">Investigador (IPJ)</option>
+                <option value="escrivao">Escrivão (EPJ)</option>
+                <option value="delegado">Delegado</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-gray-300 mb-1">Dia A</label>
+                <select id="swap-day-a" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white">${dayOpts}</select>
+              </div>
+              <div>
+                <label class="block text-xs text-gray-300 mb-1">Dia B</label>
+                <select id="swap-day-b" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white">${dayOpts}</select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Motivo / Observação (opcional)</label>
+              <input id="swap-reason" type="text" placeholder="Ex.: Pedido escrito com 24h de antecedência" class="w-full bg-black border border-gray-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+            </div>
+            <label class="flex items-center gap-2 text-xs text-gray-300">
+              <input id="swap-bold" type="checkbox" checked class="accent-sky-500" />
+              Destacar em negrito na impressão (EPJ)
+            </label>
+          </div>
+        `,
+        buttons: [
+          { label: 'Cancelar', className: 'px-4 py-2 rounded-lg text-xs text-gray-300 hover:bg-gray-800', onClick: c => c() },
+          {
+            label: 'Confirmar Troca',
+            className: 'px-4 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white',
+            onClick: (c) => {
+              const field = document.getElementById('swap-field').value;
+              const dA = sc.days.find(d => d.day === Number(document.getElementById('swap-day-a').value));
+              const dB = sc.days.find(d => d.day === Number(document.getElementById('swap-day-b').value));
+              const reason = document.getElementById('swap-reason').value.trim();
+              const markBold = document.getElementById('swap-bold').checked;
+              if (!dA || !dB || dA.day === dB.day) {
+                showToast('Selecione dois dias úteis diferentes.', 'warn');
+                return;
+              }
+              const tmp = dA[field];
+              dA[field] = dB[field];
+              dB[field] = tmp;
+              if (field === 'escrivao' && markBold) {
+                dA.escrivaoBold = true;
+                dB.escrivaoBold = true;
+              }
+              sc.swaps = sc.swaps || [];
+              sc.swaps.push(`[${field.toUpperCase()}] Dia ${pad2(dA.day)} (${dB[field]} → ${dA[field]}) ↔ Dia ${pad2(dB.day)} (${dA[field]} → ${dB[field]})${reason ? ' — ' + reason : ''}`);
+              markDirty();
+              renderScaleTab();
+              renderPrintArea();
+              showToast('Troca de plantão aplicada!', 'success');
+              c();
+            }
+          }
+        ]
+      });
+    });
+
+    // Excluir mês
+    document.getElementById('btn-delete-scale').addEventListener('click', () => {
+      const keys = Object.keys(state.scales);
+      if (keys.length <= 1) {
+        showToast('É necessário manter pelo menos uma escala salva.', 'warn');
+        return;
+      }
+      const sc = getCurrentScale();
+      openModal({
+        title: 'Excluir Escala Mensal',
+        bodyHtml: `<p class="text-xs text-gray-300">Deseja excluir permanentemente a escala de <strong>${MONTHS_PT[sc.month - 1]}/${sc.year}</strong>?</p>`,
+        buttons: [
+          { label: 'Cancelar', className: 'px-4 py-2 rounded-lg text-xs text-gray-300 hover:bg-gray-800', onClick: c => c() },
+          {
+            label: 'Excluir',
+            className: 'px-4 py-2 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-500 text-white',
+            onClick: async (c) => {
+              const delId = sc.id;
+              delete state.scales[delId];
+              state.currentScaleId = Object.keys(state.scales).sort().pop();
+              if (state.firebaseReady && state.user) {
+                try {
+                  await deleteDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'escala_dedfaz_scales', delId));
+                } catch (e) { console.error(e); }
+              }
+              renderAll();
+              showToast(`Escala ${delId} excluída.`, 'info');
+              c();
+            }
+          }
+        ]
+      });
+    });
+
+    // Férias / Licenças add
+    document.getElementById('btn-add-vacation').addEventListener('click', () => {
+      const sc = getCurrentScale();
+      sc.vacations.push({ matricula: '', name: '', start: isoDate(sc.year, sc.month, 1), end: isoDate(sc.year, sc.month, 10) });
+      markDirty();
+      renderScaleTab();
+      renderPrintArea();
+    });
+    document.getElementById('btn-add-leave').addEventListener('click', () => {
+      const sc = getCurrentScale();
+      sc.leaves.push({ matricula: '', name: '', start: isoDate(sc.year, sc.month, 1), end: isoDate(sc.year, sc.month, 5) });
+      markDirty();
+      renderScaleTab();
+      renderPrintArea();
+    });
+
+    // Quadro & Viaturas salvar
+    document.getElementById('btn-save-sequences').addEventListener('click', () => {
+      const parse = (id) => document.getElementById(id).value.split(',').map(s => s.trim()).filter(Boolean);
+      state.config.sequences = {
+        delegados: parse('seq-delegados-input'),
+        epj: parse('seq-epj-input'),
+        ipj: parse('seq-ipj-input')
+      };
+      saveConfigToCloud();
+      renderAll();
+    });
+
+    document.getElementById('btn-add-vehicle').addEventListener('click', () => {
+      state.config.vehicles.push('Viatura ..., placas ..., ficará à disposição dos policiais desta Especializada para utilização em serviço;');
+      saveConfigToCloud(true);
+      renderRosterTab();
+      renderPrintArea();
+    });
+
+    // Observações & Assinatura
+    document.getElementById('btn-add-obs').addEventListener('click', () => {
+      getCurrentScale().observations.push('');
+      markDirty();
+      renderObsTab();
+      renderPrintArea();
+    });
+
+    document.getElementById('btn-save-obs').addEventListener('click', () => {
+      const sc = getCurrentScale();
+      sc.signatureDate = document.getElementById('sig-date-input').value;
+      sc.signatureName = document.getElementById('sig-name-input').value;
+      sc.signatureRole = document.getElementById('sig-role-input').value;
+      sc.signatureUnit = document.getElementById('sig-unit-input').value;
+      saveScaleToCloud(sc);
+      renderPrintArea();
+    });
+
+    // Upload e redimensionamento automático do Brasão
+    document.getElementById('brasao-file-input').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (file.type === 'image/svg+xml') {
+          state.config.brasaoBase64 = reader.result;
+          saveConfigToCloud();
+          renderBrasaoUI();
+          renderPrintArea();
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 260;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          state.config.brasaoBase64 = canvas.toDataURL('image/png', 0.9);
+          saveConfigToCloud();
+          renderBrasaoUI();
+          renderPrintArea();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('brasao-size-range').addEventListener('input', (e) => {
+      state.config.brasaoSize = Number(e.target.value);
+      document.getElementById('brasao-size-val').textContent = e.target.value;
+      renderPrintArea();
+    });
+    document.getElementById('brasao-size-range').addEventListener('change', () => saveConfigToCloud(true));
+
+    document.getElementById('btn-remove-brasao').addEventListener('click', () => {
+      state.config.brasaoBase64 = '';
+      saveConfigToCloud();
+      renderBrasaoUI();
+      renderPrintArea();
+    });
+
+    // Exportar / Importar Backup JSON
+    const doExport = () => {
+      const payload = { version: 1, exportedAt: new Date().toISOString(), config: state.config, scales: state.scales };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `escala-dedfaz-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON exportado!', 'success');
+    };
+    document.getElementById('btn-export-json').addEventListener('click', doExport);
+    document.getElementById('btn-config-export').addEventListener('click', doExport);
+
+    document.getElementById('import-json-input').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.config) state.config = parsed.config;
+          if (parsed.scales) {
+            state.scales = parsed.scales;
+            state.currentScaleId = Object.keys(state.scales).sort().pop();
+          }
+          await saveConfigToCloud(true);
+          for (const sc of Object.values(state.scales)) {
+            await saveScaleToCloud(sc, true);
+          }
+          renderAll();
+          showToast('Backup JSON importado e sincronizado!', 'success');
+        } catch (err) {
+          showToast('Arquivo JSON inválido.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    // INICIALIZAÇÃO E REGISTRO PWA (SERVICE WORKER)
+    // =========================================================================
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
+          .then((reg) => {
+            reg.update().catch(() => {});
+          })
+          .catch((err) => {
+            console.warn('Service Worker não registrado neste ambiente:', err);
+          });
+      });
+    }
+
+    renderAll();
+    initFirebase();
+  </script>
+</body>
+</html>
